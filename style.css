@@ -149,10 +149,10 @@ nav a{font-size:.84rem;padding:5px 11px}
 .tm{margin:16px 0 0;font-size:.74rem;line-height:1.5;color:#8a879c;max-width:900px}
 .brand .logo{flex:none}
 @media (max-width:640px){
-  nav a[href="/privacy.html"],nav a[href="/terms.html"]{display:none}
+  nav a:nth-child(n+5){display:none}
   .bar{gap:8px}
 }
-@media (max-width:640px){nav a[href="/"]{display:none}}
+@media (max-width:640px){nav a:first-child{display:none}}
 
 /* ---------- accessibility fixes (WCAG 2.1 AA) ---------- */
 :root{--purple:#5b4bd6}
@@ -228,4 +228,7 @@ h2,.tile-title{font-weight:780}
 .caption,.lead,.tile-sub,p{text-wrap:pretty}
 h1,h2,.tile-title,.caption{text-wrap:balance}
 /* very small phones (320-374px, e.g. iPhone SE 1st gen): logo only, so all menu links fit */
-@media (max-width:374px){.brand > span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}.brand .logo{width:32px;height:32px}nav a{padding:0 8px}}
+@media (max-width:339px){.brand > span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}.brand .logo{width:32px;height:32px}nav a{padding:0 8px}}
+
+.cta .btn{white-space:nowrap}
+.btn{border:1.5px solid transparent}.btn.ghost{border-color:var(--line)}

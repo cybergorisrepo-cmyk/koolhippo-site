@@ -146,7 +146,7 @@ def build():
     <h2 class="tile-title">Kiramote</h2>
     <p class="tile-sub">Your art. Now it sparkles.</p>
     <p class="links"><a href="/apps.html#kiramote">Learn more<span class="sr"> about Kiramote</span></a><span class="soon-tag">Coming soon</span></p>
-    <figure class="shot"><picture><source media="(max-width:640px)" srcset="/img/kiramote-editor-phone.webp" width="880" height="686">
+    <figure class="shot"><picture><source media="(max-width:900px)" srcset="/img/kiramote-editor-phone.webp" width="880" height="686">
       <img src="/img/kiramote-editor.webp" width="1280" height="800" loading="lazy" decoding="async"
       alt="Kiramote editor cleaning up a cute cat emote with live dark and light chat previews"></picture></figure>
     <p class="caption">Clean up, animate and export emotes from your own artwork. Designed to work offline, without uploading your art.</p>
