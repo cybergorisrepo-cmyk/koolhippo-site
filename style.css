@@ -222,3 +222,8 @@ h2,.tile-title{font-weight:780}
   .shot img,.tile.light .shot img{box-shadow:none}
   .app:hover{transform:none}
 }
+/* the manga styles picture is 956px wide: never upscale it, so its fine lines stay crisp */
+.shot-styles{max-width:760px}
+.shot-styles img{border-radius:14px}
+.caption,.lead,.tile-sub,p{text-wrap:pretty}
+h1,h2,.tile-title,.caption{text-wrap:balance}

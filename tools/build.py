@@ -121,7 +121,7 @@ def build():
     <h2 class="tile-title">Kurotone</h2>
     <p class="tile-sub">Turn your sketches and photos into manga-style art.</p>
     <p class="links"><a href="/apps.html#kurotone">Learn more<span class="sr"> about Kurotone</span></a><span class="soon-tag">Coming soon</span></p>
-    <figure class="shot"><img src="/img/kurotone-styles.webp" width="956" height="672" loading="lazy" decoding="async"
+    <figure class="shot shot-styles"><img src="/img/kurotone-styles.webp" width="956" height="672" loading="lazy" decoding="async"
       alt="Four Kurotone styles applied to the same still life: screentone, cel shading, focus lines and clean anime lines"></figure>
     <p class="caption">16 one-click styles planned, from clean anime lines to screentone and speed lines.</p>
   </div>
