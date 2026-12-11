@@ -32,13 +32,14 @@ def page(fname, title, desc, body):
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self' data:; font-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>{full_title}</title>
 <meta name="description" content="{desc}">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta name="theme-color" content="#ffffff">{NOINDEX}
+<link rel="preload" href="/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/style.css">
 <meta property="og:title" content="{full_title}">
 <meta property="og:description" content="{desc}">
@@ -130,7 +131,7 @@ def build():
   <div class="wrap center">
     <h2 class="tile-title small">Practice that sticks.</h2>
     <p class="tile-sub">Timed gesture drawing, side-by-side practice and an accuracy score, planned for Kurotone.</p>
-    <figure class="shot"><img src="/img/kurotone-gesture.webp" width="1280" height="800" loading="lazy" decoding="async"
+    <figure class="shot"><img src="/img/kurotone-gesture.webp" width="1280" height="504" loading="lazy" decoding="async"
       alt="Kurotone gesture drawing session with a timer, a reference picture and a drawing canvas"></figure>
   </div>
 </section>
