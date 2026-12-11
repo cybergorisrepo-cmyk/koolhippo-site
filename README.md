@@ -4,6 +4,6 @@ Website for KoolHippo LLC (Alabama). Plain static HTML + CSS, no build step need
 
 - Pages: Home, About, Apps, Contact, Privacy Policy, Terms of Use, 404.
 - To regenerate the pages after editing text: `python3 tools/build.py . && cp tools/style.css .`
-- Hosting: GitHub Pages (main branch, root) with custom domain koolhippo.com (CNAME file). DNS stays at GoDaddy; only the website records (`@` A records to 185.199.108-111.153, `www` CNAME to cybergorisrepo-cmyk.github.io) point at GitHub. Never change MX/TXT/DKIM records: they carry email.
+- Hosting: Netlify (Free plan), deploys from `main`. DNS stays at GoDaddy; only the website records (`@` A record to 75.2.60.5, `www` CNAME to koolhippo-site.netlify.app) point at Netlify. GitHub Pages is turned off. Never change MX/TXT/DKIM records: they carry email. See docs/HOSTING.md.
 
 © 2026 KoolHippo LLC. All rights reserved.

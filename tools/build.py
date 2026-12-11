@@ -277,7 +277,7 @@ def build():
 
   <h2>1. Information we collect</h2>
   <p><strong>This website.</strong> The site is a simple static website. It does not use advertising cookies,
-  analytics trackers or sign-in accounts. Like any web server, our hosting provider, GitHub Pages, may record standard technical
+  analytics trackers or sign-in accounts. Like any web server, our hosting provider, Netlify, may record standard technical
   logs (such as IP address, browser type and the pages requested) to keep the site running and secure.</p>
   <p><strong>Our apps.</strong> Our apps are designed to work on your device. Files you open or create stay on your
   device unless you choose to share or export them. Our apps do not include advertising and do not sell personal data.</p>

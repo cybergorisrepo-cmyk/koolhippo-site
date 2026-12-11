@@ -10,7 +10,7 @@ happen in the owner's own browser and are never stored in this repo.
 | Domain + DNS | GoDaddy | Owner signs in. Every DNS change needs an SMS code sent to the owner. |
 | Email on the domain | Microsoft 365 via GoDaddy | **Never change MX, TXT (SPF/DMARC), DKIM or autodiscover records.** |
 | Website hosting | Netlify, Free plan ($0) | Team "KoolHippo LLC's team". Signed in with GitHub. Deploys from `main` of this repo. |
-| Backup host | GitHub Pages | Same repo (`CNAME` file). Not the active host once DNS points at Netlify. |
+| Old host | GitHub Pages | Turned off (Settings → Pages → Source: None). Not used. |
 
 ## How a change goes live
 
@@ -23,9 +23,9 @@ and sends `www.koolhippo.com` to `koolhippo.com`.
 
 ## DNS records the website uses (only these change)
 
-- `@` A record -> Netlify's load balancer address (shown in Netlify under
+- `@` A record -> `75.2.60.5` (Netlify load balancer, shown in Netlify under
   Domain management).
-- `www` CNAME -> the site's `*.netlify.app` name.
+- `www` CNAME -> `koolhippo-site.netlify.app`.
 
 HTTPS certificates are issued free by Netlify (Let's Encrypt) and renew
 automatically.
