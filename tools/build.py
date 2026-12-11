@@ -31,12 +31,14 @@ def page(fname, title, desc, body):
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>{full_title}</title>
 <meta name="description" content="{desc}">
-<link rel="icon" href="/favicon.svg" type="image/svg+xml">{NOINDEX}
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#ffffff">{NOINDEX}
 <link rel="stylesheet" href="/style.css">
 <meta property="og:title" content="{full_title}">
 <meta property="og:description" content="{desc}">
@@ -139,8 +141,9 @@ def build():
     <h2 class="tile-title">Kiramote</h2>
     <p class="tile-sub">Your art. Now it sparkles.</p>
     <p class="links"><a href="/apps.html#kiramote">Learn more<span class="sr"> about Kiramote</span></a><span class="soon-tag">Coming soon</span></p>
-    <figure class="shot"><img src="/img/kiramote-editor.webp" width="1280" height="800" loading="lazy" decoding="async"
-      alt="Kiramote editor cleaning up a cute cat emote with live dark and light chat previews"></figure>
+    <figure class="shot"><picture><source media="(max-width:640px)" srcset="/img/kiramote-editor-phone.webp" width="880" height="686">
+      <img src="/img/kiramote-editor.webp" width="1280" height="800" loading="lazy" decoding="async"
+      alt="Kiramote editor cleaning up a cute cat emote with live dark and light chat previews"></picture></figure>
     <p class="caption">Clean up, animate and export emotes from your own artwork. Designed to work offline, without uploading your art.</p>
   </div>
 </section>
