@@ -152,7 +152,7 @@ nav a{font-size:.84rem;padding:5px 11px}
   nav a[href="/privacy.html"],nav a[href="/terms.html"]{display:none}
   .bar{gap:8px}
 }
-@media (max-width:380px){nav a[href="/"]{display:none}}
+@media (max-width:640px){nav a[href="/"]{display:none}}
 
 /* ---------- accessibility fixes (WCAG 2.1 AA) ---------- */
 :root{--purple:#5b4bd6}
