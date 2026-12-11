@@ -25,6 +25,7 @@ def page(fname, title, desc, body):
     links = "".join(
         f'<a href="/{"" if f == "index.html" else f}"{" aria-current=\"page\"" if f == fname else ""}>{n}</a>'
         for f, n in NAV)
+    NOINDEX = '\n<meta name="robots" content="noindex">' if fname == "404.html" else ""
     full_title = "KoolHippo LLC" if fname == "index.html" else f"{title} | KoolHippo LLC"
     html = f"""<!DOCTYPE html>
 <html lang="en">
@@ -35,7 +36,7 @@ def page(fname, title, desc, body):
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>{full_title}</title>
 <meta name="description" content="{desc}">
-<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">{NOINDEX}
 <link rel="stylesheet" href="/style.css">
 <meta property="og:title" content="{full_title}">
 <meta property="og:description" content="{desc}">
@@ -56,9 +57,9 @@ def page(fname, title, desc, body):
 <footer class="site-footer">
   <div class="wrap">
     <div class="foot-cols">
-      <div><h4>Apps</h4><a href="/apps.html#kurotone">Kurotone</a><a href="/apps.html#kiramote">Kiramote</a><a href="/apps.html#pochipad">Pochipad</a></div>
-      <div><h4>Company</h4><a href="/about.html">About KoolHippo</a><a href="/contact.html">Contact &amp; support</a></div>
-      <div><h4>Legal</h4><a href="/privacy.html">Privacy Policy</a><a href="/terms.html">Terms of Use</a></div>
+      <div><h2 class="foot-h">Apps</h2><a href="/apps.html#kurotone">Kurotone</a><a href="/apps.html#kiramote">Kiramote</a><a href="/apps.html#pochipad">Pochipad</a></div>
+      <div><h2 class="foot-h">Company</h2><a href="/about.html">About KoolHippo</a><a href="/contact.html">Contact &amp; support</a></div>
+      <div><h2 class="foot-h">Legal</h2><a href="/privacy.html">Privacy Policy</a><a href="/terms.html">Terms of Use</a></div>
     </div>
     <div class="foot-base">
       <span>&copy; 2026 KoolHippo LLC. All rights reserved.</span>
@@ -115,18 +116,18 @@ def build():
   <div class="wrap center">
     <p class="eyebrow">Planned for Steam and Android</p>
     <h2 class="tile-title">Kurotone</h2>
-    <p class="tile-sub">Turn any sketch or photo into manga.</p>
-    <p class="links"><a href="/apps.html#kurotone">Learn more</a><span class="soon-tag">Coming soon</span></p>
+    <p class="tile-sub">Turn your sketches and photos into manga-style art.</p>
+    <p class="links"><a href="/apps.html#kurotone">Learn more<span class="sr"> about Kurotone</span></a><span class="soon-tag">Coming soon</span></p>
     <figure class="shot"><img src="/img/kurotone-styles.webp" width="956" height="672" loading="lazy" decoding="async"
       alt="Four Kurotone styles applied to the same still life: screentone, cel shading, focus lines and clean anime lines"></figure>
-    <p class="caption">16 one-click styles, from clean anime lines to screentone and speed lines.</p>
+    <p class="caption">16 one-click styles planned, from clean anime lines to screentone and speed lines.</p>
   </div>
 </section>
 
 <section class="tile light reveal">
   <div class="wrap center">
     <h2 class="tile-title small">Practice that sticks.</h2>
-    <p class="tile-sub">Timed gesture drawing, side-by-side practice and an accuracy score, all built into Kurotone.</p>
+    <p class="tile-sub">Timed gesture drawing, side-by-side practice and an accuracy score, planned for Kurotone.</p>
     <figure class="shot"><img src="/img/kurotone-gesture.webp" width="1280" height="800" loading="lazy" decoding="async"
       alt="Kurotone gesture drawing session with a timer, a reference picture and a drawing canvas"></figure>
   </div>
@@ -137,10 +138,10 @@ def build():
     <p class="eyebrow">Planned for Steam</p>
     <h2 class="tile-title">Kiramote</h2>
     <p class="tile-sub">Your art. Now it sparkles.</p>
-    <p class="links"><a href="/apps.html#kiramote">Learn more</a><span class="soon-tag">Coming soon</span></p>
+    <p class="links"><a href="/apps.html#kiramote">Learn more<span class="sr"> about Kiramote</span></a><span class="soon-tag">Coming soon</span></p>
     <figure class="shot"><img src="/img/kiramote-editor.webp" width="1280" height="800" loading="lazy" decoding="async"
       alt="Kiramote editor cleaning up a cute cat emote with live dark and light chat previews"></figure>
-    <p class="caption">Clean up, animate and export emotes from your own artwork. Nothing is uploaded anywhere.</p>
+    <p class="caption">Clean up, animate and export emotes from your own artwork. Designed to work offline, without uploading your art.</p>
   </div>
 </section>
 
@@ -149,7 +150,7 @@ def build():
     <p class="eyebrow">Planned for Steam</p>
     <h2 class="tile-title">Pochipad</h2>
     <p class="tile-sub">Your couch. Your PC. One controller.</p>
-    <p class="links"><a href="/apps.html#pochipad">Learn more</a><span class="soon-tag">Coming soon</span></p>
+    <p class="links"><a href="/apps.html#pochipad">Learn more<span class="sr"> about Pochipad</span></a><span class="soon-tag">Coming soon</span></p>
     <div class="pad-wrap"><svg class="pad" viewBox="0 0 400 240" role="img" aria-label="Illustration of a game controller">
   <defs><linearGradient id="pg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9b8cff"/><stop offset="1" stop-color="#f48fb8"/></linearGradient></defs>
   <path d="M110 40h180c45 0 70 30 82 80l14 60c8 35-25 55-50 35l-40-35H104l-40 35c-25 20-58 0-50-35l14-60c12-50 37-80 82-80z" fill="url(#pg)"/>
@@ -163,11 +164,12 @@ def build():
   </div>
 </section>
 
-<section class="band reveal">
+<section class="band reveal" aria-labelledby="values-h">
+  <h2 id="values-h" class="sr">What we stand for</h2>
   <div class="wrap grid3 values">
-    <div><h3>Private.</h3><p>Your files stay on your device. No ads. No data sold.</p></div>
+    <div><h3>Private.</h3><p>Designed to keep your files on your device. No ads. We don't sell personal data.</p></div>
     <div><h3>Yours.</h3><p>What you make with our tools belongs to you.</p></div>
-    <div><h3>Honest.</h3><p>Clear prices. Real support from the people who build it.</p></div>
+    <div><h3>Honest.</h3><p>Clear, upfront pricing. Real support from the people who build it.</p></div>
   </div>
 </section>
 
@@ -187,7 +189,7 @@ def build():
   <h2>How we work</h2>
   <ul class="ticks">
     <li>We build and test our own software, and we keep our apps small and fast.</li>
-    <li>We publish our apps under the KoolHippo LLC name on official stores such as Steam.</li>
+    <li>We plan to publish our apps under the KoolHippo LLC name on official stores such as Steam.</li>
     <li>We follow each store's rules, including clear disclosure when any content was made with the help of AI tools.</li>
     <li>We answer support requests ourselves.</li>
   </ul>
@@ -202,7 +204,7 @@ def build():
 </section>""")
 
     page("apps.html", "Apps",
-         "Apps by KoolHippo LLC: Kurotone for Steam and Android, Kiramote and Pochipad.",
+         "Apps in development at KoolHippo LLC: Kurotone (planned for Steam and Android), Kiramote and Pochipad.",
          """<section class="wrap">
   <h1>Our apps</h1>
   <p class="lead">All of our apps are in development and not on sale yet. Store links will appear here when each one launches.</p>
@@ -227,7 +229,7 @@ def build():
       <li>Remove backgrounds, touch up edges and add a sticker outline or shadow.</li>
       <li>Animate with ready-made presets or your own keyframes.</li>
       <li>Export every size popular chat platforms ask for, checked against their file limits.</li>
-      <li>Works offline. Your art never leaves your computer.</li>
+      <li>Designed to work offline. Your art stays on your computer unless you export or share it.</li>
     </ul>
   </article>
 
@@ -238,8 +240,8 @@ def build():
     <ul class="ticks">
       <li>Move the mouse, click, scroll and type with a controller.</li>
       <li>Window tools for games: borderless windows, ultrawide centering and cursor lock.</li>
-      <li>Pauses itself automatically while full-screen games and anti-cheat software run.</li>
-      <li>No drivers and no admin rights needed.</li>
+      <li>Designed to pause itself while full-screen games and anti-cheat software run.</li>
+      <li>Designed to need no drivers and no admin rights.</li>
     </ul>
   </article>
   <p class="note">Names, features and platforms may change before release. Other product names belong to their owners.</p>
@@ -253,7 +255,7 @@ def build():
   <div class="card contact">
     <h2>Email</h2>
     <p><a class="big" href="mailto:{CONTACT}">{CONTACT}</a></p>
-    <p>We usually reply within two business days.</p>
+    <p>We aim to reply within two business days.</p>
   </div>
   <h2>Getting help faster</h2>
   <ul class="ticks">
@@ -268,22 +270,21 @@ def build():
          "Privacy Policy for KoolHippo LLC's website and apps.",
          f"""<section class="wrap narrow legal">
   <h1>Privacy Policy</h1>
-  <p class="meta">Last updated: {UPDATED}</p>
+  <p class="meta">Effective date: {UPDATED} &middot; Last updated: {UPDATED}</p>
   <p>This policy explains how KoolHippo LLC ("KoolHippo", "we", "us") handles information through this website
   (koolhippo.com) and the software we publish ("our apps"). An app may have its own privacy notice with more detail;
   where it does, that notice applies to that app together with this policy.</p>
 
   <h2>1. Information we collect</h2>
   <p><strong>This website.</strong> The site is a simple static website. It does not use advertising cookies,
-  analytics trackers or sign-in accounts. Like any web server, our hosting provider may record standard technical
+  analytics trackers or sign-in accounts. Like any web server, our hosting provider, GitHub Pages, may record standard technical
   logs (such as IP address, browser type and the pages requested) to keep the site running and secure.</p>
   <p><strong>Our apps.</strong> Our apps are designed to work on your device. Files you open or create stay on your
   device unless you choose to share or export them. Our apps do not include advertising and do not sell personal data.</p>
   <p><strong>When you contact us.</strong> If you email us, we receive your email address and whatever you include in
   your message. We use it only to answer you.</p>
-  <p><strong>Store platforms.</strong> If you get one of our apps from a store such as Steam, Google Play or the
-  Microsoft Store, that store handles your purchase and account information under its own privacy policy. We receive
-  only the limited information the store shares with publishers, such as sales and crash or achievement statistics.</p>
+  <p><strong>Store platforms.</strong> If you get one of our apps from a store such as Steam, that store handles your purchase and account information under its own privacy policy. We receive
+  only the limited information the store shares with publishers, such as aggregated sales data.</p>
 
   <h2>2. How we use information</h2>
   <ul><li>To provide, support and improve our website and apps.</li>
@@ -300,22 +301,31 @@ def build():
   information from them. If you believe a child has sent us personal information, contact us and we will delete it.</p>
 
   <h2>5. Retention and security</h2>
-  <p>We keep emails and support records only as long as needed to help you and meet legal obligations. We use
+  <p>We keep emails and support records only as long as needed to help you and meet legal obligations, typically no more than two years. We use
   reasonable measures to protect information, but no method of transmission or storage is completely secure.</p>
 
   <h2>6. Your choices and rights</h2>
   <p>You can ask us to access, correct or delete personal information we hold about you by emailing
   <a href="mailto:{CONTACT}">{CONTACT}</a>. Depending on where you live, you may have additional rights under laws
-  such as the GDPR or state privacy laws in the United States, and we will honor requests as those laws require.</p>
+  such as the GDPR or state privacy laws in the United States, and we will honor requests as those laws require. To protect
+  your information, we may ask you to confirm your identity, for example by replying from the email address you used with us.</p>
 
-  <h2>7. International users</h2>
+  <h2>7. California and other U.S. state privacy rights</h2>
+  <p>We do not sell or share personal information, and we do not use it for targeted advertising, as those terms are
+  defined under the California Consumer Privacy Act and similar state laws. Residents of California and other states
+  with privacy laws may ask what personal information we hold, and ask us to correct or delete it. We will not treat
+  you differently for making a request.</p>
+  <p><strong>Do Not Track.</strong> This website does not track visitors across sites over time, so it responds the same
+  way whether or not your browser sends a Do Not Track or Global Privacy Control signal.</p>
+
+  <h2>8. International users</h2>
   <p>KoolHippo LLC is based in the United States. If you contact us from another country, your information will be
   processed in the United States.</p>
 
-  <h2>8. Changes</h2>
+  <h2>9. Changes</h2>
   <p>We may update this policy. We'll change the date at the top when we do, and significant changes will be noted on this page.</p>
 
-  <h2>9. Contact</h2>
+  <h2>10. Contact</h2>
   <p>KoolHippo LLC, Alabama, United States. Email: <a href="mailto:{CONTACT}">{CONTACT}</a></p>
 </section>""")
 
@@ -325,7 +335,7 @@ def build():
   <h1>Terms of Use</h1>
   <p class="meta">Last updated: {UPDATED}</p>
   <p>These terms apply to your use of the koolhippo.com website, operated by KoolHippo LLC, an Alabama limited
-  liability company. Each of our apps comes with its own end user license agreement (EULA), which governs your use of
+  liability company. By using this site, you agree to these terms. Each of our apps comes with its own end user license agreement (EULA), which governs your use of
   that app.</p>
 
   <h2>1. Using this site</h2>
@@ -334,7 +344,7 @@ def build():
 
   <h2>2. Intellectual property</h2>
   <p>The KoolHippo name, the hippo logo, app names such as Kurotone, Kiramote and Pochipad, and the content of this
-  site are owned by KoolHippo LLC. Nothing here grants you a license to use them except as allowed by law. Other
+  site are owned by KoolHippo LLC; the app names are unregistered trademarks of KoolHippo LLC. Nothing here grants you a license to use them except as allowed by law. Other
   product names mentioned belong to their respective owners.</p>
 
   <h2>3. Apps and purchases</h2>
@@ -358,7 +368,8 @@ def build():
 
   <h2>8. Governing law</h2>
   <p>These terms are governed by the laws of the State of Alabama, United States, without regard to its conflict of
-  law rules.</p>
+  law rules. Any dispute about this site will be handled in the state or federal courts located in Alabama. If any part of
+  these terms is found unenforceable, the rest stays in effect.</p>
 
   <h2>9. Changes</h2>
   <p>We may update these terms from time to time. The date at the top shows the latest version.</p>
