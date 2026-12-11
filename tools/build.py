@@ -3,7 +3,7 @@
 import sys, pathlib
 
 OUT = pathlib.Path(sys.argv[1])
-CONTACT = "CONTACT_EMAIL_PLACEHOLDER"  # replaced once the owner gives an address
+CONTACT = "koolhippollc@gmail.com"
 UPDATED = "December 11, 2026"
 
 LOGO = """<svg class="logo" viewBox="0 0 64 64" aria-hidden="true">
