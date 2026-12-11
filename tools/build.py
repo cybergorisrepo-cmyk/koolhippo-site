@@ -135,7 +135,7 @@ def build():
   <div class="wrap center">
     <h2 class="tile-title small">Practice that sticks.</h2>
     <p class="tile-sub">Timed gesture drawing, side-by-side practice and an accuracy score, planned for Kurotone.</p>
-    <figure class="shot"><img src="/img/kurotone-gesture.webp" width="1280" height="504" loading="lazy" decoding="async"
+    <figure class="shot"><img src="/img/kurotone-gesture-v2.webp" width="1280" height="504" loading="lazy" decoding="async"
       alt="Kurotone gesture drawing session with a timer, a reference picture and a drawing canvas"></figure>
   </div>
 </section>
