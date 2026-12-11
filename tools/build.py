@@ -94,29 +94,78 @@ def build():
     OUT.mkdir(parents=True, exist_ok=True)
 
     page("index.html", "Home",
-         "KoolHippo LLC is an independent software studio in Alabama making cute, simple creative apps.",
+         "KoolHippo LLC is an independent Alabama software studio making cute, simple apps for artists, creators and players.",
          f"""<section class="hero">
   <div class="wrap center">
     <div class="hero-art" aria-hidden="true">{LOGO}</div>
     <h1>Small apps.<br><span class="grad">Big smiles.</span></h1>
     <p class="lead">KoolHippo LLC makes cute, simple software for artists, creators and players.</p>
-    <p class="cta"><a class="btn" href="/apps.html">Meet the apps</a><a class="btn ghost" href="/about.html">About us</a></p>
+    <p class="cta"><a class="btn" href="#kurotone">Meet the apps</a><a class="btn ghost" href="/about.html">About us</a></p>
   </div>
 </section>
-<section class="band">
+
+<section class="tile dark reveal" id="kurotone">
+  <div class="wrap center">
+    <p class="eyebrow">Coming to Steam and Android</p>
+    <h2 class="tile-title">Kurotone</h2>
+    <p class="tile-sub">Turn any sketch or photo into manga.</p>
+    <p class="links"><a href="/apps.html#kurotone">Learn more</a><span class="soon-tag">Coming soon</span></p>
+    <figure class="shot"><img src="/img/kurotone-styles.webp" width="956" height="672" loading="lazy" decoding="async"
+      alt="Four Kurotone styles applied to the same still life: screentone, cel shading, focus lines and clean anime lines"></figure>
+    <p class="caption">16 one-click styles, from clean anime lines to screentone and speed lines.</p>
+  </div>
+</section>
+
+<section class="tile light reveal">
+  <div class="wrap center">
+    <h2 class="tile-title small">Practice that sticks.</h2>
+    <p class="tile-sub">Timed gesture drawing, side-by-side practice and an accuracy score, all built into Kurotone.</p>
+    <figure class="shot"><img src="/img/kurotone-gesture.webp" width="1280" height="800" loading="lazy" decoding="async"
+      alt="Kurotone gesture drawing session with a timer, a reference picture and a drawing canvas"></figure>
+  </div>
+</section>
+
+<section class="tile sparkle reveal" id="kiramote">
+  <div class="wrap center">
+    <p class="eyebrow">Coming to Steam</p>
+    <h2 class="tile-title">Kiramote</h2>
+    <p class="tile-sub">Your art. Now it sparkles.</p>
+    <p class="links"><a href="/apps.html#kiramote">Learn more</a><span class="soon-tag">Coming soon</span></p>
+    <figure class="shot"><img src="/img/kiramote-editor.webp" width="1280" height="800" loading="lazy" decoding="async"
+      alt="Kiramote editor cleaning up a cute cat emote with live dark and light chat previews"></figure>
+    <p class="caption">Clean up, animate and export emotes from your own artwork. Nothing is uploaded anywhere.</p>
+  </div>
+</section>
+
+<section class="tile light reveal" id="pochipad">
+  <div class="wrap center">
+    <p class="eyebrow">Coming to Steam</p>
+    <h2 class="tile-title">Pochipad</h2>
+    <p class="tile-sub">Your couch. Your PC. One controller.</p>
+    <p class="links"><a href="/apps.html#pochipad">Learn more</a><span class="soon-tag">Coming soon</span></p>
+    <div class="pad-wrap"><svg class="pad" viewBox="0 0 400 240" role="img" aria-label="Illustration of a game controller">
+  <defs><linearGradient id="pg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9b8cff"/><stop offset="1" stop-color="#f48fb8"/></linearGradient></defs>
+  <path d="M110 40h180c45 0 70 30 82 80l14 60c8 35-25 55-50 35l-40-35H104l-40 35c-25 20-58 0-50-35l14-60c12-50 37-80 82-80z" fill="url(#pg)"/>
+  <rect x="88" y="90" width="20" height="60" rx="5" fill="#fff"/><rect x="68" y="110" width="60" height="20" rx="5" fill="#fff"/>
+  <circle cx="300" cy="96" r="12" fill="#fff"/><circle cx="326" cy="120" r="12" fill="#fff" opacity=".85"/>
+  <circle cx="274" cy="120" r="12" fill="#fff" opacity=".85"/><circle cx="300" cy="144" r="12" fill="#fff"/>
+  <circle cx="160" cy="160" r="18" fill="#1d1b2e" opacity=".25"/><circle cx="240" cy="160" r="18" fill="#1d1b2e" opacity=".25"/>
+  <circle cx="200" cy="84" r="7" fill="#fff" opacity=".7"/>
+</svg></div>
+    <p class="caption">Drive your Windows desktop with a gamepad, plus borderless and window tools for games.</p>
+  </div>
+</section>
+
+<section class="band reveal">
   <div class="wrap grid3 values">
     <div><h3>Private.</h3><p>Your files stay on your device. No ads. No data sold.</p></div>
     <div><h3>Yours.</h3><p>What you make with our tools belongs to you.</p></div>
     <div><h3>Honest.</h3><p>Clear prices. Real support from the people who build it.</p></div>
   </div>
 </section>
-<section class="wrap">
-  <p class="eyebrow center">Coming soon</p>
-  <h2 class="center">Three apps in the works.</h2>
-  <div class="grid3">{app_cards()}</div>
-</section>
-<section class="wrap center closing">
-  <h2>Made in Alabama. Made with care.</h2>
+
+<section class="wrap center closing reveal">
+  <h2>Made in Alabama.<br>Made with care.</h2>
   <p><a class="btn" href="/contact.html">Say hello</a></p>
 </section>""")
 
@@ -146,12 +195,47 @@ def build():
 </section>""")
 
     page("apps.html", "Apps",
-         "Apps by KoolHippo LLC: Kurotone, Kiramote and Pochipad.",
-         f"""<section class="wrap">
+         "Apps by KoolHippo LLC: Kurotone for Steam and Android, Kiramote and Pochipad.",
+         """<section class="wrap">
   <h1>Our apps</h1>
-  <p class="lead">These apps are in development and are not on sale yet. Store links will appear here when each one launches.</p>
-  <div class="grid3">{app_cards()}</div>
-  <p class="note">Names, features and platforms may change before release.</p>
+  <p class="lead">All of our apps are in development and not on sale yet. Store links will appear here when each one launches.</p>
+
+  <article class="app-detail" id="kurotone">
+    <div class="app-head"><h2>Kurotone</h2><span class="jp" lang="ja">黒トーン</span></div>
+    <p class="meta"><span class="pill soon">Coming soon</span><span class="pill">Steam (PC)</span><span class="pill">Android</span></p>
+    <p>A manga-style art studio. Open a sketch or photo and turn it into clean ink lines, screentone or cel shading in one click, then practice drawing it yourself.</p>
+    <ul class="ticks">
+      <li>16 line-art styles, including clean anime lines, bold manga ink, screentone, cel shading and speed or focus lines.</li>
+      <li>Practice mode with a side-by-side guide, timer and accuracy score.</li>
+      <li>Gesture drawing sessions using your own reference folders.</li>
+      <li>Pen pressure and eraser support, and export to PNG, PSD and SVG.</li>
+    </ul>
+  </article>
+
+  <article class="app-detail" id="kiramote">
+    <div class="app-head"><h2>Kiramote</h2><span class="jp" lang="ja">キラモテ</span></div>
+    <p class="meta"><span class="pill soon">Coming soon</span><span class="pill">Steam (PC)</span></p>
+    <p>A sparkly emote maker for streamers and artists. Animate your own artwork with a simple keyframe editor.</p>
+    <ul class="ticks">
+      <li>Remove backgrounds, touch up edges and add a sticker outline or shadow.</li>
+      <li>Animate with ready-made presets or your own keyframes.</li>
+      <li>Export every size popular chat platforms ask for, checked against their file limits.</li>
+      <li>Works offline. Your art never leaves your computer.</li>
+    </ul>
+  </article>
+
+  <article class="app-detail" id="pochipad">
+    <div class="app-head"><h2>Pochipad</h2><span class="jp" lang="ja">ポチパッド</span></div>
+    <p class="meta"><span class="pill soon">Coming soon</span><span class="pill">Steam (Windows)</span></p>
+    <p>A gamepad toolkit for the Windows desktop.</p>
+    <ul class="ticks">
+      <li>Move the mouse, click, scroll and type with a controller.</li>
+      <li>Window tools for games: borderless windows, ultrawide centering and cursor lock.</li>
+      <li>Pauses itself automatically while full-screen games and anti-cheat software run.</li>
+      <li>No drivers and no admin rights needed.</li>
+    </ul>
+  </article>
+  <p class="note">Names, features and platforms may change before release. Other product names belong to their owners.</p>
 </section>""")
 
     page("contact.html", "Contact",

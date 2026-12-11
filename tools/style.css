@@ -82,3 +82,50 @@ main section.wrap{padding-top:48px;padding-bottom:48px}
 .foot-links a:hover{color:var(--ink)}
 .copy{grid-column:1/-1}
 @media (max-width:640px){.foot{grid-template-columns:1fr}.hero{padding:40px 0 56px}.hero-art{width:130px;height:130px}}
+
+/* ---------- product tiles ---------- */
+.site-header{background:rgba(255,255,255,.72)}
+.tile{padding:96px 0 72px;overflow:hidden}
+.tile.dark{background:#0f0e17;color:#f5f4fa}
+.tile.light{background:#fbfaff}
+.tile.sparkle{background:radial-gradient(1200px 500px at 50% 0%,#3a2470 0%,#1b1330 55%,#0f0e17 100%);color:#fff}
+.tile-title{font-size:clamp(2.8rem,7vw,5.2rem);letter-spacing:-.04em;line-height:1;margin:.1em 0 .15em;font-weight:800}
+.tile-title.small{font-size:clamp(2.2rem,5vw,3.8rem)}
+.tile-sub{font-size:clamp(1.2rem,2.4vw,1.7rem);font-weight:500;margin:0 auto 18px;max-width:720px;opacity:.9}
+.tile.dark .tile-sub,.tile.sparkle .tile-sub{color:#d9d6ea}
+.links{display:flex;gap:22px;justify-content:center;align-items:center;flex-wrap:wrap;margin:0 0 40px}
+.links a{font-weight:600;text-decoration:none;font-size:1.05rem}
+.links a::after{content:" \203A"}
+.tile.dark .links a,.tile.sparkle .links a{color:#b9adff}
+.soon-tag{font-size:.85rem;font-weight:700;padding:6px 14px;border-radius:999px;background:#fde9f1;color:#c2457a}
+.tile.dark .soon-tag,.tile.sparkle .soon-tag{background:rgba(244,143,184,.16);color:#ffb3d1}
+.shot{margin:0 auto;max-width:960px}
+.shot img{width:100%;height:auto;display:block;border-radius:18px;box-shadow:0 30px 80px rgba(0,0,0,.35)}
+.tile.light .shot img{box-shadow:0 30px 70px rgba(29,27,46,.18)}
+.caption{color:var(--muted);margin:28px auto 0;max-width:620px;font-size:1.05rem}
+.tile.dark .caption,.tile.sparkle .caption{color:#a9a5bd}
+.tile .eyebrow{color:var(--pink)}
+.pad-wrap{max-width:520px;margin:0 auto}
+.pad{width:100%;height:auto;filter:drop-shadow(0 28px 40px rgba(124,108,240,.3))}
+.closing h2{font-size:clamp(2rem,5vw,3.4rem)}
+
+/* scroll reveal: pure CSS, only where supported, never hides content otherwise */
+@supports (animation-timeline: view()){
+  @media (prefers-reduced-motion:no-preference){
+    .reveal > .wrap{animation:rise linear both;animation-timeline:view();animation-range:entry 0% cover 30%}
+    @keyframes rise{from{opacity:0;transform:translateY(48px) scale(.98)}to{opacity:1;transform:none}}
+  }
+}
+
+/* apps page */
+.app-detail{border-top:1px solid var(--line);padding:40px 0 8px;scroll-margin-top:80px}
+.app-detail h2{margin:0;font-size:clamp(1.8rem,4vw,2.6rem)}
+.app-detail .app-head{justify-content:flex-start;gap:14px}
+@media (max-width:640px){.tile{padding:64px 0 48px}.links{margin-bottom:28px}}
+@media (max-width:640px){
+  .bar{flex-wrap:nowrap}
+  nav{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  nav::-webkit-scrollbar{display:none}
+  nav a{white-space:nowrap;padding:6px 9px;font-size:.85rem}
+  .brand small{display:none}
+}
