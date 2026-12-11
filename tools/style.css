@@ -146,3 +146,4 @@ nav a{font-size:.84rem;padding:5px 11px}
 .shot img{border-radius:20px}
 .values h3{font-size:1.7rem;letter-spacing:-.02em}
 @media (max-width:640px){.foot-cols{grid-template-columns:1fr 1fr}.foot-base{flex-direction:column}}
+.tm{margin:16px 0 0;font-size:.74rem;line-height:1.5;color:#8a879c;max-width:900px}

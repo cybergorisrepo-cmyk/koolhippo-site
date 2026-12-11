@@ -64,6 +64,7 @@ def page(fname, title, desc, body):
       <span>&copy; 2026 KoolHippo LLC. All rights reserved.</span>
       <span>An Alabama limited liability company &middot; United States</span>
     </div>
+    <p class="tm">Steam is a trademark of Valve Corporation. Android is a trademark of Google LLC. Windows is a trademark of the Microsoft group of companies. These names are used only to describe the platforms our apps are planned for; KoolHippo LLC is not affiliated with or endorsed by these companies. App screenshots are of our own software in development and may change.</p>
   </div>
 </footer>
 </body>
@@ -112,7 +113,7 @@ def build():
 
 <section class="tile dark reveal" id="kurotone">
   <div class="wrap center">
-    <p class="eyebrow">Coming to Steam and Android</p>
+    <p class="eyebrow">Planned for Steam and Android</p>
     <h2 class="tile-title">Kurotone</h2>
     <p class="tile-sub">Turn any sketch or photo into manga.</p>
     <p class="links"><a href="/apps.html#kurotone">Learn more</a><span class="soon-tag">Coming soon</span></p>
@@ -133,7 +134,7 @@ def build():
 
 <section class="tile sparkle reveal" id="kiramote">
   <div class="wrap center">
-    <p class="eyebrow">Coming to Steam</p>
+    <p class="eyebrow">Planned for Steam</p>
     <h2 class="tile-title">Kiramote</h2>
     <p class="tile-sub">Your art. Now it sparkles.</p>
     <p class="links"><a href="/apps.html#kiramote">Learn more</a><span class="soon-tag">Coming soon</span></p>
@@ -145,7 +146,7 @@ def build():
 
 <section class="tile light reveal" id="pochipad">
   <div class="wrap center">
-    <p class="eyebrow">Coming to Steam</p>
+    <p class="eyebrow">Planned for Steam</p>
     <h2 class="tile-title">Pochipad</h2>
     <p class="tile-sub">Your couch. Your PC. One controller.</p>
     <p class="links"><a href="/apps.html#pochipad">Learn more</a><span class="soon-tag">Coming soon</span></p>
@@ -341,25 +342,28 @@ def build():
   through third-party stores, and that store's terms and refund policy will apply to your purchase in addition to the
   app's EULA.</p>
 
-  <h2>4. Links to other sites</h2>
+  <h2>4. Trademarks</h2>
+  <p>Platform names such as Steam, Android and Windows are trademarks of their owners and are used only to describe where our apps are planned to be available. We are not affiliated with or endorsed by those companies. All artwork, logos and illustrations on this site were created for KoolHippo LLC; no third-party logos are used.</p>
+
+  <h2>5. Links to other sites</h2>
   <p>This site may link to stores and other websites we don't control. We aren't responsible for their content or practices.</p>
 
-  <h2>5. Disclaimer</h2>
+  <h2>6. Disclaimer</h2>
   <p>This site is provided "as is" and "as available", without warranties of any kind, to the fullest extent
   permitted by law.</p>
 
-  <h2>6. Limitation of liability</h2>
+  <h2>7. Limitation of liability</h2>
   <p>To the fullest extent permitted by law, KoolHippo LLC will not be liable for any indirect, incidental, special or
   consequential damages arising from your use of this site.</p>
 
-  <h2>7. Governing law</h2>
+  <h2>8. Governing law</h2>
   <p>These terms are governed by the laws of the State of Alabama, United States, without regard to its conflict of
   law rules.</p>
 
-  <h2>8. Changes</h2>
+  <h2>9. Changes</h2>
   <p>We may update these terms from time to time. The date at the top shows the latest version.</p>
 
-  <h2>9. Contact</h2>
+  <h2>10. Contact</h2>
   <p>Questions? Email <a href="mailto:{CONTACT}">{CONTACT}</a>.</p>
 </section>""")
 
