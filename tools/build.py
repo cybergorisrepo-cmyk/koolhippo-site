@@ -1,0 +1,288 @@
+#!/usr/bin/env python3
+"""Builds the static koolhippo.com site into the given output folder."""
+import sys, pathlib
+
+OUT = pathlib.Path(sys.argv[1])
+CONTACT = "CONTACT_EMAIL_PLACEHOLDER"  # replaced once the owner gives an address
+UPDATED = "December 11, 2026"
+
+LOGO = """<svg class="logo" viewBox="0 0 64 64" aria-hidden="true">
+<circle cx="17" cy="17" r="5.5" fill="#7c6cf0"/><circle cx="47" cy="17" r="5.5" fill="#7c6cf0"/>
+<circle cx="17" cy="17" r="2.5" fill="#f7a8c4"/><circle cx="47" cy="17" r="2.5" fill="#f7a8c4"/>
+<ellipse cx="32" cy="34" rx="22" ry="20" fill="#9b8cff"/>
+<ellipse cx="32" cy="45" rx="20" ry="12" fill="#c9c0ff"/>
+<circle cx="25" cy="30" r="3" fill="#1e1a3a"/><circle cx="39" cy="30" r="3" fill="#1e1a3a"/>
+<circle cx="26" cy="29" r="1" fill="#fff"/><circle cx="40" cy="29" r="1" fill="#fff"/>
+<ellipse cx="27" cy="44" rx="2" ry="2.6" fill="#6a5ad8"/><ellipse cx="37" cy="44" rx="2" ry="2.6" fill="#6a5ad8"/>
+<ellipse cx="17" cy="38" rx="3.5" ry="2" fill="#f7a8c4" opacity=".8"/><ellipse cx="47" cy="38" rx="3.5" ry="2" fill="#f7a8c4" opacity=".8"/>
+</svg>"""
+
+NAV = [("index.html", "Home"), ("about.html", "About"), ("apps.html", "Apps"),
+       ("contact.html", "Contact"), ("privacy.html", "Privacy"), ("terms.html", "Terms")]
+
+
+def page(fname, title, desc, body):
+    links = "".join(
+        f'<a href="/{"" if f == "index.html" else f}"{" aria-current=\"page\"" if f == fname else ""}>{n}</a>'
+        for f, n in NAV)
+    full_title = "KoolHippo LLC" if fname == "index.html" else f"{title} | KoolHippo LLC"
+    html = f"""<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{full_title}</title>
+<meta name="description" content="{desc}">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/style.css">
+<meta property="og:title" content="{full_title}">
+<meta property="og:description" content="{desc}">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://koolhippo.com/{'' if fname == 'index.html' else fname}">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap bar">
+    <a class="brand" href="/">{LOGO}<span>KoolHippo <small>LLC</small></span></a>
+    <nav aria-label="Main">{links}</nav>
+  </div>
+</header>
+<main id="main">
+{body}
+</main>
+<footer class="site-footer">
+  <div class="wrap foot">
+    <div><strong>KoolHippo LLC</strong><br>An Alabama limited liability company.</div>
+    <div class="foot-links"><a href="/contact.html">Contact</a><a href="/privacy.html">Privacy Policy</a><a href="/terms.html">Terms of Use</a></div>
+    <div class="copy">&copy; 2026 KoolHippo LLC. All rights reserved.</div>
+  </div>
+</footer>
+</body>
+</html>
+"""
+    (OUT / fname).write_text(html, encoding="utf-8")
+
+
+APPS = [
+    ("Kurotone", "黒トーン", "Desktop &amp; Android",
+     "A manga-style art studio for turning sketches and photos into clean ink lines, screentones and "
+     "cel shading, with practice tools such as gesture drawing sessions to help artists improve."),
+    ("Kiramote", "キラモテ", "Desktop",
+     "A sparkly emote maker for streamers and artists. Animate your own artwork with a simple keyframe "
+     "editor and export emotes and badges in the sizes chat platforms ask for."),
+    ("Pochipad", "ポチパッド", "Windows",
+     "A gamepad toolkit for the desktop. Control your PC with a controller, and tidy up game windows "
+     "with borderless, centering and cursor-lock tools."),
+]
+
+
+def app_cards(limit=None):
+    out = []
+    for name, jp, plat, text in APPS[:limit]:
+        out.append(f"""<article class="card app">
+  <div class="app-head"><h3>{name}</h3><span class="jp" lang="ja">{jp}</span></div>
+  <p class="meta"><span class="pill soon">Coming soon</span><span class="pill">{plat}</span></p>
+  <p>{text}</p>
+</article>""")
+    return "\n".join(out)
+
+
+def build():
+    OUT.mkdir(parents=True, exist_ok=True)
+
+    page("index.html", "Home",
+         "KoolHippo LLC is an independent software studio in Alabama making cute, simple creative apps.",
+         f"""<section class="hero">
+  <div class="wrap center">
+    <div class="hero-art" aria-hidden="true">{LOGO}</div>
+    <h1>Small apps.<br><span class="grad">Big smiles.</span></h1>
+    <p class="lead">KoolHippo LLC makes cute, simple software for artists, creators and players.</p>
+    <p class="cta"><a class="btn" href="/apps.html">Meet the apps</a><a class="btn ghost" href="/about.html">About us</a></p>
+  </div>
+</section>
+<section class="band">
+  <div class="wrap grid3 values">
+    <div><h3>Private.</h3><p>Your files stay on your device. No ads. No data sold.</p></div>
+    <div><h3>Yours.</h3><p>What you make with our tools belongs to you.</p></div>
+    <div><h3>Honest.</h3><p>Clear prices. Real support from the people who build it.</p></div>
+  </div>
+</section>
+<section class="wrap">
+  <p class="eyebrow center">Coming soon</p>
+  <h2 class="center">Three apps in the works.</h2>
+  <div class="grid3">{app_cards()}</div>
+</section>
+<section class="wrap center closing">
+  <h2>Made in Alabama. Made with care.</h2>
+  <p><a class="btn" href="/contact.html">Say hello</a></p>
+</section>""")
+
+    page("about.html", "About",
+         "About KoolHippo LLC, an Alabama software company.",
+         """<section class="wrap narrow">
+  <h1>About KoolHippo LLC</h1>
+  <p class="lead">KoolHippo LLC is a small, independent software company organized in the State of Alabama.</p>
+  <p>We make focused tools for creative people: apps for drawing, animating and playing that feel good to use and
+  don't get in the way. Our designs borrow from the cute, playful style of Japanese apps and games, which is why our
+  products have names like Kurotone and Kiramote.</p>
+  <h2>How we work</h2>
+  <ul class="ticks">
+    <li>We build and test our own software, and we keep our apps small and fast.</li>
+    <li>We publish our apps under the KoolHippo LLC name on official stores such as Steam.</li>
+    <li>We follow each store's rules, including clear disclosure when any content was made with the help of AI tools.</li>
+    <li>We answer support requests ourselves.</li>
+  </ul>
+  <h2>Company details</h2>
+  <dl class="facts">
+    <dt>Legal name</dt><dd>KoolHippo LLC</dd>
+    <dt>Type</dt><dd>Limited liability company</dd>
+    <dt>State</dt><dd>Alabama, United States</dd>
+    <dt>Website</dt><dd>koolhippo.com</dd>
+  </dl>
+</section>""")
+
+    page("apps.html", "Apps",
+         "Apps by KoolHippo LLC: Kurotone, Kiramote and Pochipad.",
+         f"""<section class="wrap">
+  <h1>Our apps</h1>
+  <p class="lead">These apps are in development and are not on sale yet. Store links will appear here when each one launches.</p>
+  <div class="grid3">{app_cards()}</div>
+  <p class="note">Names, features and platforms may change before release.</p>
+</section>""")
+
+    page("contact.html", "Contact",
+         "Contact KoolHippo LLC for app support, business or press.",
+         f"""<section class="wrap narrow">
+  <h1>Contact &amp; support</h1>
+  <p class="lead">Questions about an app, a bug to report, or a business inquiry? We'd love to hear from you.</p>
+  <div class="card contact">
+    <h2>Email</h2>
+    <p><a class="big" href="mailto:{CONTACT}">{CONTACT}</a></p>
+    <p>We usually reply within two business days.</p>
+  </div>
+  <h2>Getting help faster</h2>
+  <ul class="ticks">
+    <li>Tell us which app and version you are using, and your operating system.</li>
+    <li>Describe what you expected and what happened instead.</li>
+    <li>Screenshots help a lot. Please don't send passwords or payment details by email.</li>
+  </ul>
+  <p>For privacy requests, such as asking what data we hold about you, write to the same address with "Privacy" in the subject line.</p>
+</section>""")
+
+    page("privacy.html", "Privacy Policy",
+         "Privacy Policy for KoolHippo LLC's website and apps.",
+         f"""<section class="wrap narrow legal">
+  <h1>Privacy Policy</h1>
+  <p class="meta">Last updated: {UPDATED}</p>
+  <p>This policy explains how KoolHippo LLC ("KoolHippo", "we", "us") handles information through this website
+  (koolhippo.com) and the software we publish ("our apps"). An app may have its own privacy notice with more detail;
+  where it does, that notice applies to that app together with this policy.</p>
+
+  <h2>1. Information we collect</h2>
+  <p><strong>This website.</strong> The site is a simple static website. It does not use advertising cookies,
+  analytics trackers or sign-in accounts. Like any web server, our hosting provider may record standard technical
+  logs (such as IP address, browser type and the pages requested) to keep the site running and secure.</p>
+  <p><strong>Our apps.</strong> Our apps are designed to work on your device. Files you open or create stay on your
+  device unless you choose to share or export them. Our apps do not include advertising and do not sell personal data.</p>
+  <p><strong>When you contact us.</strong> If you email us, we receive your email address and whatever you include in
+  your message. We use it only to answer you.</p>
+  <p><strong>Store platforms.</strong> If you get one of our apps from a store such as Steam, Google Play or the
+  Microsoft Store, that store handles your purchase and account information under its own privacy policy. We receive
+  only the limited information the store shares with publishers, such as sales and crash or achievement statistics.</p>
+
+  <h2>2. How we use information</h2>
+  <ul><li>To provide, support and improve our website and apps.</li>
+  <li>To answer your questions and support requests.</li>
+  <li>To keep our services secure and to comply with the law.</li></ul>
+
+  <h2>3. Sharing</h2>
+  <p>We do not sell or rent personal information. We share information only with service providers that help us run
+  our business (such as web hosting and email), when the law requires it, or to protect the rights and safety of
+  our users or the company.</p>
+
+  <h2>4. Children</h2>
+  <p>Our website and apps are not directed to children under 13, and we do not knowingly collect personal
+  information from them. If you believe a child has sent us personal information, contact us and we will delete it.</p>
+
+  <h2>5. Retention and security</h2>
+  <p>We keep emails and support records only as long as needed to help you and meet legal obligations. We use
+  reasonable measures to protect information, but no method of transmission or storage is completely secure.</p>
+
+  <h2>6. Your choices and rights</h2>
+  <p>You can ask us to access, correct or delete personal information we hold about you by emailing
+  <a href="mailto:{CONTACT}">{CONTACT}</a>. Depending on where you live, you may have additional rights under laws
+  such as the GDPR or state privacy laws in the United States, and we will honor requests as those laws require.</p>
+
+  <h2>7. International users</h2>
+  <p>KoolHippo LLC is based in the United States. If you contact us from another country, your information will be
+  processed in the United States.</p>
+
+  <h2>8. Changes</h2>
+  <p>We may update this policy. We'll change the date at the top when we do, and significant changes will be noted on this page.</p>
+
+  <h2>9. Contact</h2>
+  <p>KoolHippo LLC, Alabama, United States. Email: <a href="mailto:{CONTACT}">{CONTACT}</a></p>
+</section>""")
+
+    page("terms.html", "Terms of Use",
+         "Terms of Use for the KoolHippo LLC website.",
+         f"""<section class="wrap narrow legal">
+  <h1>Terms of Use</h1>
+  <p class="meta">Last updated: {UPDATED}</p>
+  <p>These terms apply to your use of the koolhippo.com website, operated by KoolHippo LLC, an Alabama limited
+  liability company. Each of our apps comes with its own end user license agreement (EULA), which governs your use of
+  that app.</p>
+
+  <h2>1. Using this site</h2>
+  <p>You may browse this site for personal, non-commercial purposes. Please don't misuse it, for example by trying
+  to break its security, overload it, or copy its content for resale.</p>
+
+  <h2>2. Intellectual property</h2>
+  <p>The KoolHippo name, the hippo logo, app names such as Kurotone, Kiramote and Pochipad, and the content of this
+  site are owned by KoolHippo LLC. Nothing here grants you a license to use them except as allowed by law. Other
+  product names mentioned belong to their respective owners.</p>
+
+  <h2>3. Apps and purchases</h2>
+  <p>Apps listed as "coming soon" are not yet available for purchase. When an app is released, it will be sold
+  through third-party stores, and that store's terms and refund policy will apply to your purchase in addition to the
+  app's EULA.</p>
+
+  <h2>4. Links to other sites</h2>
+  <p>This site may link to stores and other websites we don't control. We aren't responsible for their content or practices.</p>
+
+  <h2>5. Disclaimer</h2>
+  <p>This site is provided "as is" and "as available", without warranties of any kind, to the fullest extent
+  permitted by law.</p>
+
+  <h2>6. Limitation of liability</h2>
+  <p>To the fullest extent permitted by law, KoolHippo LLC will not be liable for any indirect, incidental, special or
+  consequential damages arising from your use of this site.</p>
+
+  <h2>7. Governing law</h2>
+  <p>These terms are governed by the laws of the State of Alabama, United States, without regard to its conflict of
+  law rules.</p>
+
+  <h2>8. Changes</h2>
+  <p>We may update these terms from time to time. The date at the top shows the latest version.</p>
+
+  <h2>9. Contact</h2>
+  <p>Questions? Email <a href="mailto:{CONTACT}">{CONTACT}</a>.</p>
+</section>""")
+
+    page("404.html", "Page not found", "Page not found.",
+         """<section class="wrap narrow center">
+  <h1>Page not found</h1>
+  <p class="lead">This hippo wandered off. Let's get you back home.</p>
+  <p><a class="btn" href="/">Go to the home page</a></p>
+</section>""")
+
+    (OUT / "favicon.svg").write_text(LOGO.replace('class="logo" ', 'xmlns="http://www.w3.org/2000/svg" ').replace(' aria-hidden="true"', ""), encoding="utf-8")
+    
+    (OUT / "robots.txt").write_text("User-agent: *\nAllow: /\nSitemap: https://koolhippo.com/sitemap.xml\n")
+    urls = "".join(f"<url><loc>https://koolhippo.com/{'' if f == 'index.html' else f}</loc></url>" for f, _ in NAV)
+    (OUT / "sitemap.xml").write_text(f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{urls}</urlset>\n')
+
+
+if __name__ == "__main__":
+    build()
