@@ -182,7 +182,7 @@ body{-webkit-tap-highlight-color:rgba(124,108,240,.15)}
   nav a{min-height:44px;display:inline-flex;align-items:center;padding:0 10px;font-size:.92rem}
   .brand{min-height:44px}
   .links a{display:inline-flex;align-items:center;min-height:44px}
-  .foot-cols a{padding:11px 0;margin:0}
+  .foot-cols a{padding:12px 0;margin:0}
   .contact .big{display:inline-block;padding:8px 0}
   .btn{padding:14px 26px;font-size:1rem}
   .cta .btn{flex:1 1 140px;text-align:center}
