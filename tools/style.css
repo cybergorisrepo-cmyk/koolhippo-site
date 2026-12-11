@@ -147,3 +147,9 @@ nav a{font-size:.84rem;padding:5px 11px}
 .values h3{font-size:1.7rem;letter-spacing:-.02em}
 @media (max-width:640px){.foot-cols{grid-template-columns:1fr 1fr}.foot-base{flex-direction:column}}
 .tm{margin:16px 0 0;font-size:.74rem;line-height:1.5;color:#8a879c;max-width:900px}
+.brand .logo{flex:none}
+@media (max-width:640px){
+  nav a[href="/privacy.html"],nav a[href="/terms.html"]{display:none}
+  .bar{gap:8px}
+}
+@media (max-width:380px){nav a[href="/"]{display:none}}
