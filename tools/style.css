@@ -129,3 +129,20 @@ main section.wrap{padding-top:48px;padding-bottom:48px}
   nav a{white-space:nowrap;padding:6px 9px;font-size:.85rem}
   .brand small{display:none}
 }
+
+/* ---------- premium polish ---------- */
+.bar{min-height:52px}
+nav a{font-size:.84rem;padding:5px 11px}
+.site-footer{background:#f6f5fa;border-top:none;padding:44px 0 28px;margin-top:0;font-size:.82rem}
+.foot-cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;padding-bottom:28px;border-bottom:1px solid var(--line)}
+.foot-cols h4{margin:0 0 10px;font-size:.82rem;color:var(--ink);font-weight:650}
+.foot-cols a{display:block;color:var(--muted);text-decoration:none;margin:6px 0}
+.foot-cols a:hover{color:var(--ink);text-decoration:underline}
+.foot-base{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding-top:18px;color:var(--muted)}
+.hero{padding:88px 0 104px;background:radial-gradient(900px 420px at 50% 0%,#f3f0ff 0%,#fff 70%)}
+.hero-art{width:150px;height:150px}
+.btn{padding:12px 24px;font-size:.98rem}
+.btn:focus-visible,nav a:focus-visible,.links a:focus-visible{outline:3px solid var(--purple);outline-offset:3px}
+.shot img{border-radius:20px}
+.values h3{font-size:1.7rem;letter-spacing:-.02em}
+@media (max-width:640px){.foot-cols{grid-template-columns:1fr 1fr}.foot-base{flex-direction:column}}
