@@ -21,6 +21,10 @@ NAV = [("index.html", "Home"), ("about.html", "About"), ("apps.html", "Apps"),
        ("contact.html", "Contact"), ("privacy.html", "Privacy"), ("terms.html", "Terms")]
 
 
+import hashlib as _h, pathlib as _p
+CSS_VER = _h.sha256((_p.Path(__file__).parent / "style.css").read_bytes()).hexdigest()[:10]
+
+
 def page(fname, title, desc, body):
     links = "".join(
         f'<a href="/{"" if f == "index.html" else f}"{" aria-current=\"page\"" if f == fname else ""}>{n}</a>'
@@ -40,7 +44,7 @@ def page(fname, title, desc, body):
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta name="theme-color" content="#ffffff">{NOINDEX}
 <link rel="preload" href="/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/style.css?v={CSS_VER}">
 <meta property="og:title" content="{full_title}">
 <meta property="og:description" content="{desc}">
 <meta property="og:type" content="website">
