@@ -31,6 +31,8 @@ def page(fname, title, desc, body):
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <title>{full_title}</title>
 <meta name="description" content="{desc}">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
