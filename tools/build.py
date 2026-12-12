@@ -5,6 +5,8 @@ import sys, pathlib
 OUT = pathlib.Path(sys.argv[1])
 CONTACT = "koolhippollc@gmail.com"
 UPDATED = "December 11, 2026"
+TERMS_UPDATED = "December 12, 2026"
+PRIVACY_UPDATED = "December 12, 2026"
 
 LOGO = """<svg class="logo" viewBox="0 0 64 64" aria-hidden="true">
 <circle cx="17" cy="17" r="5.5" fill="#7c6cf0"/><circle cx="47" cy="17" r="5.5" fill="#7c6cf0"/>
@@ -17,20 +19,49 @@ LOGO = """<svg class="logo" viewBox="0 0 64 64" aria-hidden="true">
 <ellipse cx="17" cy="38" rx="3.5" ry="2" fill="#f7a8c4" opacity=".8"/><ellipse cx="47" cy="38" rx="3.5" ry="2" fill="#f7a8c4" opacity=".8"/>
 </svg>"""
 
+
+
+
+
 NAV = [("index.html", "Home"), ("about.html", "About"), ("apps.html", "Apps"),
        ("contact.html", "Contact"), ("privacy.html", "Privacy"), ("terms.html", "Terms")]
 
-
-import hashlib as _h, pathlib as _p
+import hashlib as _h, pathlib as _p, json as _json
 CSS_VER = _h.sha256((_p.Path(__file__).parent / "style.css").read_bytes()).hexdigest()[:10]
+SITE = "https://koolhippo.com"
+OG_IMAGE = SITE + "/img/og-koolhippo-v1.png"
+# Netlify "pretty URLs" serves /about.html as /about, so search engines get the short address.
+def clean_url(fname):
+    return SITE + "/" + ("" if fname == "index.html" else fname[:-5])
 
 
-def page(fname, title, desc, body):
+def ld(data):
+    """JSON-LD block (data only, never run by the browser, so the strict CSP is unaffected)."""
+    text = _json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
+    return f'\n<script type="application/ld+json">{text}</script>'
+
+
+ORG = {"@type": "Organization", "@id": SITE + "/#org", "name": "KoolHippo LLC", "url": SITE + "/",
+       "logo": SITE + "/apple-touch-icon.png", "email": CONTACT,
+       "founder": {"@type": "Person", "name": "Wesly Goris"},
+       "address": {"@type": "PostalAddress", "addressRegion": "AL", "addressCountry": "US"},
+       "description": "Independent Alabama software company making cute, simple apps for artists, creators and players."}
+
+
+def page(fname, title, desc, body, extra_ld=None):
     links = "".join(
         f'<a href="/{"" if f == "index.html" else f}"{" aria-current=\"page\"" if f == fname else ""}>{n}</a>'
         for f, n in NAV)
     NOINDEX = '\n<meta name="robots" content="noindex">' if fname == "404.html" else ""
-    full_title = "KoolHippo LLC" if fname == "index.html" else f"{title} | KoolHippo LLC"
+    full_title = "KoolHippo LLC | Cute, simple apps from Alabama" if fname == "index.html" else f"{title} | KoolHippo LLC"
+    canon = "" if fname == "404.html" else f'\n<link rel="canonical" href="{clean_url(fname)}">'
+    graph = [ORG]
+    if fname == "index.html":
+        graph.append({"@type": "WebSite", "@id": SITE + "/#site", "url": SITE + "/", "name": "KoolHippo",
+                      "publisher": {"@id": SITE + "/#org"}, "inLanguage": "en-US"})
+    graph += extra_ld or []
+    jsonld = "" if fname == "404.html" else ld({"@context": "https://schema.org", "@graph": graph})
+    foot_apps = "".join(f'<a href="/apps.html#{a["id"]}">{a["name"]}</a>' for a in APPS)
     html = f"""<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -39,16 +70,22 @@ def page(fname, title, desc, body):
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self' data:; font-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>{full_title}</title>
-<meta name="description" content="{desc}">
+<meta name="description" content="{desc}">{canon}
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta name="theme-color" content="#ffffff">{NOINDEX}
 <link rel="preload" href="/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/style.css?v={CSS_VER}">
+<meta property="og:site_name" content="KoolHippo LLC">
 <meta property="og:title" content="{full_title}">
 <meta property="og:description" content="{desc}">
 <meta property="og:type" content="website">
-<meta property="og:url" content="https://koolhippo.com/{'' if fname == 'index.html' else fname}">
+<meta property="og:url" content="{clean_url(fname)}">
+<meta property="og:image" content="{OG_IMAGE}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="KoolHippo LLC hippo logo with the app icons for Kurotone, Kiramote, Pochipad, Mochikaba, Otonikki and Kirikaba">
+<meta name="twitter:card" content="summary_large_image">{jsonld}
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -64,15 +101,15 @@ def page(fname, title, desc, body):
 <footer class="site-footer">
   <div class="wrap">
     <div class="foot-cols">
-      <div><h2 class="foot-h">Apps</h2><a href="/apps.html#kurotone">Kurotone</a><a href="/apps.html#kiramote">Kiramote</a><a href="/apps.html#pochipad">Pochipad</a></div>
-      <div><h2 class="foot-h">Company</h2><a href="/about.html">About KoolHippo</a><a href="/contact.html">Contact &amp; support</a></div>
+      <div><h2 class="foot-h">Apps</h2><div class="foot-apps">{foot_apps}</div></div>
+      <div><h2 class="foot-h">Company</h2><a href="/about.html">About KoolHippo</a><a href="/contact.html">Contact &amp; support</a><a href="/contact.html#accessibility">Accessibility</a></div>
       <div><h2 class="foot-h">Legal</h2><a href="/privacy.html">Privacy Policy</a><a href="/terms.html">Terms of Use</a></div>
     </div>
     <div class="foot-base">
       <span>&copy; 2026 KoolHippo LLC. All rights reserved.</span>
       <span>An Alabama limited liability company &middot; United States</span>
     </div>
-    <p class="tm">Steam is a trademark of Valve Corporation. Android is a trademark of Google LLC. Windows is a trademark of the Microsoft group of companies. These names are used only to describe the platforms our apps are planned for; KoolHippo LLC is not affiliated with or endorsed by these companies. App screenshots are of our own software in development and may change.</p>
+    <p class="tm">Kurotone, Kiramote, Pochipad, Mochikaba, Otonikki, Kirikaba and KoolHippo are trademarks of KoolHippo LLC. Steam is a trademark of Valve Corporation. Android is a trademark of Google LLC. Windows is a trademark of the Microsoft group of companies. These platform names are used only to describe where our apps are planned to be available; KoolHippo LLC is not affiliated with or endorsed by these companies. App screenshots are of our own software in development and may change.</p>
   </div>
 </footer>
 </body>
@@ -81,53 +118,148 @@ def page(fname, title, desc, body):
     (OUT / fname).write_text(html, encoding="utf-8")
 
 
+# The public line-up. Internal tools (Hondana, Tax Desk, StockThumbs) are never listed here.
 APPS = [
-    ("Kurotone", "黒トーン", "Desktop &amp; Android",
-     "A manga-style art studio for turning sketches and photos into clean ink lines, screentones and "
-     "cel shading, with practice tools such as gesture drawing sessions to help artists improve."),
-    ("Kiramote", "キラモテ", "Desktop",
-     "A sparkly emote maker for streamers and artists. Animate your own artwork with a simple keyframe "
-     "editor and export emotes and badges in the sizes chat platforms ask for."),
-    ("Pochipad", "ポチパッド", "Windows",
-     "A gamepad toolkit for the desktop. Control your PC with a controller, and tidy up game windows "
-     "with borderless, centering and cursor-lock tools."),
+    dict(id="kurotone", name="Kurotone", jp="黒トーン", plats=["Steam (PC)", "Android"], status="Coming soon",
+         line="Turn sketches and photos into manga-style art.",
+         short="A manga-style art studio for clean ink lines, screentone and cel shading, with drawing practice built in.",
+         cat="DesignApplication", os="Windows, Android",
+         feats=["16 line-art styles, including clean anime lines, bold manga ink, screentone, cel shading and speed or focus lines.",
+                "Practice mode with a side-by-side guide, timer and accuracy score.",
+                "Gesture drawing sessions using your own reference folders.",
+                "Pen pressure and eraser support, and export to PNG, PSD and SVG."]),
+    dict(id="kiramote", name="Kiramote", jp="キラモテ", plats=["Steam (PC)"], status="Coming soon",
+         line="Your art. Now it sparkles.",
+         short="A sparkly emote maker for streamers and artists. Clean up, animate and export your own art.",
+         cat="MultimediaApplication", os="Windows",
+         feats=["Remove backgrounds, touch up edges and add a sticker outline or shadow.",
+                "Animate with ready-made presets or your own keyframes.",
+                "Export every size popular chat platforms ask for, checked against their file limits.",
+                "Designed to work offline. Your art stays on your computer unless you export or share it."]),
+    dict(id="pochipad", name="Pochipad", jp="ポチパッド", plats=["Steam (Windows)"], status="Coming soon",
+         line="Your couch. Your PC. One controller.",
+         short="Drive your Windows desktop with a gamepad, plus borderless and window tools for games.",
+         cat="UtilitiesApplication", os="Windows",
+         feats=["Move the mouse, click, scroll and type with a controller.",
+                "Window tools for games: borderless windows, ultrawide centering and cursor lock.",
+                "Designed to pause itself while full-screen games and anti-cheat software run.",
+                "Designed to need no drivers and no admin rights."]),
+    dict(id="mochikaba", name="Mochikaba", jp="モチカバ", plats=["Steam (Windows)"], status="Coming soon",
+         line="A tiny hippo friend for your desktop.",
+         short="A cozy desktop pet. Feed it watermelon, play mini-games and keep each other company while you work.",
+         cat="GameApplication", os="Windows",
+         feats=["A cute hippo that lives on your desktop, plus a cat and a dog to choose from at the start.",
+                "More animal friends, outfits and achievements unlocked by playing, never by paying or by random draws.",
+                "A gentle focus timer, a melon garden and the Melon Catch mini-game.",
+                "Designed to stay light on your PC and to hide while you play full-screen games."]),
+    dict(id="otonikki", name="Otonikki", jp="おとにっき", plats=["Steam (PC)"], status="Coming soon",
+         line="Your music. Your year. Your diary.",
+         short="A cute music player for the songs you own, with listening stats and a song diary.",
+         cat="MultimediaApplication", os="Windows",
+         feats=["Plays the music files already on your computer. No account and no streaming needed.",
+                "Listening stats: top songs, artists and hours, plus a yearly recap card you can share.",
+                "A song diary for the moments behind the music, with cute stickers and buddy characters.",
+                "Your listening history stays on your device."]),
+    dict(id="kirikaba", name="Kirikaba", jp="キリカバ", plats=["Steam (Windows)"], status="In development",
+         line="Edit videos faster, with optional AI help.",
+         short="A friendly video editor for creators, with captions and an optional AI assistant you can switch off.",
+         cat="MultimediaApplication", os="Windows",
+         feats=["A simple timeline for cutting clips, music and titles.",
+                "Captions made on your own computer, plus audio and color touch-ups.",
+                "An optional AI assistant that suggests cuts, hooks and titles. You approve every change, and the editor works fully with AI turned off.",
+                "Export settings for popular video and social platforms."]),
 ]
+APP = {a["id"]: a for a in APPS}
 
 
-def app_cards(limit=None):
+def icon(app_id, size, alt="", cls=""):
+    c = f' class="{cls}"' if cls else ""
+    return (f'<img{c} src="/img/apps/{app_id}-v2-256.webp" srcset="/img/apps/{app_id}-v2-512.webp 2x" '
+            f'width="{size}" height="{size}" alt="{alt}" loading="lazy" decoding="async">')
+
+
+def tags(a):
+    st = "dev" if a["status"] == "In development" else "soon"
+    return (f'<p class="tags"><span class="pill {st}">{a["status"]}</span>'
+            + "".join(f'<span class="pill">{p}</span>' for p in a["plats"]) + "</p>")
+
+
+def app_grid():
     out = []
-    for name, jp, plat, text in APPS[:limit]:
-        out.append(f"""<article class="card app">
-  <div class="app-head"><h3>{name}</h3><span class="jp" lang="ja">{jp}</span></div>
-  <p class="meta"><span class="pill soon">Coming soon</span><span class="pill">{plat}</span></p>
-  <p>{text}</p>
-</article>""")
+    for a in APPS:
+        out.append(f"""<li><article class="app-card">
+  {icon(a['id'], 72)}
+  <h3><a class="stretch" href="/apps.html#{a['id']}">{a['name']}</a> <span class="jp" lang="ja">{a['jp']}</span></h3>
+  {tags(a)}
+  <p>{a['short']}</p>
+  <span class="more" aria-hidden="true">Learn more</span>
+</article></li>""")
     return "\n".join(out)
+
+
+def next_card(a, theme):
+    feats = "".join(f"<li>{f}</li>" for f in a["feats"][:3])
+    return f"""<article class="next {theme}">
+  {icon(a['id'], 72)}
+  <h3>{a['name']} <span class="jp" lang="ja">{a['jp']}</span></h3>
+  <p class="line">{a['line']}</p>
+  {tags(a)}
+  <ul>{feats}</ul>
+  <p><a href="/apps.html#{a['id']}">Learn more<span class="sr"> about {a['name']}</span> &#8250;</a></p>
+</article>"""
+
+
+def software_ld():
+    return [{"@type": "SoftwareApplication", "@id": f"{SITE}/apps#{a['id']}", "name": a["name"],
+             "alternateName": a["jp"], "description": a["short"], "applicationCategory": a["cat"],
+             "operatingSystem": a["os"], "url": f"{SITE}/apps#{a['id']}",
+             "image": f"{SITE}/img/apps/{a['id']}-v2-512.webp",
+             "publisher": {"@id": SITE + "/#org"}, "author": {"@id": SITE + "/#org"}} for a in APPS]
 
 
 def build():
     OUT.mkdir(parents=True, exist_ok=True)
+    icon_row = "".join(f'<li><a href="/apps.html#{a["id"]}">{icon(a["id"], 72, a["name"])}</a></li>' for a in APPS)
+    k = APP
 
     page("index.html", "Home",
-         "KoolHippo LLC is an independent Alabama software studio making cute, simple apps for artists, creators and players.",
+         "KoolHippo LLC is an independent Alabama software studio making cute, simple apps for artists, creators and players: Kurotone, Kiramote, Pochipad, Mochikaba, Otonikki and Kirikaba.",
          f"""<section class="hero">
   <div class="wrap center">
     <div class="hero-art" aria-hidden="true">{LOGO}</div>
     <h1>Small apps.<br><span class="grad">Big smiles.</span></h1>
     <p class="lead">KoolHippo LLC makes cute, simple software for artists, creators and players.</p>
-    <p class="cta"><a class="btn" href="#kurotone">Meet the apps</a><a class="btn ghost" href="/about.html">About us</a></p>
+    <p class="cta"><a class="btn" href="#lineup">Meet the apps</a><a class="btn ghost" href="/about.html">About us</a></p>
+    <nav aria-label="Our apps"><ul class="icon-row">{icon_row}</ul></nav>
+    <p class="icon-row-note">Six apps on the way. All in development.</p>
+  </div>
+</section>
+
+<section class="lineup" id="lineup" aria-labelledby="lineup-h">
+  <div class="wrap wide">
+    <div class="section-head">
+      <p class="eyebrow">The line-up</p>
+      <h2 id="lineup-h">Made for making things.</h2>
+      <p>Drawing, streaming, listening, editing and a little bit of play. Every app is in development and not on sale yet.</p>
+    </div>
+    <ul class="app-grid">
+{app_grid()}
+    </ul>
   </div>
 </section>
 
 <section class="tile dark reveal" id="kurotone">
-  <div class="wrap center">
-    <p class="eyebrow">Planned for Steam and Android</p>
-    <h2 class="tile-title">Kurotone</h2>
-    <p class="tile-sub">Turn your sketches and photos into manga-style art.</p>
-    <p class="links"><a href="/apps.html#kurotone">Learn more<span class="sr"> about Kurotone</span></a><span class="soon-tag">Coming soon</span></p>
+  <div class="wrap split">
+    <div class="split-text">
+      {icon('kurotone', 88, '', 'tile-icon')}
+      <p class="eyebrow">Planned for Steam and Android</p>
+      <h2 class="tile-title">Kurotone</h2>
+      <p class="tile-sub">{k['kurotone']['line']}</p>
+      <p class="links"><a href="/apps.html#kurotone">Learn more<span class="sr"> about Kurotone</span></a><span class="soon-tag">Coming soon</span></p>
+      <p class="caption">16 one-click styles planned, from clean anime lines to screentone and speed lines.</p>
+    </div>
     <figure class="shot shot-styles"><img src="/img/kurotone-styles.webp" width="956" height="672" loading="lazy" decoding="async"
       alt="Four Kurotone styles applied to the same still life: screentone, cel shading, focus lines and clean anime lines"></figure>
-    <p class="caption">16 one-click styles planned, from clean anime lines to screentone and speed lines.</p>
   </div>
 </section>
 
@@ -141,24 +273,31 @@ def build():
 </section>
 
 <section class="tile sparkle reveal" id="kiramote">
-  <div class="wrap center">
-    <p class="eyebrow">Planned for Steam</p>
-    <h2 class="tile-title">Kiramote</h2>
-    <p class="tile-sub">Your art. Now it sparkles.</p>
-    <p class="links"><a href="/apps.html#kiramote">Learn more<span class="sr"> about Kiramote</span></a><span class="soon-tag">Coming soon</span></p>
+  <div class="wrap split flip">
+    <div class="split-text">
+      {icon('kiramote', 88, '', 'tile-icon')}
+      <p class="eyebrow">Planned for Steam</p>
+      <h2 class="tile-title">Kiramote</h2>
+      <p class="tile-sub">{k['kiramote']['line']}</p>
+      <p class="links"><a href="/apps.html#kiramote">Learn more<span class="sr"> about Kiramote</span></a><span class="soon-tag">Coming soon</span></p>
+      <p class="caption">Clean up, animate and export emotes from your own artwork. Designed to work offline, without uploading your art.</p>
+    </div>
     <figure class="shot"><picture><source media="(max-width:900px)" srcset="/img/kiramote-editor-phone.webp" width="880" height="686">
       <img src="/img/kiramote-editor.webp" width="1280" height="800" loading="lazy" decoding="async"
       alt="Kiramote editor cleaning up a cute cat emote with live dark and light chat previews"></picture></figure>
-    <p class="caption">Clean up, animate and export emotes from your own artwork. Designed to work offline, without uploading your art.</p>
   </div>
 </section>
 
-<section class="tile light reveal" id="pochipad">
-  <div class="wrap center">
-    <p class="eyebrow">Planned for Steam</p>
-    <h2 class="tile-title">Pochipad</h2>
-    <p class="tile-sub">Your couch. Your PC. One controller.</p>
-    <p class="links"><a href="/apps.html#pochipad">Learn more<span class="sr"> about Pochipad</span></a><span class="soon-tag">Coming soon</span></p>
+<section class="tile white reveal" id="pochipad">
+  <div class="wrap split">
+    <div class="split-text">
+      {icon('pochipad', 88, '', 'tile-icon')}
+      <p class="eyebrow">Planned for Steam</p>
+      <h2 class="tile-title">Pochipad</h2>
+      <p class="tile-sub">{k['pochipad']['line']}</p>
+      <p class="links"><a href="/apps.html#pochipad">Learn more<span class="sr"> about Pochipad</span></a><span class="soon-tag">Coming soon</span></p>
+      <p class="caption">Drive your Windows desktop with a gamepad, plus borderless and window tools for games.</p>
+    </div>
     <div class="pad-wrap"><svg class="pad" viewBox="0 0 400 240" role="img" aria-label="Illustration of a game controller">
   <defs><linearGradient id="pg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9b8cff"/><stop offset="1" stop-color="#f48fb8"/></linearGradient></defs>
   <path d="M110 40h180c45 0 70 30 82 80l14 60c8 35-25 55-50 35l-40-35H104l-40 35c-25 20-58 0-50-35l14-60c12-50 37-80 82-80z" fill="url(#pg)"/>
@@ -168,7 +307,19 @@ def build():
   <circle cx="160" cy="160" r="18" fill="#1d1b2e" opacity=".25"/><circle cx="240" cy="160" r="18" fill="#1d1b2e" opacity=".25"/>
   <circle cx="200" cy="84" r="7" fill="#fff" opacity=".7"/>
 </svg></div>
-    <p class="caption">Drive your Windows desktop with a gamepad, plus borderless and window tools for games.</p>
+  </div>
+</section>
+
+<section class="tile light reveal" aria-labelledby="next-h">
+  <div class="wrap wide center">
+    <p class="eyebrow">Also on the way</p>
+    <h2 class="tile-title small" id="next-h">Cozy, musical and quick.</h2>
+    <p class="tile-sub">Three more apps in the works for your desktop.</p>
+    <div class="next-grid">
+{next_card(k['mochikaba'], 'mint')}
+{next_card(k['otonikki'], 'peach')}
+{next_card(k['kirikaba'], 'night')}
+    </div>
   </div>
 </section>
 
@@ -211,49 +362,30 @@ def build():
   </dl>
 </section>""")
 
+    details = []
+    for a in APPS:
+        feats = "".join(f"<li>{f}</li>" for f in a["feats"])
+        details.append(f"""  <article class="app-detail" id="{a['id']}">
+    {icon(a['id'], 112)}
+    <div>
+      <div class="app-head"><h2>{a['name']}</h2><span class="jp" lang="ja">{a['jp']}</span></div>
+      <p class="tagline">{a['line']}</p>
+      {tags(a)}
+      <p>{a['short']}</p>
+      <ul class="ticks">{feats}</ul>
+    </div>
+  </article>""")
+    jump = "".join(f'<li><a href="#{a["id"]}">{icon(a["id"], 32)}{a["name"]}</a></li>' for a in APPS)
+    nl = "\n"
     page("apps.html", "Apps",
-         "Apps in development at KoolHippo LLC: Kurotone (planned for Steam and Android), Kiramote and Pochipad.",
-         """<section class="wrap">
+         "Apps in development at KoolHippo LLC: Kurotone, Kiramote, Pochipad, Mochikaba, Otonikki and Kirikaba. Planned for Steam, with Kurotone also planned for Android.",
+         f"""<section class="wrap apps-page">
   <h1>Our apps</h1>
   <p class="lead">All of our apps are in development and not on sale yet. Store links will appear here when each one launches.</p>
-
-  <article class="app-detail" id="kurotone">
-    <div class="app-head"><h2>Kurotone</h2><span class="jp" lang="ja">黒トーン</span></div>
-    <p class="meta"><span class="pill soon">Coming soon</span><span class="pill">Steam (PC)</span><span class="pill">Android</span></p>
-    <p>A manga-style art studio. Open a sketch or photo and turn it into clean ink lines, screentone or cel shading in one click, then practice drawing it yourself.</p>
-    <ul class="ticks">
-      <li>16 line-art styles, including clean anime lines, bold manga ink, screentone, cel shading and speed or focus lines.</li>
-      <li>Practice mode with a side-by-side guide, timer and accuracy score.</li>
-      <li>Gesture drawing sessions using your own reference folders.</li>
-      <li>Pen pressure and eraser support, and export to PNG, PSD and SVG.</li>
-    </ul>
-  </article>
-
-  <article class="app-detail" id="kiramote">
-    <div class="app-head"><h2>Kiramote</h2><span class="jp" lang="ja">キラモテ</span></div>
-    <p class="meta"><span class="pill soon">Coming soon</span><span class="pill">Steam (PC)</span></p>
-    <p>A sparkly emote maker for streamers and artists. Animate your own artwork with a simple keyframe editor.</p>
-    <ul class="ticks">
-      <li>Remove backgrounds, touch up edges and add a sticker outline or shadow.</li>
-      <li>Animate with ready-made presets or your own keyframes.</li>
-      <li>Export every size popular chat platforms ask for, checked against their file limits.</li>
-      <li>Designed to work offline. Your art stays on your computer unless you export or share it.</li>
-    </ul>
-  </article>
-
-  <article class="app-detail" id="pochipad">
-    <div class="app-head"><h2>Pochipad</h2><span class="jp" lang="ja">ポチパッド</span></div>
-    <p class="meta"><span class="pill soon">Coming soon</span><span class="pill">Steam (Windows)</span></p>
-    <p>A gamepad toolkit for the Windows desktop.</p>
-    <ul class="ticks">
-      <li>Move the mouse, click, scroll and type with a controller.</li>
-      <li>Window tools for games: borderless windows, ultrawide centering and cursor lock.</li>
-      <li>Designed to pause itself while full-screen games and anti-cheat software run.</li>
-      <li>Designed to need no drivers and no admin rights.</li>
-    </ul>
-  </article>
-  <p class="note">Names, features and platforms may change before release. Other product names belong to their owners.</p>
-</section>""")
+  <nav aria-label="Jump to an app"><ul class="jump">{jump}</ul></nav>
+{nl.join(details)}
+  <p class="note">Names, features and platforms may change before release. We have not announced prices or release dates. Where an app uses AI, such as Kirikaba's optional assistant or AI-assisted translations, we will say so on its store page, as Steam requires. Other product names belong to their owners.</p>
+</section>""", extra_ld=software_ld())
 
     page("contact.html", "Contact",
          "Contact KoolHippo LLC for app support, business or press.",
@@ -272,13 +404,18 @@ def build():
     <li>Screenshots help a lot. Please don't send passwords or payment details by email.</li>
   </ul>
   <p>For privacy requests, such as asking what data we hold about you, write to the same address with "Privacy" in the subject line.</p>
+  <h2 id="accessibility">Accessibility</h2>
+  <p>We want everyone to be able to use this website, including people who use screen readers, keyboard navigation,
+  zoom or reduced motion. We aim to meet the Web Content Accessibility Guidelines (WCAG) 2.2 at level AA. If anything on
+  the site is hard to use, email <a href="mailto:{CONTACT}">{CONTACT}</a> with "Accessibility" in the subject line and
+  we will help and fix it.</p>
 </section>""")
 
     page("privacy.html", "Privacy Policy",
          "Privacy Policy for KoolHippo LLC's website and apps.",
          f"""<section class="wrap narrow legal">
   <h1>Privacy Policy</h1>
-  <p class="meta">Effective date: {UPDATED} &middot; Last updated: {UPDATED}</p>
+  <p class="meta">Effective date: {UPDATED} &middot; Last updated: {PRIVACY_UPDATED}</p>
   <p>This policy explains how KoolHippo LLC ("KoolHippo", "we", "us") handles information through this website
   (koolhippo.com) and the software we publish ("our apps"). An app may have its own privacy notice with more detail;
   where it does, that notice applies to that app together with this policy.</p>
@@ -310,7 +447,9 @@ def build():
 
   <h2>5. Retention and security</h2>
   <p>We keep emails and support records only as long as needed to help you and meet legal obligations, typically no more than two years. We use
-  reasonable measures to protect information, but no method of transmission or storage is completely secure.</p>
+  reasonable measures to protect information, but no method of transmission or storage is completely secure. If a security
+  breach ever affects your personal information, we will notify you and the authorities as required by law, including the
+  Alabama Data Breach Notification Act of 2018.</p>
 
   <h2>6. Your choices and rights</h2>
   <p>You can ask us to access, correct or delete personal information we hold about you by emailing
@@ -330,10 +469,15 @@ def build():
   <p>KoolHippo LLC is based in the United States. If you contact us from another country, your information will be
   processed in the United States.</p>
 
-  <h2>9. Changes</h2>
+  <h2>9. AI features</h2>
+  <p>Some of our apps may offer optional AI features, such as Kirikaba's editing assistant. These features are off unless you
+  turn them on. When you use one, the content you choose to send goes to the AI provider you set up, under that provider's terms
+  and privacy policy. The app shows clearly when AI is turned on. Everything else in the app works with AI turned off.</p>
+
+  <h2>10. Changes</h2>
   <p>We may update this policy. We'll change the date at the top when we do, and significant changes will be noted on this page.</p>
 
-  <h2>10. Contact</h2>
+  <h2>11. Contact</h2>
   <p>KoolHippo LLC, Alabama, United States. Email: <a href="mailto:{CONTACT}">{CONTACT}</a></p>
 </section>""")
 
@@ -341,7 +485,7 @@ def build():
          "Terms of Use for the KoolHippo LLC website.",
          f"""<section class="wrap narrow legal">
   <h1>Terms of Use</h1>
-  <p class="meta">Last updated: {UPDATED}</p>
+  <p class="meta">Last updated: {TERMS_UPDATED}</p>
   <p>These terms apply to your use of the koolhippo.com website, operated by KoolHippo LLC, an Alabama limited
   liability company. By using this site, you agree to these terms. Each of our apps comes with its own end user license agreement (EULA), which governs your use of
   that app.</p>
@@ -351,7 +495,7 @@ def build():
   to break its security, overload it, or copy its content for resale.</p>
 
   <h2>2. Intellectual property</h2>
-  <p>The KoolHippo name, the hippo logo, app names such as Kurotone, Kiramote and Pochipad, and the content of this
+  <p>The KoolHippo name, the hippo logo, app names such as Kurotone, Kiramote, Pochipad, Mochikaba, Otonikki and Kirikaba, and the content of this
   site are owned by KoolHippo LLC; the app names are unregistered trademarks of KoolHippo LLC. Nothing here grants you a license to use them except as allowed by law. Other
   product names mentioned belong to their respective owners.</p>
 
@@ -363,26 +507,30 @@ def build():
   <h2>4. Trademarks</h2>
   <p>Platform names such as Steam, Android and Windows are trademarks of their owners and are used only to describe where our apps are planned to be available. We are not affiliated with or endorsed by those companies. All artwork, logos and illustrations on this site were created for KoolHippo LLC; no third-party logos are used.</p>
 
-  <h2>5. Links to other sites</h2>
+  <h2>5. Product information</h2>
+  <p>Descriptions and screenshots of apps that are not yet released show software in development. Features, platforms
+  and names may change before release, and we do not promise release dates or prices until a store page says so.</p>
+
+  <h2>6. Links to other sites</h2>
   <p>This site may link to stores and other websites we don't control. We aren't responsible for their content or practices.</p>
 
-  <h2>6. Disclaimer</h2>
+  <h2>7. Disclaimer</h2>
   <p>This site is provided "as is" and "as available", without warranties of any kind, to the fullest extent
   permitted by law.</p>
 
-  <h2>7. Limitation of liability</h2>
+  <h2>8. Limitation of liability</h2>
   <p>To the fullest extent permitted by law, KoolHippo LLC will not be liable for any indirect, incidental, special or
   consequential damages arising from your use of this site.</p>
 
-  <h2>8. Governing law</h2>
+  <h2>9. Governing law</h2>
   <p>These terms are governed by the laws of the State of Alabama, United States, without regard to its conflict of
   law rules. Any dispute about this site will be handled in the state or federal courts located in Alabama. If any part of
   these terms is found unenforceable, the rest stays in effect.</p>
 
-  <h2>9. Changes</h2>
+  <h2>10. Changes</h2>
   <p>We may update these terms from time to time. The date at the top shows the latest version.</p>
 
-  <h2>10. Contact</h2>
+  <h2>11. Contact</h2>
   <p>Questions? Email <a href="mailto:{CONTACT}">{CONTACT}</a>.</p>
 </section>""")
 
@@ -395,8 +543,24 @@ def build():
 
     (OUT / "favicon.svg").write_text(LOGO.replace('class="logo" ', 'xmlns="http://www.w3.org/2000/svg" ').replace(' aria-hidden="true"', ""), encoding="utf-8")
     
+    apps_txt = "\n".join(f"- [{a['name']}]({SITE}/apps#{a['id']}): {a['short']} Status: {a['status']}. Planned for {', '.join(a['plats'])}." for a in APPS)
+    (OUT / "llms.txt").write_text(f"""# KoolHippo LLC
+
+> KoolHippo LLC is a small, independent software company in Alabama, United States, founded by Wesly Goris. It makes cute, simple apps for artists, creators and players. All apps are in development and not on sale yet.
+
+## Apps
+
+{apps_txt}
+
+## Company
+
+- [About]({SITE}/about): company details
+- [Contact and support]({SITE}/contact): {CONTACT}
+- [Privacy Policy]({SITE}/privacy)
+- [Terms of Use]({SITE}/terms)
+""", encoding="utf-8")
     (OUT / "robots.txt").write_text("User-agent: *\nAllow: /\nSitemap: https://koolhippo.com/sitemap.xml\n")
-    urls = "".join(f"<url><loc>https://koolhippo.com/{'' if f == 'index.html' else f}</loc></url>" for f, _ in NAV)
+    urls = "".join(f"<url><loc>{clean_url(f)}</loc><lastmod>2026-12-12</lastmod></url>" for f, _ in NAV)
     (OUT / "sitemap.xml").write_text(f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{urls}</urlset>\n')
 
 
