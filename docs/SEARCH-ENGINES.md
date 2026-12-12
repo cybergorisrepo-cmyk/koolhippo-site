@@ -35,3 +35,32 @@ Apple has no sign-up. Applebot crawls on its own, and `robots.txt` allows it.
 - When an app launches, add its store link on the Apps page; links from
   Steam pages back to koolhippo.com help ranking.
 - New results take days to weeks to appear. That is normal.
+
+## Status (2026-12-12)
+- Google Search Console: `https://koolhippo.com/` verified with the HTML file
+  `google7a25043874be52f1.html` (build.py writes it; never remove it).
+  Sitemap submitted, home page indexing requested.
+- Bing Webmaster Tools: site and sitemap imported from Google.
+- IndexNow key file: `7c1e9b4a2f6d48e3a05b91c7d2e4f8a6.txt` (build.py writes it).
+  After a big change, open this address once to tell Bing, Yahoo, Yandex,
+  Seznam and Naver right away:
+  `https://api.indexnow.org/indexnow?url=https://koolhippo.com/&key=7c1e9b4a2f6d48e3a05b91c7d2e4f8a6`
+
+## Free listings that link back to koolhippo.com (owner signs up)
+Do these with the KoolHippo LLC name, the logo, the one-line description
+"Independent Alabama software studio making cute, simple apps for artists,
+creators and players" and the link https://koolhippo.com.
+1. LinkedIn company page (free) for KoolHippo LLC.
+2. GitHub profile: set the website field to https://koolhippo.com.
+3. Social profiles you actually use (YouTube, X, Instagram, TikTok, Bluesky):
+   put https://koolhippo.com in each bio. Same name everywhere.
+4. Crunchbase free company profile.
+5. At launch: Steam developer/publisher page (homepage link), each Steam
+   store page's website link, Google Play developer page for Kurotone,
+   Product Hunt launch, AlternativeTo and SaaSHub app listings.
+
+Skip: Google Business Profile, Apple Maps (Business Connect) and Bing Places.
+They are for businesses that meet customers in person; an online-only
+software company isn't eligible, and a home address would become public.
+Avoid paid link schemes or "submit to 1,000 directories" services; search
+engines penalise them.

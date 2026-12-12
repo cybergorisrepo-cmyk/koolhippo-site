@@ -4,12 +4,12 @@
 
 ## Apps
 
-- [Kurotone](https://koolhippo.com/apps#kurotone): A manga-style art studio for clean ink lines, screentone and cel shading, with drawing practice built in. Status: Coming soon. Planned for Steam (PC), Android.
-- [Kiramote](https://koolhippo.com/apps#kiramote): A sparkly emote maker for streamers and artists. Clean up, animate and export your own art. Status: Coming soon. Planned for Steam (PC).
-- [Pochipad](https://koolhippo.com/apps#pochipad): Drive your Windows desktop with a gamepad, plus borderless and window tools for games. Status: Coming soon. Planned for Steam (Windows).
-- [Mochikaba](https://koolhippo.com/apps#mochikaba): A cozy desktop pet. Feed it watermelon, play mini-games and keep each other company while you work. Status: Coming soon. Planned for Steam (Windows).
-- [Otonikki](https://koolhippo.com/apps#otonikki): A cute music player for the songs you own, with listening stats and a song diary. Status: Coming soon. Planned for Steam (PC).
-- [Kirikaba](https://koolhippo.com/apps#kirikaba): A friendly video editor for creators, with captions and an optional AI assistant you can switch off. Status: In development. Planned for Steam (Windows).
+- [Kurotone](https://koolhippo.com/kurotone): A manga-style art studio for clean ink lines, screentone and cel shading, with drawing practice built in. Status: Coming soon. Planned for Steam (PC), Android.
+- [Kiramote](https://koolhippo.com/kiramote): A sparkly emote maker for streamers and artists. Clean up, animate and export your own art. Status: Coming soon. Planned for Steam (PC).
+- [Pochipad](https://koolhippo.com/pochipad): Drive your Windows desktop with a gamepad, plus borderless and window tools for games. Status: Coming soon. Planned for Steam (Windows).
+- [Mochikaba](https://koolhippo.com/mochikaba): A cozy desktop pet. Feed it watermelon, play mini-games and keep each other company while you work. Status: Coming soon. Planned for Steam (Windows).
+- [Otonikki](https://koolhippo.com/otonikki): A cute music player for the songs you own, with listening stats and a song diary. Status: Coming soon. Planned for Steam (PC).
+- [Kirikaba](https://koolhippo.com/kirikaba): A friendly video editor for creators, with captions and an optional AI assistant you can switch off. Status: In development. Planned for Steam (Windows).
 
 ## Company
 
