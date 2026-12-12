@@ -1,0 +1,35 @@
+name: Kohikaba data (weekly)
+
+# Rebuilds the coffee-place tiles the Kohikaba app downloads from koolhippo.com/data/kohikaba/v1/.
+# Weekly, plus a manual "Run workflow" button. If the build fails, last week's files stay live.
+on:
+  schedule:
+    - cron: "17 7 * * 1"   # Mondays 07:17 UTC (quiet hours for the Overpass servers)
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: kohikaba-data
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Build tiles from OpenStreetMap
+        run: python3 tools/kohikaba_data.py
+      - name: Commit if changed
+        run: |
+          git config user.name "kohikaba-data-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/kohikaba
+          if git diff --cached --quiet; then echo "No changes"; exit 0; fi
+          git commit -m "Kohikaba data: weekly OpenStreetMap update"
+          git push

@@ -38,3 +38,10 @@
   for = "/img/*"
   [headers.values]
     Cache-Control = "public, max-age=604800"
+
+# Kohikaba app data (coffee places, OpenStreetMap ODbL). Rebuilt weekly; phones keep their own copy for a week.
+[[headers]]
+  for = "/data/*"
+  [headers.values]
+    Cache-Control = "public, max-age=86400"
+    X-Robots-Tag = "noindex"
