@@ -1,6 +1,9 @@
 # Netlify hosting for koolhippo.com (static site, no build step).
 [build]
   publish = "."
+  # Save Netlify credits (Free = 300/month, 15 per production deploy): skip the deploy when a commit only
+  # changes repo-only files (tools, docs, GitHub workflows) that are not part of the website.
+  ignore = "git diff --quiet $CACHED_COMMIT_REF $COMMIT_REF -- . ':(exclude)tools' ':(exclude)docs' ':(exclude).github' ':(exclude)README.md' ':(exclude)SECURITY.md'"
 
 [[headers]]
   for = "/*"
@@ -116,9 +119,3 @@
   [headers.values]
     Cache-Control = "public, max-age=604800"
 
-# Kohikaba app data (coffee places, OpenStreetMap ODbL). Rebuilt weekly; phones keep their own copy for a week.
-[[headers]]
-  for = "/data/*"
-  [headers.values]
-    Cache-Control = "public, max-age=86400"
-    X-Robots-Tag = "noindex"
