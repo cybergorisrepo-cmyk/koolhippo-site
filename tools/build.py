@@ -559,6 +559,8 @@ def build():
 - [Privacy Policy]({SITE}/privacy)
 - [Terms of Use]({SITE}/terms)
 """, encoding="utf-8")
+    # Google Search Console ownership file (keep it, or the site loses verification)
+    (OUT / "google7a25043874be52f1.html").write_text("google-site-verification: google7a25043874be52f1.html", encoding="utf-8")
     (OUT / "robots.txt").write_text("User-agent: *\nAllow: /\nSitemap: https://koolhippo.com/sitemap.xml\n")
     urls = "".join(f"<url><loc>{clean_url(f)}</loc><lastmod>2026-12-12</lastmod></url>" for f, _ in NAV)
     (OUT / "sitemap.xml").write_text(f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{urls}</urlset>\n')
