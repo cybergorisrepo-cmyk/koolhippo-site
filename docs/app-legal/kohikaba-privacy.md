@@ -9,7 +9,7 @@ save, and a small error log. KoolHippo LLC never receives them. Uninstalling the
 
 **What leaves your phone.**
 - To find places, the app first downloads ready-made area files (OpenStreetMap coffee places, about 50 km
-  squares) from our website koolhippo.com, hosted by Netlify, which sees your IP address and which area file was
+  squares) from the jsDelivr content network (cdn.jsdelivr.net), which sees your IP address and which area file was
   requested, like any website. Outside those areas, it sends the map area you are looking at (a rectangle, not your
   position) to public OpenStreetMap Overpass servers. Neither receives any account or ad ID from us.
 - Map images load from OpenFreeMap.

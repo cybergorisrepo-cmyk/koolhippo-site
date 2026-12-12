@@ -9,7 +9,7 @@ import re
 
 
 def inline(text):
-    t = html.escape(text, quote=False)
+    t = html.escape(text, quote=True)  # quotes escaped too, so no text can break out of an href
     t = re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", t)
     t = re.sub(r"(?<![\w/])_(.+?)_(?![\w])", r"<em>\1</em>", t)
     t = re.sub(r"`(.+?)`", r"<code>\1</code>", t)
