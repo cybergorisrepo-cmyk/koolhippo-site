@@ -30,6 +30,83 @@
   status = 404
   force = true
 
+# Each Android app's own legal pages live at /<app>/privacy and /<app>/terms (the address the app
+# and its Google Play listing link to). The files are <app>-privacy.html and <app>-terms.html.
+[[redirects]]
+  from = "/kohikaba/privacy"
+  to = "/kohikaba-privacy.html"
+  status = 200
+  force = true
+[[redirects]]
+  from = "/kohikaba/privacy/"
+  to = "/kohikaba-privacy.html"
+  status = 200
+  force = true
+[[redirects]]
+  from = "/kohikaba/terms"
+  to = "/terms"
+  status = 301
+[[redirects]]
+  from = "/okikaba/privacy"
+  to = "/okikaba-privacy.html"
+  status = 200
+  force = true
+[[redirects]]
+  from = "/okikaba/privacy/"
+  to = "/okikaba-privacy.html"
+  status = 200
+  force = true
+[[redirects]]
+  from = "/okikaba/terms"
+  to = "/okikaba-terms.html"
+  status = 200
+  force = true
+[[redirects]]
+  from = "/okikaba/terms/"
+  to = "/okikaba-terms.html"
+  status = 200
+  force = true
+[[redirects]]
+  from = "/zenikaba/privacy"
+  to = "/zenikaba-privacy.html"
+  status = 200
+  force = true
+[[redirects]]
+  from = "/zenikaba/privacy/"
+  to = "/zenikaba-privacy.html"
+  status = 200
+  force = true
+[[redirects]]
+  from = "/zenikaba/terms"
+  to = "/zenikaba-terms.html"
+  status = 200
+  force = true
+[[redirects]]
+  from = "/zenikaba/terms/"
+  to = "/zenikaba-terms.html"
+  status = 200
+  force = true
+[[redirects]]
+  from = "/mizukaba/privacy"
+  to = "/mizukaba-privacy.html"
+  status = 200
+  force = true
+[[redirects]]
+  from = "/mizukaba/privacy/"
+  to = "/mizukaba-privacy.html"
+  status = 200
+  force = true
+[[redirects]]
+  from = "/mizukaba/terms"
+  to = "/mizukaba-terms.html"
+  status = 200
+  force = true
+[[redirects]]
+  from = "/mizukaba/terms/"
+  to = "/mizukaba-terms.html"
+  status = 200
+  force = true
+
 [[headers]]
   for = "/fonts/*"
   [headers.values]
