@@ -4,8 +4,12 @@
 Run weekly by .github/workflows/kohikaba-data.yml. One Overpass query per US state (polite: one at a
 time, pauses, clear User-Agent), then the places are cut into 0.5-degree tiles:
 
-  data/kohikaba/v1/index.json            when it was built, which tiles exist, which areas are covered
-  data/kohikaba/v1/t/<lat>_<lon>.json    {"elements":[...]}  same shape as an Overpass answer
+  v1/index.json            when it was built, which tiles exist, which areas are covered
+  v1/t/<lat>_<lon>.json    {"elements":[...]}  same shape as an Overpass answer
+
+They live on the separate "kohikaba-data" branch (one commit, replaced weekly) and phones download them
+from https://cdn.jsdelivr.net/gh/cybergorisrepo-cmyk/koolhippo-site@kohikaba-data/v1/ , a free CDN for
+public GitHub repos. Nothing here touches the website or its Netlify deploys.
 
 Each element is on its own line, sorted by id, so weekly git diffs stay tiny. Only the tags the app
 uses are kept. A state that still fails after retries keeps last week's places for that state (by its saved area box).
@@ -13,7 +17,9 @@ Standard library only.
 """
 import json, math, os, shutil, sys, time, urllib.parse, urllib.request
 
-OUT = os.path.join(os.path.dirname(__file__), "..", "data", "kohikaba", "v1")
+# Output folder: the workflow passes the checkout of the "kohikaba-data" branch (served by the jsDelivr CDN,
+# so phones never use the website's Netlify credits). Default for local runs: ./kohikaba-data/v1
+OUT = os.environ.get("KOHIKABA_DATA_OUT", os.path.join(os.path.dirname(__file__), "..", "kohikaba-data", "v1"))
 SERVERS = ["https://overpass-api.de/api/interpreter", "https://overpass.private.coffee/api/interpreter",
            "https://overpass.kumi.systems/api/interpreter"]
 UA = "KohikabaDataBuilder/1.0 (KoolHippo LLC; https://koolhippo.com; weekly, one query at a time)"
