@@ -15,7 +15,7 @@ Each element is on its own line, sorted by id, so weekly git diffs stay tiny. On
 uses are kept. A state that still fails after retries keeps last week's places for that state (by its saved area box).
 Standard library only.
 """
-import json, math, os, shutil, sys, time, urllib.parse, urllib.request
+import hashlib, json, math, os, shutil, sys, time, urllib.parse, urllib.request
 
 # Output folder: the workflow passes the checkout of the "kohikaba-data" branch (served by the jsDelivr CDN,
 # so phones never use the website's Netlify credits). Default for local runs: ./kohikaba-data/v1
@@ -146,13 +146,16 @@ def main():
     tmp = OUT + ".new"
     shutil.rmtree(tmp, ignore_errors=True)
     os.makedirs(os.path.join(tmp, "t"))
+    sha = {}
     for name, els in tiles.items():
-        with open(os.path.join(tmp, "t", name + ".json"), "w", encoding="utf-8") as f:
-            f.write('{"elements":[\n')
-            f.write(",\n".join(json.dumps(e, ensure_ascii=False, sort_keys=True, separators=(",", ":")) for e in els))
-            f.write('\n]}\n')
+        text = '{"elements":[\n' + ",\n".join(
+            json.dumps(e, ensure_ascii=False, sort_keys=True, separators=(",", ":")) for e in els) + '\n]}\n'
+        data = text.encode("utf-8")
+        sha[name] = hashlib.sha256(data).hexdigest()  # the app rejects any tile whose bytes don't match
+        with open(os.path.join(tmp, "t", name + ".json"), "wb") as f:
+            f.write(data)
     index = {"v": 1, "generated": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), "tile": TILE,
-             "count": len(places), "tiles": sorted(tiles), "coverage": coverage, "states": states,
+             "count": len(places), "tiles": sorted(tiles), "coverage": coverage, "states": states, "sha256": sha,
              "license": "Data (c) OpenStreetMap contributors, ODbL 1.0, https://www.openstreetmap.org/copyright"}
     with open(os.path.join(tmp, "index.json"), "w", encoding="utf-8") as f:
         json.dump(index, f, separators=(",", ":"))
