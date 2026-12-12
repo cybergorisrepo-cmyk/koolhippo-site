@@ -47,6 +47,8 @@ Apple has no sign-up. Applebot crawls on its own, and `robots.txt` allows it.
   `https://api.indexnow.org/indexnow?url=https://koolhippo.com/&key=7c1e9b4a2f6d48e3a05b91c7d2e4f8a6`
 
 ## Free listings that link back to koolhippo.com (owner signs up)
+
+Ready-to-paste text for each listing is in [LAUNCH-LISTINGS.md](LAUNCH-LISTINGS.md).
 Do these with the KoolHippo LLC name, the logo, the one-line description
 "Independent Alabama software studio making cute, simple apps for artists,
 creators and players" and the link https://koolhippo.com.
