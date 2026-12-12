@@ -8,16 +8,10 @@ UPDATED = "December 11, 2026"
 TERMS_UPDATED = "December 12, 2026"
 PRIVACY_UPDATED = "December 12, 2026"
 
-LOGO = """<svg class="logo" viewBox="0 0 64 64" aria-hidden="true">
-<circle cx="17" cy="17" r="5.5" fill="#7c6cf0"/><circle cx="47" cy="17" r="5.5" fill="#7c6cf0"/>
-<circle cx="17" cy="17" r="2.5" fill="#f7a8c4"/><circle cx="47" cy="17" r="2.5" fill="#f7a8c4"/>
-<ellipse cx="32" cy="34" rx="22" ry="20" fill="#9b8cff"/>
-<ellipse cx="32" cy="45" rx="20" ry="12" fill="#c9c0ff"/>
-<circle cx="25" cy="30" r="3" fill="#1e1a3a"/><circle cx="39" cy="30" r="3" fill="#1e1a3a"/>
-<circle cx="26" cy="29" r="1" fill="#fff"/><circle cx="40" cy="29" r="1" fill="#fff"/>
-<ellipse cx="27" cy="44" rx="2" ry="2.6" fill="#6a5ad8"/><ellipse cx="37" cy="44" rx="2" ry="2.6" fill="#6a5ad8"/>
-<ellipse cx="17" cy="38" rx="3.5" ry="2" fill="#f7a8c4" opacity=".8"/><ellipse cx="47" cy="38" rx="3.5" ry="2" fill="#f7a8c4" opacity=".8"/>
-</svg>"""
+# KoolHippo v3 family icon (same art as /mnt/project-files/koolhippo-icons-v3/koolhippo).
+LOGO = '<img class="logo" src="/img/apps/koolhippo-v3-256.webp" width="40" height="40" alt="">'
+HERO_ART = '<img src="/img/apps/koolhippo-v3-512.webp" width="152" height="152" alt="" fetchpriority="high">'
+BRAND_SVG = pathlib.Path(__file__).parent / "brand" / "koolhippo-small.svg"
 
 
 
@@ -30,7 +24,7 @@ import hashlib as _h, pathlib as _p, json as _json
 CSS_VER = _h.sha256((_p.Path(__file__).parent / "style.css").read_bytes()).hexdigest()[:10]
 SITE = "https://koolhippo.com"
 INDEXNOW_KEY = "7c1e9b4a2f6d48e3a05b91c7d2e4f8a6"
-OG_IMAGE = SITE + "/img/og-koolhippo-v1.png"
+OG_IMAGE = SITE + "/img/og-koolhippo-v2.png"
 # Netlify "pretty URLs" serves /about.html as /about, so search engines get the short address.
 def clean_url(fname):
     return SITE + "/" + ("" if fname == "index.html" else fname[:-5])
@@ -49,14 +43,15 @@ ORG = {"@type": "Organization", "@id": SITE + "/#org", "name": "KoolHippo LLC", 
        "description": "Independent Alabama software company making cute, simple apps for artists, creators and players."}
 
 
-def page(fname, title, desc, body, extra_ld=None, nav_current=None):
+def page(fname, title, desc, body, extra_ld=None, nav_current=None, canon_path=None):
     nav_current = nav_current or fname
+    url = SITE + canon_path if canon_path else clean_url(fname)
     links = "".join(
         f'<a href="/{"" if f == "index.html" else f}"{" aria-current=\"page\"" if f == nav_current else ""}>{n}</a>'
         for f, n in NAV)
     NOINDEX = '\n<meta name="robots" content="noindex">' if fname == "404.html" else ""
     full_title = "KoolHippo LLC | Cute, simple apps from Alabama" if fname == "index.html" else f"{title} | KoolHippo LLC"
-    canon = "" if fname == "404.html" else f'\n<link rel="canonical" href="{clean_url(fname)}">'
+    canon = "" if fname == "404.html" else f'\n<link rel="canonical" href="{url}">'
     graph = [ORG]
     if fname == "index.html":
         graph.append({"@type": "WebSite", "@id": SITE + "/#site", "url": SITE + "/", "name": "KoolHippo",
@@ -64,6 +59,7 @@ def page(fname, title, desc, body, extra_ld=None, nav_current=None):
     graph += extra_ld or []
     jsonld = "" if fname == "404.html" else ld({"@context": "https://schema.org", "@graph": graph})
     foot_apps = "".join(f'<a href="/{a["id"]}.html">{a["name"]}</a>' for a in APPS)
+    TM_NAMES = ", ".join(a["name"] for a in APPS)
     html = f"""<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -82,11 +78,11 @@ def page(fname, title, desc, body, extra_ld=None, nav_current=None):
 <meta property="og:title" content="{full_title}">
 <meta property="og:description" content="{desc}">
 <meta property="og:type" content="website">
-<meta property="og:url" content="{clean_url(fname)}">
+<meta property="og:url" content="{url}">
 <meta property="og:image" content="{OG_IMAGE}">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="KoolHippo LLC hippo logo with the app icons for Kurotone, Kiramote, Pochipad, Mochikaba, Otonikki and Kirikaba">
+<meta property="og:image:alt" content="KoolHippo LLC hippo logo with the icons of its ten apps">
 <meta name="twitter:card" content="summary_large_image">{jsonld}
 </head>
 <body>
@@ -111,7 +107,7 @@ def page(fname, title, desc, body, extra_ld=None, nav_current=None):
       <span>&copy; 2026 KoolHippo LLC. All rights reserved.</span>
       <span>An Alabama limited liability company &middot; United States</span>
     </div>
-    <p class="tm">Kurotone, Kiramote, Pochipad, Mochikaba, Otonikki, Kirikaba and KoolHippo are trademarks of KoolHippo LLC. Steam is a trademark of Valve Corporation. Android is a trademark of Google LLC. Windows is a trademark of the Microsoft group of companies. These platform names are used only to describe where our apps are planned to be available; KoolHippo LLC is not affiliated with or endorsed by these companies. App screenshots are of our own software in development and may change.</p>
+    <p class="tm">{TM_NAMES} and KoolHippo are trademarks of KoolHippo LLC. Steam is a trademark of Valve Corporation. Android and Google Play are trademarks of Google LLC. Windows is a trademark of the Microsoft group of companies. These platform names are used only to describe where our apps are planned to be available; KoolHippo LLC is not affiliated with or endorsed by these companies. App screenshots are of our own software in development and may change.</p>
   </div>
 </footer>
 </body>
@@ -170,13 +166,56 @@ APPS = [
                 "Captions made on your own computer, plus audio and color touch-ups.",
                 "An optional AI assistant that suggests cuts, hooks and titles. You approve every change, and the editor works fully with AI turned off.",
                 "Export settings for popular video and social platforms."]),
+    # Free Android apps (ad-supported). Each one has its own privacy policy at /<id>/privacy,
+    # built from docs/app-legal/<id>-privacy.md (copied from the app's own repo).
+    dict(id="kohikaba", name="Kohikaba", jp="コーヒーカバ", plats=["Google Play (Android)"], status="Coming soon", phone=True,
+         line="Find your next favorite cup.",
+         short="A cute coffee finder for cafes, roasters and bean shops, from big chains to small independents.",
+         cat="TravelApplication", os="Android",
+         feats=["A map of nearby cafes, roasters and bean shops, with Indie only and Open now filters.",
+                "Search any city or ZIP code, see today's hours, Wi-Fi and outdoor seating, and get directions in one tap.",
+                "A coffee passport with stamps and badges, private notes, and walking coffee crawls.",
+                "Your location stays on your phone and is never given to advertisers. Free with one small banner."]),
+    dict(id="okikaba", name="Okikaba", jp="オキカバ", plats=["Google Play (Android)"], status="Coming soon", phone=True,
+         line="The cute alarm clock that actually rings.",
+         short="A free alarm clock with a sleepy hippo, gentle wake-ups and fun wake-up missions.",
+         cat="UtilitiesApplication", os="Android",
+         feats=["Built to ring on time: from deep sleep, after a restart, and across time zone and daylight saving changes.",
+                "A “Will my alarm ring?” check that finds anything blocking your alarm, with one-tap fixes and a 10-second test.",
+                "Wake-up missions: quick math or “Boop the hippo” taps.",
+                "No ads while your alarm rings or for 30 minutes after you wake. A one-time purchase removes ads."]),
+    dict(id="zenikaba", name="Zenikaba", jp="ゼニカバ", plats=["Google Play (Android)"], status="Coming soon", phone=True,
+         line="Track spending with a tiny hippo friend.",
+         short="A cute, private expense tracker. Your money records stay on your phone, with no account and no bank login.",
+         cat="FinanceApplication", os="Android",
+         feats=["Log spending and income in seconds, with categories, notes and a monthly spending goal.",
+                "Insights: spending by category, the month so far and the last six months at a glance.",
+                "Private by design: records stay on your phone, with optional app lock, backup files and CSV export.",
+                "Free with one small labelled banner, and a one-time “Remove ads forever” purchase."]),
+    dict(id="mizukaba", name="Mizukaba", jp="ミズカバ", plats=["Google Play (Android)"], status="Coming soon", phone=True,
+         line="Sip, splash, smile.",
+         short="A cute water reminder starring Kaba the hippo, whose little pool fills up every time you drink.",
+         cat="HealthApplication", os="Android",
+         feats=["One-tap cups plus custom amounts for water, tea, coffee, juice and milk.",
+                "Gentle reminders only while you are awake, with an “I drank” button right in the notification.",
+                "Streaks, a weekly chart and a 30-day calendar to keep you going.",
+                "Cute outfits for Kaba, and a one-time purchase that removes ads. A wellness reminder, not a medical device."]),
 ]
+DESKTOP = [a for a in APPS if not a.get("phone")]
+PHONE = [a for a in APPS if a.get("phone")]
+# Per-app legal pages served at /<id>/privacy and /<id>/terms (Netlify rewrites, see netlify.toml).
+LEGAL_DIR = pathlib.Path(__file__).parent.parent / "docs" / "app-legal"
+def app_legal(a):
+    """Links for an app: its own policy if it has one, otherwise the company-wide pages."""
+    has = lambda kind: (LEGAL_DIR / f"{a['id']}-{kind}.md").exists()
+    return {"privacy": f"/{a['id']}/privacy" if has("privacy") else "/privacy.html",
+            "terms": f"/{a['id']}/terms" if has("terms") else "/terms.html"}
 APP = {a["id"]: a for a in APPS}
 
 
 def icon(app_id, size, alt="", cls=""):
     c = f' class="{cls}"' if cls else ""
-    return (f'<img{c} src="/img/apps/{app_id}-v2-256.webp" srcset="/img/apps/{app_id}-v2-512.webp 2x" '
+    return (f'<img{c} src="/img/apps/{app_id}-v3-256.webp" srcset="/img/apps/{app_id}-v3-512.webp 2x" '
             f'width="{size}" height="{size}" alt="{alt}" loading="lazy" decoding="async">')
 
 
@@ -215,7 +254,7 @@ def software_ld():
     return [{"@type": "SoftwareApplication", "@id": f"{SITE}/{a['id']}#app", "name": a["name"],
              "alternateName": a["jp"], "description": a["short"], "applicationCategory": a["cat"],
              "operatingSystem": a["os"], "url": f"{SITE}/{a['id']}",
-             "image": f"{SITE}/img/apps/{a['id']}-v2-512.webp",
+             "image": f"{SITE}/img/apps/{a['id']}-v3-512.webp",
              "publisher": {"@id": SITE + "/#org"}, "author": {"@id": SITE + "/#org"}} for a in APPS]
 
 
@@ -264,6 +303,37 @@ LONG = {
                "An optional AI assistant can suggest cuts, hooks and titles. You approve every change, and the editor works fully with AI turned off. Kirikaba is planned to include export settings for popular video and social platforms."],
         who="YouTubers, short-video creators, small businesses and anyone editing their own videos.",
         shots=[]),
+    "kohikaba": dict(
+        title="Kohikaba: cute coffee shop and roaster finder for Android",
+        desc="Kohikaba by KoolHippo LLC is a free Android app that finds cafes, coffee roasters and bean shops near you, with Indie only and Open now filters, a coffee passport and walking coffee crawls. Coming soon to Google Play.",
+        about=["Kohikaba finds coffee: cafes, roasters and bean shops, from big chains to small independent spots. Open the map to see what is nearby, filter to Indie only or Open now, or search any city or ZIP code before a trip.",
+               "Each place shows today's hours and handy details like Wi-Fi, outlets and outdoor seating, with directions in one tap. Collect stamps in your coffee passport, keep private notes on places you love, and plan a walking coffee crawl. Place data comes from OpenStreetMap, and your location stays on your phone."],
+        who="Coffee lovers, remote workers looking for a good table, and travelers in a new town.",
+        shots=[]),
+    "okikaba": dict(
+        title="Okikaba: cute Android alarm clock that actually rings",
+        desc="Okikaba by KoolHippo LLC is a free, cute Android alarm clock built to ring on time, with a sleepy hippo, wake-up missions and no ads while your alarm rings. Coming soon to Google Play.",
+        about=["Okikaba is an alarm clock with one job done well: waking you up on time. It is built to ring from deep sleep, after your phone restarts, and when the clock changes for time zones or daylight saving time. A “Will my alarm ring?” check finds settings that could block your alarm and fixes them in one tap.",
+               "A sleepy lavender hippo keeps mornings gentle, and wake-up missions like quick math or “Boop the hippo” make sure you are really up. Ads never appear while your alarm rings or for 30 minutes after you wake, and a one-time purchase removes them. Okikaba is planned in eight languages."],
+        who="Heavy sleepers, early risers and anyone who has ever missed an alarm.",
+        shots=[]),
+    "zenikaba": dict(
+        title="Zenikaba: cute, private expense tracker for Android",
+        desc="Zenikaba by KoolHippo LLC is a free, cute expense tracker for Android. Log spending in seconds, see where your money goes, and keep your records on your phone with no account or bank login. Coming soon to Google Play.",
+        about=["Zenikaba makes tracking money feel friendly. Log spending and income in a few taps, set a monthly goal, and a tiny hippo shows how the month is going. Insights show spending by category and the last six months at a glance.",
+               "Your records stay on your phone. There is no account, no sign-in and no bank connection. Add an app lock if you like, and save a backup file or a CSV export whenever you want. Zenikaba is planned in eight languages, with light and dark looks."],
+        who="Anyone who wants a simple, private way to see where their money goes, without linking a bank.",
+        shots=[], phones=[("/img/shots/zenikaba-home-v1.webp", "Zenikaba home screen showing money spent this month, a spending goal ring and recent expenses"),
+                          ("/img/shots/zenikaba-insights-v1.webp", "Zenikaba insights screen with a spending by category chart"),
+                          ("/img/shots/zenikaba-dark-v1.webp", "Zenikaba home screen in dark mode")]),
+    "mizukaba": dict(
+        title="Mizukaba: cute water reminder app for Android",
+        desc="Mizukaba by KoolHippo LLC is a free, cute water-drinking reminder for Android. Kaba the hippo's pool fills up as you drink, with gentle reminders, streaks and a 30-day calendar. Coming soon to Google Play.",
+        about=["Mizukaba helps you drink enough water, with a little help from Kaba the hippo. Kaba sits in a pool that fills up every time you log a drink, and changes mood with your pace, from sleepy and thirsty to happily splashing.",
+               "Gentle reminders arrive only while you are awake and step back after you drink. Streaks, a weekly chart and a 30-day calendar show your progress, and your drink history stays on your phone. Mizukaba is a wellness reminder, not a medical device, and gives no medical advice."],
+        who="Anyone who forgets to drink water during a busy day.",
+        shots=[], phones=[("/img/shots/mizukaba-today-v1.webp", "Mizukaba today screen with Kaba the hippo floating in a pool and one-tap cup buttons"),
+                          ("/img/shots/mizukaba-history-v1.webp", "Mizukaba history screen with streaks, a weekly chart and a 30-day calendar")]),
 }
 
 APP_FAQ = [
@@ -272,12 +342,19 @@ APP_FAQ = [
     ("Which platforms will {name} support?", "{name} is planned for {plats}. Platforms may change before release."),
     ("Who makes {name}?", "{name} is made and published by KoolHippo LLC, an independent software company in Alabama, United States."),
 ]
+# Free, ad-supported Android apps answer the price and data questions differently.
+PHONE_FAQ = [
+    APP_FAQ[0],
+    ("How much will {name} cost?", "{name} is planned to be free to download, with a small ad. An optional one-time purchase removes the ads. Prices are shown in Google Play before you buy."),
+    ("Does {name} collect my data?", "What you save in {name} stays on your phone. The free version shows ads from Google AdMob, which may collect device information to show and measure ads, and you can change your ad choices in the app. The full details are in the {name} Privacy Policy."),
+    APP_FAQ[3],
+]
 
 SITE_FAQ = [
-    ("What is KoolHippo LLC?", "KoolHippo LLC is a small, independent software company in Alabama, United States, founded by Wesly Goris. We make cute, simple apps for artists, creators and players."),
-    ("What apps does KoolHippo make?", "Kurotone (manga-style art and drawing practice), Kiramote (emote maker), Pochipad (gamepad desktop control), Mochikaba (hippo desktop pet), Otonikki (music player with listening stats) and Kirikaba (video editor with optional AI help)."),
-    ("Can I buy KoolHippo apps yet?", "Not yet. All of our apps are in development. Store links will appear on each app's page when it launches, starting with Steam."),
-    ("Do KoolHippo apps collect my data?", "Our apps are designed to keep your files on your device. They have no ads and we do not sell personal data. See our Privacy Policy for details."),
+    ("What is KoolHippo LLC?", "KoolHippo LLC is a small, independent software company in Alabama, United States, founded by Wesly Goris. We make cute, simple apps for your PC and your phone."),
+    ("What apps does KoolHippo make?", "For PC: Kurotone (manga-style art and drawing practice, also planned for Android), Kiramote (emote maker), Pochipad (gamepad desktop control), Mochikaba (hippo desktop pet), Otonikki (music player with listening stats) and Kirikaba (video editor with optional AI help). For Android phones: Kohikaba (coffee shop finder), Okikaba (alarm clock), Zenikaba (expense tracker) and Mizukaba (water reminder)."),
+    ("Can I get KoolHippo apps yet?", "Not yet. All of our apps are in development. Store links for Steam and Google Play will appear on each app's page when it launches."),
+    ("Do KoolHippo apps collect my data?", "Our apps are designed to keep your files and records on your device, and we do not sell personal data. Our PC apps have no ads. Our free Android apps show a small ad from Google AdMob, which may collect device information to show ads, and each one has its own privacy policy that explains it."),
     ("Do KoolHippo apps use AI?", "Some apps may offer optional AI features, such as Kirikaba's editing assistant. They are off unless you turn them on, and we disclose AI use on each store page."),
     ("How do I contact KoolHippo?", "Email koolhippollc@gmail.com. We answer support, business and press questions ourselves."),
 ]
@@ -293,15 +370,36 @@ def faq_ld(items):
             "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in items]}
 
 
+def support_html(a):
+    """Help and support block: Google Play and Steam both ask for a support link and a privacy link."""
+    links = app_legal(a)
+    subject = a["name"].replace(" ", "%20") + "%20support"
+    feedback = ("<li>In the app, open <strong>Settings</strong> and tap <strong>Send feedback</strong> to tell us what you like or what to fix. It opens an email you can read before sending.</li>"
+                if a.get("phone") else "")
+    return f"""<section class="support card" id="support" aria-labelledby="support-h">
+    <h2 id="support-h">Help and support</h2>
+    <p>Questions, ideas or something not working? Email us and a real person at KoolHippo will answer, usually within two business days.</p>
+    <p><a class="btn" href="mailto:{CONTACT}?subject={subject}">Email {a['name']} support</a></p>
+    <ul class="ticks">{feedback}<li>Tell us your device, its system version and the app version, plus what you expected to happen.</li><li>Please never send passwords or payment details by email.</li></ul>
+    <p class="support-links"><a href="{links['privacy']}">{a['name']} Privacy Policy</a><a href="{links['terms']}">{a['name']} Terms of Use</a><a href="/contact.html#accessibility">Accessibility</a></p>
+  </section>"""
+
+
 def app_pages():
     for i, a in enumerate(APPS):
         L = LONG[a["id"]]
         plats = " and ".join(a["plats"])
-        faqs = [(q.format(name=a["name"]), ans.format(name=a["name"], plats=plats)) for q, ans in APP_FAQ]
+        faqs = [(q.format(name=a["name"]), ans.format(name=a["name"], plats=plats))
+                for q, ans in (PHONE_FAQ if a.get("phone") else APP_FAQ)]
         feats = "".join(f"<li>{f}</li>" for f in a["feats"])
         about = "".join(f"<p>{t}</p>" for t in L["about"])
         shots = "".join(f'  <figure class="shot {c}"><img src="{src}" width="{w}" height="{h}" loading="lazy" decoding="async" alt="{alt}"></figure>'
                         + "\n" for src, w, h, alt, c in L["shots"])
+        if L.get("phones"):
+            shots += ('  <div class="phones">' + "".join(
+                f'<figure class="phone"><img src="{src}" width="540" height="1171" loading="lazy" decoding="async" alt="{alt}"></figure>'
+                for src, alt in L["phones"]) + "</div>\n"
+                + '  <p class="shot-note">Screens from the app in development. They may change before release.</p>\n')
         others = "".join(f'<li><a href="/{o["id"]}.html">{icon(o["id"], 40)}<span>{o["name"]}</span></a></li>' for o in APPS if o is not a)
         ld_app = software_ld()[i]
         ld_app["description"] = L["desc"]
@@ -309,6 +407,8 @@ def app_pages():
             {"@type": "ListItem", "position": 1, "name": "Home", "item": SITE + "/"},
             {"@type": "ListItem", "position": 2, "name": "Apps", "item": SITE + "/apps"},
             {"@type": "ListItem", "position": 3, "name": a["name"], "item": f"{SITE}/{a['id']}"}]}
+        credit = ('<p class="note">Kohikaba place data &copy; OpenStreetMap contributors, available under the Open Database License (ODbL).</p>'
+                  if a["id"] == "kohikaba" else "")
         page(f"{a['id']}.html", L["title"], L["desc"], f"""<section class="wrap app-page">
   <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> <span aria-hidden="true">/</span> <a href="/apps.html">Apps</a> <span aria-hidden="true">/</span> <span aria-current="page">{a['name']}</span></nav>
   <header class="app-hero">
@@ -326,11 +426,36 @@ def app_pages():
     <ul class="ticks">{feats}</ul>
   </div>
 {shots}  {faq_html(faqs, 'faq-h')}
+  {support_html(a)}
   <h2 class="more-h">More from KoolHippo</h2>
   <ul class="more-apps">{others}</ul>
   <p class="note">{a['name']} is in development and not on sale yet. Names, features and platforms may change before release. {a['name']} is a trademark of KoolHippo LLC.</p>
+  {credit}
 </section>""", extra_ld=[ld_app, crumbs, faq_ld(faqs)], nav_current="apps.html")
 
+
+def legal_pages():
+    """Each Android app's own Privacy Policy and Terms, from docs/app-legal/<id>-<kind>.md."""
+    import md
+    made = []
+    for a in APPS:
+        for kind, label in (("privacy", "Privacy Policy"), ("terms", "Terms of Use")):
+            src = LEGAL_DIR / f"{a['id']}-{kind}.md"
+            if not src.exists():
+                continue
+            title, body = md.convert(src.read_text(encoding="utf-8"))
+            fname = f"{a['id']}-{kind}.html"
+            other = ("terms", "Terms of Use") if kind == "privacy" else ("privacy", "Privacy Policy")
+            page(fname, f"{a['name']} {label}",
+                 f"{label} for {a['name']}, an Android app by KoolHippo LLC.",
+                 f"""<section class="wrap narrow legal">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> <span aria-hidden="true">/</span> <a href="/{a['id']}.html">{a['name']}</a> <span aria-hidden="true">/</span> <span aria-current="page">{label}</span></nav>
+  <div class="legal-head">{icon(a['id'], 56)}<h1>{title}</h1></div>
+{body}
+  <p class="meta">See also: <a href="{app_legal(a)[other[0]]}">{a['name']} {other[1]}</a> &middot; <a href="/privacy.html">KoolHippo LLC Privacy Policy</a> &middot; Questions: <a href="mailto:{CONTACT}">{CONTACT}</a></p>
+</section>""", nav_current="privacy.html" if kind == "privacy" else "terms.html", canon_path=f"/{a['id']}/{kind}")
+            made.append(f"{a['id']}/{kind}")
+    return made
 
 
 def build():
@@ -339,15 +464,15 @@ def build():
     k = APP
 
     page("index.html", "Home",
-         "KoolHippo LLC is an independent Alabama software studio making cute, simple apps for artists, creators and players: Kurotone, Kiramote, Pochipad, Mochikaba, Otonikki and Kirikaba.",
+         "KoolHippo LLC is an independent Alabama software studio making cute, simple apps for your PC and phone: Kurotone, Kiramote, Pochipad, Mochikaba, Otonikki, Kirikaba, Kohikaba, Okikaba, Zenikaba and Mizukaba.",
          f"""<section class="hero">
   <div class="wrap center">
-    <div class="hero-art" aria-hidden="true">{LOGO}</div>
+    <div class="hero-art" aria-hidden="true">{HERO_ART}</div>
     <h1>Small apps.<br><span class="grad">Big smiles.</span></h1>
-    <p class="lead">KoolHippo LLC makes cute, simple software for artists, creators and players.</p>
+    <p class="lead">KoolHippo LLC makes cute, simple apps for your PC and your phone.</p>
     <p class="cta"><a class="btn" href="#lineup">Meet the apps</a><a class="btn ghost" href="/about.html">About us</a></p>
     <nav aria-label="Our apps"><ul class="icon-row">{icon_row}</ul></nav>
-    <p class="icon-row-note">Six apps on the way. All in development.</p>
+    <p class="icon-row-note">{len(APPS)} apps on the way. All in development.</p>
   </div>
 </section>
 
@@ -356,7 +481,7 @@ def build():
     <div class="section-head">
       <p class="eyebrow">The line-up</p>
       <h2 id="lineup-h">Made for making things.</h2>
-      <p>Drawing, streaming, listening, editing and a little bit of play. Every app is in development and not on sale yet.</p>
+      <p>Drawing, streaming, listening, editing, coffee, mornings and a little bit of play. Every app is in development and not on sale yet.</p>
     </div>
     <ul class="app-grid">
 {app_grid()}
@@ -439,12 +564,26 @@ def build():
   </div>
 </section>
 
+<section class="tile white reveal" id="phone" aria-labelledby="phone-h">
+  <div class="wrap wide center">
+    <p class="eyebrow">For your phone</p>
+    <h2 class="tile-title small" id="phone-h">Little helpers for every day.</h2>
+    <p class="tile-sub">Four free Android apps on the way to Google Play. Your data stays on your phone.</p>
+    <div class="next-grid four">
+{next_card(k['kohikaba'], 'latte')}
+{next_card(k['okikaba'], 'peach')}
+{next_card(k['zenikaba'], 'mint')}
+{next_card(k['mizukaba'], 'sky')}
+    </div>
+  </div>
+</section>
+
 <section class="band reveal" aria-labelledby="values-h">
   <h2 id="values-h" class="sr">What we stand for</h2>
   <div class="wrap grid3 values">
-    <div><h3>Private.</h3><p>Designed to keep your files on your device. No ads. We don't sell personal data.</p></div>
+    <div><h3>Private.</h3><p>Designed to keep your files and records on your device. We don't sell personal data.</p></div>
     <div><h3>Yours.</h3><p>What you make with our tools belongs to you.</p></div>
-    <div><h3>Honest.</h3><p>Clear, upfront pricing. Real support from the people who build it.</p></div>
+    <div><h3>Honest.</h3><p>Clear, upfront pricing. No ads in our PC apps, one small ad in free phone apps. Real support from the people who build it.</p></div>
   </div>
 </section>
 
@@ -499,16 +638,21 @@ def build():
     jump = "".join(f'<li><a href="#{a["id"]}">{icon(a["id"], 32)}{a["name"]}</a></li>' for a in APPS)
     nl = "\n"
     page("apps.html", "Apps",
-         "Apps in development at KoolHippo LLC: Kurotone, Kiramote, Pochipad, Mochikaba, Otonikki and Kirikaba. Planned for Steam, with Kurotone also planned for Android.",
+         "Apps in development at KoolHippo LLC: Kurotone, Kiramote, Pochipad, Mochikaba, Otonikki and Kirikaba for Steam, and Kohikaba, Okikaba, Zenikaba and Mizukaba for Android on Google Play.",
          f"""<section class="wrap apps-page">
   <h1>Our apps</h1>
-  <p class="lead">All of our apps are in development and not on sale yet. Store links will appear here when each one launches.</p>
+  <p class="lead">All of our apps are in development and not available yet. Store links will appear here when each one launches.</p>
   <nav aria-label="Jump to an app"><ul class="jump">{jump}</ul></nav>
 {nl.join(details)}
   <p class="note">Names, features and platforms may change before release. We have not announced prices or release dates. Where an app uses AI, such as Kirikaba's optional assistant or AI-assisted translations, we will say so on its store page, as Steam requires. Other product names belong to their owners.</p>
 </section>""", extra_ld=software_ld())
     app_pages()
+    legal_made = legal_pages()
 
+    SUPPORT_ROWS = "".join(
+        f'<li>{icon(a["id"], 40)}<a class="support-name" href="/{a["id"]}.html#support">{a["name"]}</a>'
+        f'<span class="support-sub"><a href="{app_legal(a)["privacy"]}">Privacy<span class="sr"> for {a["name"]}</span></a>'
+        f'<a href="{app_legal(a)["terms"]}">Terms<span class="sr"> for {a["name"]}</span></a></span></li>' for a in APPS)
     page("contact.html", "Contact",
          "Contact KoolHippo LLC for app support, business or press.",
          f"""<section class="wrap narrow">
@@ -526,6 +670,8 @@ def build():
     <li>Screenshots help a lot. Please don't send passwords or payment details by email.</li>
   </ul>
   <p>For privacy requests, such as asking what data we hold about you, write to the same address with "Privacy" in the subject line.</p>
+  <h2 id="apps">Support for each app</h2>
+  <ul class="support-list">{SUPPORT_ROWS}</ul>
   <h2 id="accessibility">Accessibility</h2>
   <p>We want everyone to be able to use this website, including people who use screen readers, keyboard navigation,
   zoom or reduced motion. We aim to meet the Web Content Accessibility Guidelines (WCAG) 2.2 at level AA. If anything on
@@ -533,6 +679,7 @@ def build():
   we will help and fix it.</p>
 </section>""")
 
+    APP_POLICY_LINKS = ", ".join(f'<a href="{app_legal(a)["privacy"]}">{a["name"]}</a>' for a in PHONE)
     page("privacy.html", "Privacy Policy",
          "Privacy Policy for KoolHippo LLC's website and apps.",
          f"""<section class="wrap narrow legal">
@@ -547,7 +694,14 @@ def build():
   analytics trackers or sign-in accounts. Like any web server, our hosting provider, Netlify, may record standard technical
   logs (such as IP address, browser type and the pages requested) to keep the site running and secure.</p>
   <p><strong>Our apps.</strong> Our apps are designed to work on your device. Files you open or create stay on your
-  device unless you choose to share or export them. Our apps do not include advertising and do not sell personal data.</p>
+  device unless you choose to share or export them. We do not sell personal data. Our PC apps do not include advertising.</p>
+  <p><strong>Free Android apps and ads.</strong> Our free Android apps (Kohikaba, Okikaba, Zenikaba and Mizukaba) show ads from Google AdMob.
+  Google's ad software in those apps may collect your device's advertising ID, IP address (which can suggest an approximate location),
+  device and app information, and how you interact with ads, to show and measure ads and prevent fraud. Where the law requires, the app asks for
+  your consent first, and you can change your choice any time in the app's privacy choices. What you type or save in these apps, such as alarms,
+  expenses, drinks, notes or your location, stays on your phone and is never given to advertisers. Each app has its own privacy policy with the
+  details: {APP_POLICY_LINKS}. How Google uses data: <a href="https://policies.google.com/technologies/partner-sites">policies.google.com/technologies/partner-sites</a>.</p>
+  <p><strong>Purchases in apps.</strong> Optional purchases, such as removing ads, are handled by Google Play or Steam. We never see your payment details.</p>
   <p><strong>When you contact us.</strong> If you email us, we receive your email address and whatever you include in
   your message. We use it only to answer you.</p>
   <p><strong>Store platforms.</strong> If you get one of our apps from a store such as Steam, that store handles your purchase and account information under its own privacy policy. We receive
@@ -580,8 +734,9 @@ def build():
   your information, we may ask you to confirm your identity, for example by replying from the email address you used with us.</p>
 
   <h2>7. California and other U.S. state privacy rights</h2>
-  <p>We do not sell or share personal information, and we do not use it for targeted advertising, as those terms are
-  defined under the California Consumer Privacy Act and similar state laws. Residents of California and other states
+  <p>We do not sell personal information we hold. In our free Android apps, Google may use ad data to personalize ads where you allow it,
+  which some state laws call "sharing" or targeted advertising; you can opt out at any time in the app's privacy choices or by resetting or
+  deleting your advertising ID in your phone's settings. Residents of California and other states
   with privacy laws may ask what personal information we hold, and ask us to correct or delete it. We will not treat
   you differently for making a request.</p>
   <p><strong>Do Not Track.</strong> This website does not track visitors across sites over time, so it responds the same
@@ -617,17 +772,17 @@ def build():
   to break its security, overload it, or copy its content for resale.</p>
 
   <h2>2. Intellectual property</h2>
-  <p>The KoolHippo name, the hippo logo, app names such as Kurotone, Kiramote, Pochipad, Mochikaba, Otonikki and Kirikaba, and the content of this
+  <p>The KoolHippo name, the hippo logo, app names such as {", ".join(a["name"] for a in APPS)}, and the content of this
   site are owned by KoolHippo LLC; the app names are unregistered trademarks of KoolHippo LLC. Nothing here grants you a license to use them except as allowed by law. Other
   product names mentioned belong to their respective owners.</p>
 
   <h2>3. Apps and purchases</h2>
-  <p>Apps listed as "coming soon" are not yet available for purchase. When an app is released, it will be sold
-  through third-party stores, and that store's terms and refund policy will apply to your purchase in addition to the
-  app's EULA.</p>
+  <p>Apps listed as "coming soon" are not yet available. When an app is released, it will be offered
+  through third-party stores such as Steam or Google Play, and that store's terms and refund policy will apply to your purchase in addition to the
+  app's own terms or EULA. Our Android apps have their own terms of use, linked from each app's page.</p>
 
   <h2>4. Trademarks</h2>
-  <p>Platform names such as Steam, Android and Windows are trademarks of their owners and are used only to describe where our apps are planned to be available. We are not affiliated with or endorsed by those companies. All artwork, logos and illustrations on this site were created for KoolHippo LLC; no third-party logos are used.</p>
+  <p>Platform names such as Steam, Google Play, Android and Windows are trademarks of their owners and are used only to describe where our apps are planned to be available. We are not affiliated with or endorsed by those companies. All artwork, logos and illustrations on this site were created for KoolHippo LLC; no third-party logos are used.</p>
 
   <h2>5. Product information</h2>
   <p>Descriptions and screenshots of apps that are not yet released show software in development. Features, platforms
@@ -663,12 +818,12 @@ def build():
   <p><a class="btn" href="/">Go to the home page</a></p>
 </section>""")
 
-    (OUT / "favicon.svg").write_text(LOGO.replace('class="logo" ', 'xmlns="http://www.w3.org/2000/svg" ').replace(' aria-hidden="true"', ""), encoding="utf-8")
+    (OUT / "favicon.svg").write_bytes(BRAND_SVG.read_bytes())
     
     apps_txt = "\n".join(f"- [{a['name']}]({SITE}/{a['id']}): {a['short']} Status: {a['status']}. Planned for {', '.join(a['plats'])}." for a in APPS)
     (OUT / "llms.txt").write_text(f"""# KoolHippo LLC
 
-> KoolHippo LLC is a small, independent software company in Alabama, United States, founded by Wesly Goris. It makes cute, simple apps for artists, creators and players. All apps are in development and not on sale yet.
+> KoolHippo LLC is a small, independent software company in Alabama, United States, founded by Wesly Goris. It makes cute, simple apps for PC (Steam) and Android phones (Google Play). All apps are in development and not available yet.
 
 ## Apps
 
@@ -680,13 +835,18 @@ def build():
 - [Contact and support]({SITE}/contact): {CONTACT}
 - [Privacy Policy]({SITE}/privacy)
 - [Terms of Use]({SITE}/terms)
+
+## App privacy policies
+
+{chr(10).join(f"- [{m.split('/')[0].title()} {'Privacy Policy' if m.endswith('privacy') else 'Terms of Use'}]({SITE}/{m})" for m in legal_made)}
 """, encoding="utf-8")
     # IndexNow key (lets Bing, Yahoo, Yandex and others know right away when pages change)
     (OUT / f"{INDEXNOW_KEY}.txt").write_text(INDEXNOW_KEY, encoding="utf-8")
     # Google Search Console ownership file (keep it, or the site loses verification)
     (OUT / "google7a25043874be52f1.html").write_text("google-site-verification: google7a25043874be52f1.html", encoding="utf-8")
     (OUT / "robots.txt").write_text("User-agent: *\nAllow: /\nSitemap: https://koolhippo.com/sitemap.xml\n")
-    urls = "".join(f"<url><loc>{clean_url(f)}</loc><lastmod>2026-12-12</lastmod></url>" for f in [n for n, _ in NAV] + [a["id"] + ".html" for a in APPS])
+    urls = "".join(f"<url><loc>{clean_url(f)}</loc><lastmod>2026-12-12</lastmod></url>" for f in [n for n, _ in NAV] + [a["id"] + ".html" for a in APPS]) + "".join(
+        f"<url><loc>{SITE}/{m}</loc><lastmod>2026-12-12</lastmod></url>" for m in legal_made)
     (OUT / "sitemap.xml").write_text(f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{urls}</urlset>\n')
 
 
