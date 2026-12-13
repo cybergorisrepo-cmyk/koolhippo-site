@@ -17,7 +17,7 @@ BRAND_SVG = pathlib.Path(__file__).parent / "brand" / "koolhippo-small.svg"
 
 
 
-NAV = [("index.html", "Home"), ("about.html", "About"), ("apps.html", "Apps"),
+NAV = [("index.html", "Home"), ("about.html", "About"), ("apps.html", "Apps"), ("open-source.html", "Open source"),
        ("contact.html", "Contact"), ("privacy.html", "Privacy"), ("terms.html", "Terms")]
 
 import hashlib as _h, pathlib as _p, json as _json
@@ -100,7 +100,7 @@ def page(fname, title, desc, body, extra_ld=None, nav_current=None, canon_path=N
   <div class="wrap">
     <div class="foot-cols">
       <div><h2 class="foot-h">Apps</h2><div class="foot-apps">{foot_apps}</div></div>
-      <div><h2 class="foot-h">Company</h2><a href="/about.html">About KoolHippo</a><a href="/contact.html">Contact &amp; support</a><a href="/contact.html#accessibility">Accessibility</a></div>
+      <div><h2 class="foot-h">Company</h2><a href="/about.html">About KoolHippo</a><a href="/open-source.html">Open source</a><a href="/contact.html">Contact &amp; support</a><a href="/contact.html#accessibility">Accessibility</a></div>
       <div><h2 class="foot-h">Legal</h2><a href="/privacy.html">Privacy Policy</a><a href="/terms.html">Terms of Use</a></div>
       <div><h2 class="foot-h">Follow us</h2><a href="https://www.youtube.com/@koolhippo" rel="me noopener">YouTube</a><a href="https://www.instagram.com/koolhippo.studio/" rel="me noopener">Instagram</a><a href="https://www.facebook.com/profile.php?id=61597189094221" rel="me noopener">Facebook</a></div>
     </div>
@@ -622,6 +622,46 @@ def build():
   </dl>
 </section>""")
 
+
+    OSS = [
+        dict(name="Masukaba", license="Apache-2.0",
+             line="A free QR code maker.",
+             body="Make QR codes that never expire. They point straight to your link, with no tracking and no account needed.",
+             plats="Windows, Mac and Linux. Android coming soon.",
+             links=[("Download", "https://cybergorisrepo-cmyk.github.io/masukaba/", True),
+                    ("View the code", "https://github.com/cybergorisrepo-cmyk/masukaba", False)]),
+        dict(name="CryptoLab", license="GPL-3.0",
+             line="A cryptography learning lab.",
+             body="A free, hands-on place to learn how cryptography works.",
+             plats=None,
+             links=[("View the code", "https://github.com/cybergorisrepo-cmyk/cryptolab", True)]),
+    ]
+    oss_cards = []
+    for o in OSS:
+        btns = "".join(f'<a class="btn{"" if primary else " ghost"}" href="{u}" rel="noopener">{t}<span class="sr"> for {o["name"]}</span></a>' for t, u, primary in o["links"])
+        plats = f'<p class="oss-plats">{o["plats"]}</p>' if o["plats"] else ""
+        oss_cards.append(f"""      <article class="oss-card">
+        <p class="oss-badge">Open source &middot; {o['license']}</p>
+        <h2>{o['name']}</h2>
+        <p class="oss-line">{o['line']}</p>
+        <p>{o['body']}</p>
+        {plats}
+        <p class="oss-btns">{btns}</p>
+      </article>""")
+    page("open-source.html", "Open source",
+         "KoolHippo LLC gives back to the open-source community with free tools anyone can use: Masukaba, a QR code maker, and CryptoLab, a cryptography learning lab.",
+         f"""<section class="wrap center oss-hero">
+  <p class="eyebrow">Open source</p>
+  <h1>Free tools.<br>Open code.</h1>
+  <p class="lead">Alongside our apps, KoolHippo LLC gives back to the open-source community with free tools anyone can use, study and improve.</p>
+</section>
+<section class="wrap oss-wrap" aria-label="Our open-source projects">
+  <div class="oss-grid">
+{chr(10).join(oss_cards)}
+  </div>
+  <p class="note center">Both projects are &copy; KoolHippo LLC and released under the licenses shown. Source code is hosted on GitHub.</p>
+</section>""")
+
     details = []
     for a in APPS:
         feats = "".join(f"<li>{f}</li>" for f in a["feats"])
@@ -833,6 +873,7 @@ def build():
 ## Company
 
 - [About]({SITE}/about): company details
+- [Open source]({SITE}/open-source): free open-source tools from KoolHippo LLC (Masukaba QR code maker, CryptoLab)
 - [Contact and support]({SITE}/contact): {CONTACT}
 - [Privacy Policy]({SITE}/privacy)
 - [Terms of Use]({SITE}/terms)
