@@ -36,6 +36,16 @@
 # Each Android app's own legal pages live at /<app>/privacy and /<app>/terms (the address the app
 # and its Google Play listing link to). The files are <app>-privacy.html and <app>-terms.html.
 [[redirects]]
+  from = "/kurotone/privacy"
+  to = "/kurotone-privacy.html"
+  status = 200
+  force = true
+[[redirects]]
+  from = "/kurotone/privacy/"
+  to = "/kurotone-privacy.html"
+  status = 200
+  force = true
+[[redirects]]
   from = "/kohikaba/privacy"
   to = "/kohikaba-privacy.html"
   status = 200
