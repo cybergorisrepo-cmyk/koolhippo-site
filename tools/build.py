@@ -18,7 +18,7 @@ BRAND_SVG = pathlib.Path(__file__).parent / "brand" / "koolhippo-small.svg"
 
 
 NAV = [("index.html", "Home"), ("about.html", "About"), ("apps.html", "Apps"),
-       ("contact.html", "Contact"), ("privacy.html", "Privacy"), ("terms.html", "Terms")]
+       ("open-source.html", "Open source"), ("contact.html", "Contact"), ("privacy.html", "Privacy"), ("terms.html", "Terms")]
 
 import hashlib as _h, pathlib as _p, json as _json
 CSS_VER = _h.sha256((_p.Path(__file__).parent / "style.css").read_bytes()).hexdigest()[:10]
@@ -59,7 +59,7 @@ def page(fname, title, desc, body, extra_ld=None, nav_current=None, canon_path=N
     graph += extra_ld or []
     jsonld = "" if fname == "404.html" else ld({"@context": "https://schema.org", "@graph": graph})
     foot_apps = "".join(f'<a href="/{a["id"]}.html">{a["name"]}</a>' for a in APPS)
-    TM_NAMES = ", ".join(a["name"] for a in APPS)
+    TM_NAMES = ", ".join([a["name"] for a in APPS] + ["Masukaba"])
     html = f"""<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -100,7 +100,7 @@ def page(fname, title, desc, body, extra_ld=None, nav_current=None, canon_path=N
   <div class="wrap">
     <div class="foot-cols">
       <div><h2 class="foot-h">Apps</h2><div class="foot-apps">{foot_apps}</div></div>
-      <div><h2 class="foot-h">Company</h2><a href="/about.html">About KoolHippo</a><a href="/contact.html">Contact &amp; support</a><a href="/contact.html#accessibility">Accessibility</a></div>
+      <div><h2 class="foot-h">Company</h2><a href="/about.html">About KoolHippo</a><a href="/open-source.html">Open source</a><a href="/contact.html">Contact &amp; support</a><a href="/contact.html#accessibility">Accessibility</a></div>
       <div><h2 class="foot-h">Legal</h2><a href="/privacy.html">Privacy Policy</a><a href="/terms.html">Terms of Use</a></div>
       <div><h2 class="foot-h">Follow us</h2><a href="https://www.youtube.com/@koolhippo" rel="me noopener">YouTube</a><a href="https://www.instagram.com/koolhippo.studio/" rel="me noopener">Instagram</a><a href="https://www.facebook.com/profile.php?id=61597189094221" rel="me noopener">Facebook</a></div>
     </div>
@@ -115,6 +115,102 @@ def page(fname, title, desc, body, extra_ld=None, nav_current=None, canon_path=N
 </html>
 """
     (OUT / fname).write_text(html, encoding="utf-8")
+
+
+
+# ---------- open source (free, public projects; licensed, so never "coming soon") ----------
+GH = "https://github.com/cybergorisrepo-cmyk/"
+OSS = [
+    {"id": "masukaba", "name": "Masukaba", "jp": "マスカバ", "line": "Free QR codes that never expire.",
+     "short": "A QR code maker for small businesses, schools and anyone else. It makes static codes only, so the code works without any server, account or subscription.",
+     "license": "Apache-2.0", "license_name": "Apache License 2.0", "license_url": "https://www.apache.org/licenses/LICENSE-2.0",
+     "plats": ["Windows", "macOS", "Linux"], "later": "Android coming to Google Play", "lang": ["Rust", "Kotlin"],
+     "feats": ["No account, no subscription, no scan limits",
+               "Works offline, with no ads, tracking or analytics",
+               "Wi-Fi signs, menus, review cards and batch printing",
+               "Checks a code scans before you print it"],
+     "download": "https://cybergorisrepo-cmyk.github.io/masukaba/",
+     "shot": ("/img/oss/masukaba-make-v1.webp", 1180, 780, "Masukaba making a QR code for a menu web address, with a Scans perfectly check")},
+    {"id": "cryptolab", "name": "CryptoLab", "jp": None, "line": "Learn cryptography by building it, then breaking it.",
+     "short": "An open workbench for students, developers and defenders: hands-on labs from number theory to post-quantum standards, each showing how an idea is attacked and which vetted standard to use instead.",
+     "license": "GPL-3.0-or-later", "license_name": "GNU GPL 3.0 or later", "license_url": "https://www.gnu.org/licenses/gpl-3.0.html",
+     "plats": ["Windows", "macOS", "Linux"], "later": None, "lang": ["Rust"],
+     "feats": ["Nine labs in one window, every step shown",
+               "Design a toy cipher and test it against real attacks",
+               "Benchmarks including ML-KEM and ML-DSA",
+               "For learning only, never for protecting real data"],
+     "download": None,
+     "shot": ("/img/oss/cryptolab-emulator-v1.webp", 1000, 640, "CryptoLab's Algorithm Emulator recovering a weak toy cipher's matrix and decrypting without the key")},
+]
+
+
+def oss_icon(o, size, alt=""):
+    return (f'<img class="oss-icon" src="/img/oss/{o["id"]}-icon-v1-{128 if size <= 64 else 256}.webp" '
+            f'width="{size}" height="{size}" alt="{alt}" loading="lazy" decoding="async">')
+
+
+def oss_ld():
+    return [{"@type": "SoftwareSourceCode", "@id": f"{SITE}/open-source#{o['id']}", "name": o["name"],
+             "description": o["short"], "codeRepository": GH + o["id"], "license": o["license_url"],
+             "programmingLanguage": o["lang"], "url": f"{SITE}/open-source#{o['id']}",
+             "image": f"{SITE}/img/oss/{o['id']}-icon-v1-256.webp",
+             "author": {"@id": SITE + "/#org"}, "copyrightHolder": {"@id": SITE + "/#org"}} for o in OSS]
+
+
+def open_source_page():
+    cards = []
+    for i, o in enumerate(OSS):
+        jp = f' <span class="jp" lang="ja">{o["jp"]}</span>' if o["jp"] else ""
+        plats = "".join(f'<span class="pill">{x}</span>' for x in o["plats"])
+        later = f'<span class="pill">{o["later"]}</span>' if o["later"] else ""
+        feats = "".join(f"<li>{f}</li>" for f in o["feats"])
+        dl = (f'<a class="btn" href="{o["download"]}">Download free<span class="sr"> {o["name"]}</span></a>'
+              if o["download"] else "")
+        src_cls = "btn ghost" if o["download"] else "btn"
+        img, w, h, alt = o["shot"]
+        cards.append(f"""<article class="oss-project{' flip' if i % 2 else ''}" id="{o['id']}" aria-labelledby="{o['id']}-h">
+    <div class="oss-text">
+      {oss_icon(o, 88)}
+      <h2 id="{o['id']}-h">{o['name']}{jp}</h2>
+      <p class="tagline">{o['line']}</p>
+      <p class="tags"><span class="pill lic">Free &middot; {o['license']}</span>{plats}{later}</p>
+      <p>{o['short']}</p>
+      <ul class="ticks">{feats}</ul>
+      <p class="cta">{dl}<a class="{src_cls}" href="{GH}{o['id']}">Source on GitHub<span class="sr"> for {o['name']}</span></a></p>
+    </div>
+    <figure class="shot oss-shot"><img src="{img}" width="{w}" height="{h}" loading="lazy" decoding="async" alt="{alt}"></figure>
+  </article>""")
+    nl = "\n"
+    page("open-source.html", "Open source",
+         "KoolHippo LLC supports the open-source community with free, public software: Masukaba, a QR code maker whose codes never expire, and CryptoLab, a cryptography learning workbench.",
+         f"""<section class="wrap center oss-hero">
+  <p class="eyebrow">Open source</p>
+  <h1>Built in the open.<br><span class="grad">Free for everyone.</span></h1>
+  <p class="lead">Alongside our apps, KoolHippo LLC creates free, open-source software. The source code is public, so anyone can use it, study it and help make it better.</p>
+</section>
+
+<section class="wrap oss-list" aria-label="Our open-source projects">
+  {(nl + "  ").join(cards)}
+</section>
+
+<section class="band" aria-labelledby="oss-how-h">
+  <h2 id="oss-how-h" class="sr">How we work in the open</h2>
+  <div class="wrap grid3 values">
+    <div><h3>Open.</h3><p>Full source code on GitHub under well-known open-source licenses.</p></div>
+    <div><h3>Welcoming.</h3><p>Bug reports, ideas and pull requests are welcome. Each project explains how to contribute.</p></div>
+    <div><h3>Responsible.</h3><p>Security issues can be reported privately, as described in each project's security policy.</p></div>
+  </div>
+</section>
+
+<section class="wrap narrow oss-notes">
+  <h2>Good to know</h2>
+  <ul class="ticks">
+    <li>These projects are free to use, copy and change under their licenses: Masukaba under the <a href="https://www.apache.org/licenses/LICENSE-2.0">Apache License 2.0</a>, CryptoLab under the <a href="https://www.gnu.org/licenses/gpl-3.0.html">GNU General Public License 3.0 or later</a>.</li>
+    <li>Both are provided as is, without warranty, as their licenses explain. Downloads are not code-signed yet, so your computer may show a warning the first time you open them.</li>
+    <li>Have a question or idea? Open an issue on the project's GitHub page, or email <a href="mailto:{CONTACT}">{CONTACT}</a>.</li>
+  </ul>
+  <p class="note">Copyright 2026 KoolHippo LLC (CryptoLab: KoolHippo LLC and CryptoLab contributors). The KoolHippo name, the hippo artwork and the Masukaba name are trademarks of KoolHippo LLC and are not licensed under the open-source licenses. QR Code is a registered trademark of DENSO WAVE INCORPORATED. GitHub is a trademark of GitHub, Inc. Other names belong to their owners.</p>
+</section>""", extra_ld=oss_ld())
 
 
 # The public line-up. Internal tools (Hondana, Tax Desk, StockThumbs) are never listed here.
@@ -461,6 +557,9 @@ def legal_pages():
 
 def build():
     OUT.mkdir(parents=True, exist_ok=True)
+    oss_mini = "".join(
+        f'<li><a href="/open-source.html#{o["id"]}">{oss_icon(o, 56)}<span><strong>{o["name"]}</strong>'
+        f'<span class="oss-mini-line">{o["line"]}</span><span class="oss-mini-lic">{o["license"]} &middot; Free</span></span></a></li>' for o in OSS)
     icon_row = "".join(f'<li><a href="/{a["id"]}.html">{icon(a["id"], 72, a["name"])}</a></li>' for a in APPS)
     k = APP
 
@@ -579,6 +678,16 @@ def build():
   </div>
 </section>
 
+<section class="tile light reveal" id="open-source" aria-labelledby="oss-h">
+  <div class="wrap wide center">
+    <p class="eyebrow">Open source</p>
+    <h2 class="tile-title small" id="oss-h">We give back, too.</h2>
+    <p class="tile-sub">Free, open-source tools that anyone can use, study and improve.</p>
+    <ul class="oss-mini">{oss_mini}</ul>
+    <p><a class="btn ghost" href="/open-source.html">Explore open source</a></p>
+  </div>
+</section>
+
 <section class="band reveal" aria-labelledby="values-h">
   <h2 id="values-h" class="sr">What we stand for</h2>
   <div class="wrap grid3 values">
@@ -611,6 +720,7 @@ def build():
     <li>We plan to publish our apps under the KoolHippo LLC name on official stores such as Steam.</li>
     <li>We follow each store's rules, including clear disclosure when any content was made with the help of AI tools.</li>
     <li>We answer support requests ourselves.</li>
+    <li>We support the open-source community by sharing some of our software for free, with public source code. See <a href="/open-source.html">Open source</a>.</li>
   </ul>
   <h2>Company details</h2>
   <dl class="facts">
@@ -648,6 +758,7 @@ def build():
   <p class="note">Names, features and platforms may change before release. We have not announced prices or release dates. Where an app uses AI, such as Kirikaba's optional assistant or AI-assisted translations, we will say so on its store page, as Steam requires. Other product names belong to their owners.</p>
 </section>""", extra_ld=software_ld())
     app_pages()
+    open_source_page()
     legal_made = legal_pages()
 
     SUPPORT_ROWS = "".join(
@@ -829,6 +940,11 @@ def build():
 ## Apps
 
 {apps_txt}
+
+## Open source
+
+{chr(10).join(f"- [{o['name']}]({GH}{o['id']}): {o['line']} {o['short']} Free, {o['license_name']}. Available for {', '.join(o['plats'])}." for o in OSS)}
+- [Open source at KoolHippo]({SITE}/open-source)
 
 ## Company
 

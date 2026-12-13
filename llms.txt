@@ -15,6 +15,12 @@
 - [Zenikaba](https://koolhippo.com/zenikaba): A cute, private expense tracker. Your money records stay on your phone, with no account and no bank login. Status: Coming soon. Planned for Google Play (Android).
 - [Mizukaba](https://koolhippo.com/mizukaba): A cute water reminder starring Kaba the hippo, whose little pool fills up every time you drink. Status: Coming soon. Planned for Google Play (Android).
 
+## Open source
+
+- [Masukaba](https://github.com/cybergorisrepo-cmyk/masukaba): Free QR codes that never expire. A QR code maker for small businesses, schools and anyone else. It makes static codes only, so the code works without any server, account or subscription. Free, Apache License 2.0. Available for Windows, macOS, Linux.
+- [CryptoLab](https://github.com/cybergorisrepo-cmyk/cryptolab): Learn cryptography by building it, then breaking it. An open workbench for students, developers and defenders: hands-on labs from number theory to post-quantum standards, each showing how an idea is attacked and which vetted standard to use instead. Free, GNU GPL 3.0 or later. Available for Windows, macOS, Linux.
+- [Open source at KoolHippo](https://koolhippo.com/open-source)
+
 ## Company
 
 - [About](https://koolhippo.com/about): company details
