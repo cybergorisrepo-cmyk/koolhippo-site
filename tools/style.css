@@ -35,7 +35,7 @@ a:focus-visible,.btn:focus-visible{outline:3px solid var(--purple);outline-offse
 .brand .logo{width:2.1rem;height:2.1rem;flex:none;transition:transform .4s var(--ease)}
 .brand:hover .logo{transform:rotate(-8deg) scale(1.08)}
 .site-header nav{display:flex;gap:.25rem}
-.site-header nav a{color:var(--ink);text-decoration:none;font-size:.86rem;padding:.35rem .75rem;border-radius:999px;opacity:.82;transition:background .2s,opacity .2s}
+.site-header nav a{white-space:nowrap;color:var(--ink);text-decoration:none;font-size:.86rem;padding:.35rem .75rem;border-radius:999px;opacity:.82;transition:background .2s,opacity .2s}
 .site-header nav a:hover{opacity:1;background:var(--soft)}
 .site-header nav a[aria-current=page]{opacity:1;background:var(--soft);color:var(--purple);font-weight:600}
 
@@ -236,6 +236,10 @@ main section.wrap{padding-top:3rem;padding-bottom:3rem}
   .app-detail{grid-template-columns:4.5rem minmax(0,1fr);gap:0 1.1rem}
   .app-detail > img{width:4.5rem;height:4.5rem}
 }
+/* mid-size screens (phones sideways, small tablets): Privacy and Terms stay in the footer so the menu fits on one line */
+@media (min-width:40.01em) and (max-width:56em){.site-header nav a:nth-child(n+6){display:none}}
+/* bigger touch areas for small text links */
+@media (pointer:coarse){.crumbs a,.support-sub a{display:inline-flex;align-items:center;min-height:44px}}
 @media (max-width:40em){
   :root{--pad:1.125rem}
   html{scroll-behavior:auto}
@@ -273,6 +277,8 @@ main section.wrap{padding-top:3rem;padding-bottom:3rem}
   .legal p,.legal li{font-size:1rem;line-height:1.65}
   .foot-cols{grid-template-columns:1fr 1fr}
   .foot-cols > div:first-child{grid-column:1/-1}
+  .foot-cols > .foot-follow{grid-column:1/-1}
+  .foot-social{display:grid;grid-template-columns:1fr 1fr;column-gap:1.5rem}
   .foot-cols a{padding:.7rem 0;margin:0}
   .foot-base{flex-direction:column}
   .contact .big{display:inline-block;padding:.5rem 0}
