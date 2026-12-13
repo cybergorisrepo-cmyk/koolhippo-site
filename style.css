@@ -379,3 +379,19 @@ main section.wrap{padding-top:3rem;padding-bottom:3rem}
 @media (min-width:64em){.icon-row{grid-template-columns:repeat(10,auto)}}
 @media (min-width:40.01em) and (max-width:63.99em){.next-grid:not(.four) .next:last-child:nth-child(odd){grid-column:1/-1}}
 .legal-head h1{font-size:clamp(1.75rem,6vw,3rem);line-height:1.15}
+
+/* ---------- open source ---------- */
+.oss-hero{padding-top:clamp(3rem,8vw,6rem);padding-bottom:1rem}
+.oss-hero h1{font-size:clamp(2.6rem,6vw,4.2rem);line-height:1.05;letter-spacing:-.03em;margin:.4rem 0 1rem}
+.oss-hero .lead{margin:0 auto}
+.oss-wrap{padding-top:0!important;padding-bottom:clamp(3rem,8vw,6rem)}
+.oss-hero{margin-bottom:0!important;padding-bottom:0!important}
+.oss-grid{display:grid;gap:1.5rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,22rem),1fr));margin:2.5rem auto 2rem;max-width:60rem}
+.oss-card{background:var(--soft);border:1px solid var(--line);border-radius:var(--radius);padding:2rem 1.9rem 1.8rem;display:flex;flex-direction:column}
+.oss-card h2{font-size:1.9rem;letter-spacing:-.02em;margin:.5rem 0 .2rem}
+.oss-card p{margin:.4rem 0;color:var(--muted)}
+.oss-card .oss-line{color:var(--ink);font-weight:600;font-size:1.1rem}
+.oss-badge{display:inline-block;align-self:flex-start;background:#fff;border:1px solid var(--line);border-radius:999px;padding:.2rem .75rem;font-size:.78rem;font-weight:600;color:var(--purple)!important;margin:0!important}
+.oss-plats{font-size:.92rem}
+.oss-btns{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:auto!important;padding-top:1.2rem}
+.note.center{text-align:center;max-width:none}
