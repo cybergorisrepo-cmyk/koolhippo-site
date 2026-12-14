@@ -24,7 +24,8 @@ import hashlib as _h, pathlib as _p, json as _json
 CSS_VER = _h.sha256((_p.Path(__file__).parent / "style.css").read_bytes()).hexdigest()[:10]
 SITE = "https://koolhippo.com"
 INDEXNOW_KEY = "7c1e9b4a2f6d48e3a05b91c7d2e4f8a6"
-OG_IMAGE = SITE + "/img/og-koolhippo-v2.png"
+OG_IMAGE = SITE + "/img/og/og-koolhippo-v3.jpg"
+OG_ALT = "KoolHippo LLC: Small apps. Big smiles. Screens from KoolHippo apps in development"
 # Netlify "pretty URLs" serves /about.html as /about, so search engines get the short address.
 def clean_url(fname):
     return SITE + "/" + ("" if fname == "index.html" else fname[:-5])
@@ -43,7 +44,8 @@ ORG = {"@type": "Organization", "@id": SITE + "/#org", "name": "KoolHippo LLC", 
        "description": "Independent Alabama software company making cute, simple apps for artists, creators and players."}
 
 
-def page(fname, title, desc, body, extra_ld=None, nav_current=None, canon_path=None):
+def page(fname, title, desc, body, extra_ld=None, nav_current=None, canon_path=None, og=None, og_alt=None):
+    """og: share-card file name under /img/og/ (1200x630), shown when the page is linked on social media."""
     nav_current = nav_current or fname
     url = SITE + canon_path if canon_path else clean_url(fname)
     links = "".join(
@@ -79,11 +81,13 @@ def page(fname, title, desc, body, extra_ld=None, nav_current=None, canon_path=N
 <meta property="og:description" content="{desc}">
 <meta property="og:type" content="website">
 <meta property="og:url" content="{url}">
-<meta property="og:image" content="{OG_IMAGE}">
+<meta property="og:image" content="{SITE + "/img/og/" + og if og else OG_IMAGE}">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="KoolHippo LLC hippo logo with the icons of its ten apps">
-<meta name="twitter:card" content="summary_large_image">{jsonld}
+<meta property="og:image:alt" content="{og_alt or OG_ALT}">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="{SITE + "/img/og/" + og if og else OG_IMAGE}">
+<meta name="twitter:image:alt" content="{og_alt or OG_ALT}">{jsonld}
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -210,7 +214,8 @@ def open_source_page():
     <li>Have a question or idea? Open an issue on the project's GitHub page, or email <a href="mailto:{CONTACT}">{CONTACT}</a>.</li>
   </ul>
   <p class="note">Copyright 2026 KoolHippo LLC (CryptoLab: KoolHippo LLC and CryptoLab contributors). The KoolHippo name, the hippo artwork and the Masukaba name are trademarks of KoolHippo LLC and are not licensed under the open-source licenses. QR Code is a registered trademark of DENSO WAVE INCORPORATED. GitHub is a trademark of GitHub, Inc. Other names belong to their owners.</p>
-</section>""", extra_ld=oss_ld())
+</section>""", extra_ld=oss_ld(), og="og-open-source-v1.jpg",
+         og_alt="KoolHippo open source: Masukaba, a free QR code maker, and CryptoLab, a cryptography learning lab")
 
 
 # The public line-up. Internal tools (Hondana, Tax Desk, StockThumbs) are never listed here.
@@ -385,14 +390,18 @@ LONG = {
         about=["Mochikaba is a tiny hippo who lives on your desktop and keeps you company while you work or play. Feed it watermelon, play the Melon Catch mini-game, grow a melon garden and dress it up in outfits.",
                "More animal friends join as you play. Nothing is sold in random draws and nothing is locked behind payments. A gentle focus timer helps you work in short sessions, and Mochikaba is designed to stay light on your PC and hide during full-screen games."],
         who="Anyone who wants a cute, calm companion on their desktop, and people who like focus timers.",
-        shots=[]),
+        shots=[("/img/shots/mochikaba-moods-v1.webp", 800, 380, "The Mochikaba hippo in seven moods and outfits: idle, a bow, a sleepy beanie, a crown while eating watermelon, a flower, sitting and cheering", ""),
+               ("/img/shots/mochikaba-friends-v1.webp", 1140, 720, "Twenty-one Mochikaba animal friends, including a hippo, cat, dog, bunny, chick, capybara, axolotl, red panda, penguin and panda", "")],
+        shot_note="Work-in-progress art from the game in development. It will change before release."),
     "otonikki": dict(
         title="Otonikki: cute music player with listening stats",
         desc="Otonikki by KoolHippo LLC is a cute offline music player for the songs you own, with listening stats, a yearly recap card and a song diary with stickers. Coming soon to Steam.",
         about=["Otonikki plays the music files already on your computer, with no account and no streaming subscription. It keeps track of what you listen to, so you can see your top songs, artists and listening hours, and make a yearly recap card to share.",
                "The song diary lets you write down the moments behind the music, decorated with cute stickers and buddy characters. Your listening history stays on your device."],
         who="People with their own music collections who want stats and memories without streaming.",
-        shots=[]),
+        shots=[("/img/shots/otonikki-now-v1.webp", 1280, 800, "Otonikki Now Playing screen with album art, an up-next queue and playback controls", ""),
+               ("/img/shots/otonikki-stats-v1.webp", 1280, 800, "Otonikki listening stats with minutes listened, top songs and a weekly chart", "")],
+        shot_note="Screens from the app in development. They may change before release."),
     "kirikaba": dict(
         title="Kirikaba: easy video editor with optional AI help",
         desc="Kirikaba by KoolHippo LLC is a friendly video editor for creators with local captions, audio and color tools, and an optional AI assistant you can switch off. In development for Steam.",
@@ -413,7 +422,8 @@ LONG = {
         about=["Okikaba is an alarm clock with one job done well: waking you up on time. It is built to ring from deep sleep, after your phone restarts, and when the clock changes for time zones or daylight saving time. A “Will my alarm ring?” check finds settings that could block your alarm and fixes them in one tap.",
                "A sleepy lavender hippo keeps mornings gentle, and wake-up missions like quick math or “Boop the hippo” make sure you are really up. Ads never appear while your alarm rings or for 30 minutes after you wake, and a one-time purchase removes them. Okikaba is planned in eight languages."],
         who="Heavy sleepers, early risers and anyone who has ever missed an alarm.",
-        shots=[]),
+        shots=[], phones=[("/img/shots/okikaba-list-v1.webp", "Okikaba alarm list with the sleepy hippo and the next alarm at 7:00 AM"),
+                          ("/img/shots/okikaba-ringing-v1.webp", "Okikaba ringing screen with the hippo, a Snooze 9 min button and Dismiss")]),
     "zenikaba": dict(
         title="Zenikaba: cute, private expense tracker for Android",
         desc="Zenikaba by KoolHippo LLC is a free, cute expense tracker for Android. Log spending in seconds, see where your money goes, and keep your records on your phone with no account or bank login. Coming soon to Google Play.",
@@ -492,6 +502,8 @@ def app_pages():
         about = "".join(f"<p>{t}</p>" for t in L["about"])
         shots = "".join(f'  <figure class="shot {c}"><img src="{src}" width="{w}" height="{h}" loading="lazy" decoding="async" alt="{alt}"></figure>'
                         + "\n" for src, w, h, alt, c in L["shots"])
+        if L["shots"] and L.get("shot_note"):
+            shots += f'  <p class="shot-note">{L["shot_note"]}</p>\n'
         if L.get("phones"):
             shots += ('  <div class="phones">' + "".join(
                 f'<figure class="phone"><img src="{src}" width="540" height="1171" loading="lazy" decoding="async" alt="{alt}"></figure>'
@@ -528,7 +540,8 @@ def app_pages():
   <ul class="more-apps">{others}</ul>
   <p class="note">{a['name']} is in development and not on sale yet. Names, features and platforms may change before release. {a['name']} is a trademark of KoolHippo LLC.</p>
   {credit}
-</section>""", extra_ld=[ld_app, crumbs, faq_ld(faqs)], nav_current="apps.html")
+</section>""", extra_ld=[ld_app, crumbs, faq_ld(faqs)], nav_current="apps.html",
+             og=f"og-{a['id']}-v1.jpg", og_alt=f"{a['name']} by KoolHippo LLC: {a['line']} {a['status']}.")
 
 
 def legal_pages():
@@ -574,6 +587,10 @@ def build():
     <nav aria-label="Our apps"><ul class="icon-row">{icon_row}</ul></nav>
     <p class="icon-row-note">{len(APPS)} apps on the way. All in development.</p>
   </div>
+  <figure class="showcase"><img src="/img/showcase-v1-1320.webp" srcset="/img/showcase-v1-1320.webp 1320w, /img/showcase-v1.webp 2640w"
+    sizes="(min-width:75em) 72rem, 100vw" width="1320" height="720" decoding="async"
+    alt="A peek at KoolHippo apps in development: Okikaba's alarm screen, Kurotone manga styles, the Mochikaba hippo, the Kiramote emote editor, and Zenikaba and Mizukaba on phones">
+    <figcaption>Real screens from our apps in development.</figcaption></figure>
 </section>
 
 <section class="lineup" id="lineup" aria-labelledby="lineup-h">

@@ -413,3 +413,9 @@ main section.wrap{padding-top:3rem;padding-bottom:3rem}
   .oss-project.flip{grid-template-columns:minmax(0,7fr) minmax(0,5fr)}
   .oss-project.flip .oss-text{order:2}
 }
+
+/* ---------- home: product showcase under the hero ---------- */
+.showcase{margin:1.5rem auto 0;max-width:72rem;padding:0 var(--pad,1.25rem)}
+.showcase img{display:block;width:100%;height:auto}
+.showcase figcaption{text-align:center;color:var(--muted);font-size:.85rem;margin-top:.5rem}
+.hero:has(.showcase){padding-bottom:3rem}
