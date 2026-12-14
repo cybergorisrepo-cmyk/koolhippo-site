@@ -961,6 +961,8 @@ def build():
     (OUT / f"{INDEXNOW_KEY}.txt").write_text(INDEXNOW_KEY, encoding="utf-8")
     # Google Search Console ownership file (keep it, or the site loses verification)
     (OUT / "google7a25043874be52f1.html").write_text("google-site-verification: google7a25043874be52f1.html", encoding="utf-8")
+    # Search Console ownership file for the business Google account (koolhippollc), added 2026-12-14
+    (OUT / "google7845add569f79860.html").write_text("google-site-verification: google7845add569f79860.html", encoding="utf-8")
     (OUT / "robots.txt").write_text("User-agent: *\nAllow: /\nSitemap: https://koolhippo.com/sitemap.xml\n")
     urls = "".join(f"<url><loc>{clean_url(f)}</loc><lastmod>2026-12-12</lastmod></url>" for f in [n for n, _ in NAV] + [a["id"] + ".html" for a in APPS]) + "".join(
         f"<url><loc>{SITE}/{m}</loc><lastmod>2026-12-12</lastmod></url>" for m in legal_made)
