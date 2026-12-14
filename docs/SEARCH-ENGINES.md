@@ -36,10 +36,13 @@ Apple has no sign-up. Applebot crawls on its own, and `robots.txt` allows it.
   Steam pages back to koolhippo.com help ranking.
 - New results take days to weeks to appear. That is normal.
 
-## Status (2026-12-12)
-- Google Search Console: `https://koolhippo.com/` verified with the HTML file
-  `google7a25043874be52f1.html` (build.py writes it; never remove it).
-  Sitemap submitted, home page indexing requested.
+## Status (2026-12-14)
+- Google Search Console: on 2026-12-14 neither the business account nor the
+  owner's other Google accounts had the property, so the 2026-12-12 note was
+  wrong. The business account (koolhippollc) now verifies the URL-prefix
+  property `https://koolhippo.com/` with the HTML file
+  `google7845add569f79860.html`. The older file `google7a25043874be52f1.html`
+  is kept in case another account uses it. build.py writes both; never remove them.
 - Bing Webmaster Tools: site and sitemap imported from Google.
 - IndexNow key file: `7c1e9b4a2f6d48e3a05b91c7d2e4f8a6.txt` (build.py writes it).
   After a big change, open this address once to tell Bing, Yahoo, Yandex,
