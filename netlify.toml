@@ -51,6 +51,20 @@
   from = "/favicon.png"
   to = "/apple-touch-icon.png"
   status = 301
+# iPhones and iPads also try older icon names (apple-touch-icon-precomposed.png, apple-touch-icon-180x180.png).
+[[redirects]]
+  from = "/apple-touch-icon-precomposed.png"
+  to = "/apple-touch-icon.png"
+  status = 301
+[[redirects]]
+  from = "/apple-touch-icon-*"
+  to = "/apple-touch-icon.png"
+  status = 301
+# AI tools ask for llms-full.txt; the site has one short llms.txt.
+[[redirects]]
+  from = "/llms-full.txt"
+  to = "/llms.txt"
+  status = 301
 
 # Each Android app's own legal pages live at /<app>/privacy and /<app>/terms (the address the app
 # and its Google Play listing link to). The files are <app>-privacy.html and <app>-terms.html.
