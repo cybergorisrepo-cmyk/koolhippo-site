@@ -37,7 +37,12 @@ def ld(data):
     return f'\n<script type="application/ld+json">{text}</script>'
 
 
-ORG = {"@type": "Organization", "@id": SITE + "/#org", "name": "KoolHippo LLC", "url": SITE + "/",
+ORG = {"@type": "Organization", "@id": SITE + "/#org", "name": "KoolHippo LLC",
+       "alternateName": ["KoolHippo", "Kool Hippo"], "url": SITE + "/",
+       # The company's own profiles; helps Google tie "KoolHippo" searches to this site.
+       "sameAs": ["https://www.youtube.com/@koolhippo", "https://www.instagram.com/koolhippo.studio/",
+                  "https://www.facebook.com/profile.php?id=61597189094221", "https://x.com/koolhippostudio",
+                  "https://www.tiktok.com/@koolhippo.studio", "https://www.threads.com/@koolhippo.studio"],
        "logo": SITE + "/apple-touch-icon.png", "email": CONTACT,
        "founder": {"@type": "Person", "name": "Wesly Goris"},
        "address": {"@type": "PostalAddress", "addressRegion": "AL", "addressCountry": "US"},
