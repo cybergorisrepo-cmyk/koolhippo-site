@@ -419,3 +419,8 @@ main section.wrap{padding-top:3rem;padding-bottom:3rem}
 .showcase img{display:block;width:100%;height:auto}
 .showcase figcaption{text-align:center;color:var(--muted);font-size:.85rem;margin-top:.5rem}
 .hero:has(.showcase){padding-bottom:3rem}
+
+/* very narrow phones (Galaxy Fold cover screen): stack the app icon above the name so long names fit */
+@media (max-width:22em){.app-hero{flex-direction:column;align-items:flex-start;gap:.75rem}.app-hero > div{min-width:0;max-width:100%}.app-hero h1{font-size:2.2rem}.btn{white-space:normal;text-align:center;max-width:100%}}
+/* phones: let the showcase use the full screen width (its picture already has soft margins) */
+@media (max-width:40em){.showcase{padding:0;margin-top:1rem}.showcase figcaption{margin-top:-.5rem;padding:0 var(--pad)}}
