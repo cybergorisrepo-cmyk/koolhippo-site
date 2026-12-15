@@ -133,6 +133,16 @@
   status = 200
   force = true
 [[redirects]]
+  from = "/nemukaba/trust"
+  to = "/nemukaba-trust.html"
+  status = 200
+  force = true
+[[redirects]]
+  from = "/nemukaba/trust/"
+  to = "/nemukaba-trust.html"
+  status = 200
+  force = true
+[[redirects]]
   from = "/tsumikaba/privacy"
   to = "/tsumikaba-privacy.html"
   status = 200
