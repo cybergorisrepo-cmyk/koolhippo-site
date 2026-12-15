@@ -717,16 +717,6 @@ PRO_TOOLS = [
                 "Read-only access by default, with a tamper-evident audit log"],
          price="Free to try. Team $149/month, Business $499/month, through AWS Marketplace.",
          links=[("/nemukaba", "About Nemukaba"), ("/nemukaba/trust", "Security and trust")]),
-    dict(id="clearwarden", name="Clearwarden", line="Offline records review and redaction for government",
-         icon="",
-         intro="Clearwarden helps agencies review and release records faster, for FOIA, public records and declassification work, without sending documents to any cloud.",
-         feats=["Runs fully offline, including on disconnected networks",
-                "True redaction: removes hidden text and metadata, not just black boxes",
-                "Batch processing for whole request folders, with an exemption log",
-                "Searchable, accessible output",
-                "For federal, state and local agencies, courts and records offices"],
-         price="From $2,400 per reviewer per year. Office and site licenses available.",
-         links=[(f"mailto:{CONTACT}?subject=Clearwarden", "Ask about Clearwarden")]),
 ]
 
 
@@ -734,7 +724,7 @@ def pro_tools_pages():
     import md
     title, body = md.convert((PRO_DIR / "pro-tools-security.md").read_text(encoding="utf-8"))
     page("pro-tools-security.html", "KoolHippo Pro Tools Security",
-         "How KoolHippo Pro Tools, including Nemukaba and Clearwarden, keep your data in your own environment.",
+         "How KoolHippo Pro Tools, including Nemukaba, keep your data in your own environment.",
          f"""<section class="wrap narrow legal">
   <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> <span aria-hidden="true">/</span> <a href="/pro-tools">Pro Tools</a> <span aria-hidden="true">/</span> <span aria-current="page">Security</span></nav>
   <div class="legal-head"><img src="/img/apps/koolhippo-v3-256.webp" width="56" height="56" alt=""><h1>{title}</h1></div>
@@ -745,7 +735,7 @@ def pro_tools_pages():
     for t in PRO_TOOLS:
         feats = "".join(f"<li>{f}</li>" for f in t["feats"])
         links = "".join(f'<a class="btn{" ghost" if i else ""}" href="{u}">{l}</a>' for i, (u, l) in enumerate(t["links"]))
-        head = f'<div class="app-hero">{t["icon"]}<div>' if t["icon"] else "<div><div>"
+        head = f'<div class="app-hero">{t["icon"]}<div>'
         cards += f"""  <section class="card" id="{t['id']}" aria-labelledby="{t['id']}-h">
     {head}<h2 id="{t['id']}-h">{t['name']}</h2><p class="tagline">{t['line']}</p>
       <p class="tags"><span class="pill soon">Coming soon</span></p></div></div>
@@ -755,7 +745,7 @@ def pro_tools_pages():
     <p class="cta">{links}</p>
   </section>
 """
-    desc = "KoolHippo Pro Tools: secure software that runs in your own environment. Nemukaba for cloud teams and Clearwarden for government records review. Your data never comes to us."
+    desc = "KoolHippo Pro Tools: secure software that runs in your own environment. Nemukaba helps cloud teams understand alarms, security changes and costs. Your data never comes to us."
     page("pro-tools.html", "KoolHippo Pro Tools", desc, f"""<section class="wrap app-page">
   <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> <span aria-hidden="true">/</span> <span aria-current="page">Pro Tools</span></nav>
   <header class="app-hero">
@@ -771,7 +761,7 @@ def pro_tools_pages():
     <p class="cta"><a class="btn" href="/pro-tools/security">Pro Tools security</a><a class="btn ghost" href="mailto:{CONTACT}?subject=Pro%20Tools%20security%20packet">Ask for the security packet</a></p>
   </section>
   <p class="note">KoolHippo LLC &middot; Huntsville, Alabama &middot; <a href="mailto:{CONTACT}">{CONTACT}</a></p>
-  <p class="note">Pro Tools are in development and not on sale yet. Features and prices may change before release. Pro Tools help you meet your own security and records requirements; your organization decides whether they fit its rules. Nemukaba and Clearwarden are trademarks of KoolHippo LLC. AWS is a trademark of Amazon.com, Inc. or its affiliates; Azure, Google Cloud, Kubernetes and GitLab are trademarks of their owners. KoolHippo LLC is not affiliated with or endorsed by these companies.</p>
+  <p class="note">Pro Tools are in development and not on sale yet. Features and prices may change before release. Pro Tools help you meet your own security requirements; your organization decides whether they fit its rules. Nemukaba is a trademark of KoolHippo LLC. AWS is a trademark of Amazon.com, Inc. or its affiliates; Azure, Google Cloud, Kubernetes and GitLab are trademarks of their owners. KoolHippo LLC is not affiliated with or endorsed by these companies.</p>
 </section>""", nav_current="")
 
 
