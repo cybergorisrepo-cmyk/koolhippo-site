@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self' data:; font-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Nemukaba: AWS alarms, explained | KoolHippo LLC</title>
+<meta name="description" content="Nemukaba by KoolHippo LLC explains AWS alarms with the GitLab deploys and AWS CloudTrail activity around them. Coming soon to AWS Marketplace.">
+<link rel="canonical" href="https://koolhippo.com/nemukaba">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#ffffff">
+<link rel="preload" href="/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/style.css?v=b60d7ab27b">
+<meta property="og:site_name" content="KoolHippo LLC">
+<meta property="og:title" content="Nemukaba: AWS alarms, explained | KoolHippo LLC">
+<meta property="og:description" content="Nemukaba by KoolHippo LLC explains AWS alarms with the GitLab deploys and AWS CloudTrail activity around them. Coming soon to AWS Marketplace.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://koolhippo.com/nemukaba">
+<meta property="og:image" content="https://koolhippo.com/img/og/og-koolhippo-v3.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="KoolHippo LLC: Small apps. Big smiles. Screens from KoolHippo apps in development">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://koolhippo.com/img/og/og-koolhippo-v3.jpg">
+<meta name="twitter:image:alt" content="KoolHippo LLC: Small apps. Big smiles. Screens from KoolHippo apps in development">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://koolhippo.com/#org","name":"KoolHippo LLC","alternateName":["KoolHippo","Kool Hippo"],"url":"https://koolhippo.com/","sameAs":["https://www.youtube.com/@koolhippo","https://www.instagram.com/koolhippo.studio/","https://www.facebook.com/profile.php?id=61597189094221","https://x.com/koolhippostudio","https://www.tiktok.com/@koolhippo.studio","https://www.threads.com/@koolhippo.studio"],"logo":"https://koolhippo.com/apple-touch-icon.png","email":"koolhippollc@gmail.com","founder":{"@type":"Person","name":"Wesly Goris"},"address":{"@type":"PostalAddress","addressRegion":"AL","addressCountry":"US"},"description":"Independent Alabama software company making cute, simple apps for artists, creators and players."},{"@type":"SoftwareApplication","name":"Nemukaba","applicationCategory":"DeveloperApplication","operatingSystem":"Web","url":"https://koolhippo.com/nemukaba","description":"Nemukaba by KoolHippo LLC explains AWS alarms with the GitLab deploys and AWS CloudTrail activity around them. Coming soon to AWS Marketplace.","publisher":{"@id":"https://koolhippo.com/#org"}},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is Nemukaba?","acceptedAnswer":{"@type":"Answer","text":"Nemukaba is a tool for engineering and operations teams that explains AWS alarms. It puts the related GitLab deploys and AWS CloudTrail activity next to each alarm, so your team can see what most likely changed."}},{"@type":"Question","name":"Where can I get Nemukaba?","acceptedAnswer":{"@type":"Answer","text":"Nemukaba will be available only through AWS Marketplace, so it is billed through your AWS account. It is not released yet."}},{"@type":"Question","name":"What access does Nemukaba need?","acceptedAnswer":{"@type":"Answer","text":"Read-only access to the AWS accounts and GitLab projects you choose to connect. It reads alarm details, CloudTrail activity and deployment details, and never changes your resources. You can remove its access at any time."}},{"@type":"Question","name":"Does Nemukaba sell or share my data?","acceptedAnswer":{"@type":"Answer","text":"No. Your data is used only to run Nemukaba for you. There are no ads and no trackers. See the Nemukaba Privacy Policy for details."}},{"@type":"Question","name":"How do I get help?","acceptedAnswer":{"@type":"Answer","text":"Email koolhippollc@gmail.com. A real person at KoolHippo LLC answers, usually within two business days."}}]}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap bar">
+    <a class="brand" href="/"><img class="logo" src="/img/apps/koolhippo-v3-256.webp" width="40" height="40" alt=""><span>KoolHippo <small>LLC</small></span></a>
+    <nav aria-label="Main"><a href="/">Home</a><a href="/about.html">About</a><a href="/apps.html">Apps</a><a href="/open-source.html">Open source</a><a href="/contact.html">Contact</a><a href="/privacy.html">Privacy</a><a href="/terms.html">Terms</a></nav>
+  </div>
+</header>
+<main id="main">
+<section class="wrap app-page nemukaba">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> <span aria-hidden="true">/</span> <span aria-current="page">Nemukaba</span></nav>
+  <header class="app-hero">
+    <img src="/img/apps/koolhippo-v3-512.webp" width="128" height="128" alt="" fetchpriority="high">
+    <div>
+      <h1>Nemukaba</h1>
+      <p class="tagline">The sleepy hippo that keeps watch. AWS alarms, explained.</p>
+      <p class="tags"><span class="pill soon">Coming soon</span><span class="pill">AWS Marketplace</span><span class="pill">For engineering teams</span></p>
+    </div>
+  </header>
+  <div class="app-body">
+    <p>An alarm at 3 a.m. tells you something is wrong, but not why. Nemukaba connects each AWS alarm to what changed around it: the GitLab deploys that just shipped and the AWS CloudTrail activity in your account. Your on-call team gets one clear explanation with the evidence attached, instead of digging through three consoles.</p>
+    <p><strong>Made for:</strong> DevOps, SRE, platform and security teams that run on AWS and deploy with GitLab.</p>
+    <h2>What Nemukaba does</h2>
+    <ul class="ticks"><li><strong>Plain-language alarm explanations.</strong> When an Amazon CloudWatch alarm fires, Nemukaba explains what the alarm measures, what changed and when, so the person on call starts with context instead of a bare metric.</li><li><strong>GitLab deploys next to each alarm.</strong> See which GitLab pipelines and deploys reached the affected environment shortly before the alarm, with commit, author and time.</li><li><strong>CloudTrail security evidence.</strong> AWS CloudTrail activity around the alarm time, such as configuration, permission and security group changes, so you can tell a bad deploy from an unexpected change.</li><li><strong>Read-only by design.</strong> Nemukaba asks only for read-only access to the AWS accounts and GitLab projects you connect. It never changes your resources.</li></ul>
+    <h2>How it works</h2>
+    <ol>
+      <li>Subscribe to Nemukaba on AWS Marketplace.</li>
+      <li>Connect the AWS accounts and GitLab projects you want it to watch, with read-only access.</li>
+      <li>When an alarm fires, open its Nemukaba explanation to see the likely cause and the deploy and CloudTrail evidence behind it.</li>
+    </ol>
+  </div>
+  <section class="faq" aria-labelledby="faq-h"><h2 id="faq-h">Questions and answers</h2><details class="faq-item"><summary>What is Nemukaba?</summary><p>Nemukaba is a tool for engineering and operations teams that explains AWS alarms. It puts the related GitLab deploys and AWS CloudTrail activity next to each alarm, so your team can see what most likely changed.</p></details><details class="faq-item"><summary>Where can I get Nemukaba?</summary><p>Nemukaba will be available only through AWS Marketplace, so it is billed through your AWS account. It is not released yet.</p></details><details class="faq-item"><summary>What access does Nemukaba need?</summary><p>Read-only access to the AWS accounts and GitLab projects you choose to connect. It reads alarm details, CloudTrail activity and deployment details, and never changes your resources. You can remove its access at any time.</p></details><details class="faq-item"><summary>Does Nemukaba sell or share my data?</summary><p>No. Your data is used only to run Nemukaba for you. There are no ads and no trackers. See the Nemukaba Privacy Policy for details.</p></details><details class="faq-item"><summary>How do I get help?</summary><p>Email koolhippollc@gmail.com. A real person at KoolHippo LLC answers, usually within two business days.</p></details></section>
+  <section class="support card" id="support" aria-labelledby="support-h">
+    <h2 id="support-h">Help and support</h2>
+    <p>Questions before you subscribe, or something not working? Email us and a real person at KoolHippo LLC will answer, usually within two business days.</p>
+    <p><a class="btn" href="mailto:koolhippollc@gmail.com?subject=Nemukaba%20support">Email Nemukaba support</a></p>
+    <ul class="ticks"><li>Tell us your AWS Region, the alarm name and what you expected to see.</li><li>Please never send passwords, access keys or tokens by email.</li></ul>
+    <p class="support-links"><a href="/nemukaba/privacy">Nemukaba Privacy Policy</a><a href="/nemukaba/terms">Nemukaba Terms of Use</a><a href="/contact.html#accessibility">Accessibility</a></p>
+  </section>
+  <p class="note">Nemukaba is in development and not on sale yet. Features may change before release. Nemukaba is a trademark of KoolHippo LLC. AWS, Amazon CloudWatch and AWS CloudTrail are trademarks of Amazon.com, Inc. or its affiliates, and GitLab is a trademark of GitLab Inc. KoolHippo LLC is not affiliated with or endorsed by Amazon or GitLab.</p>
+</section>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="foot-cols">
+      <div><h2 class="foot-h">Apps</h2><div class="foot-apps"><a href="/kurotone.html">Kurotone</a><a href="/kiramote.html">Kiramote</a><a href="/pochipad.html">Pochipad</a><a href="/mochikaba.html">Mochikaba</a><a href="/tsumikaba.html">Tsumikaba</a><a href="/otonikki.html">Otonikki</a><a href="/kirikaba.html">Kirikaba</a><a href="/kohikaba.html">Kohikaba</a><a href="/okikaba.html">Okikaba</a><a href="/zenikaba.html">Zenikaba</a><a href="/mizukaba.html">Mizukaba</a></div></div>
+      <div><h2 class="foot-h">Company</h2><a href="/about.html">About KoolHippo</a><a href="/open-source.html">Open source</a><a href="/contact.html">Contact &amp; support</a><a href="/contact.html#accessibility">Accessibility</a></div>
+      <div><h2 class="foot-h">Legal</h2><a href="/privacy.html">Privacy Policy</a><a href="/terms.html">Terms of Use</a></div>
+      <div class="foot-follow"><h2 class="foot-h">Follow us</h2><div class="foot-social"><a href="https://www.youtube.com/@koolhippo" rel="me noopener">YouTube</a><a href="https://www.instagram.com/koolhippo.studio/" rel="me noopener">Instagram</a><a href="https://www.facebook.com/profile.php?id=61597189094221" rel="me noopener">Facebook</a><a href="https://x.com/koolhippostudio" rel="me noopener">X</a><a href="https://www.tiktok.com/@koolhippo.studio" rel="me noopener">TikTok</a><a href="https://www.threads.com/@koolhippo.studio" rel="me noopener">Threads</a><a href="https://discord.gg/2upfzVVbz" rel="me noopener">Discord</a></div></div>
+    </div>
+    <div class="foot-base">
+      <span>&copy; 2026 KoolHippo LLC. All rights reserved.</span>
+      <span>An Alabama limited liability company &middot; United States</span>
+    </div>
+    <p class="tm">Kurotone, Kiramote, Pochipad, Mochikaba, Tsumikaba, Otonikki, Kirikaba, Kohikaba, Okikaba, Zenikaba, Mizukaba, Masukaba, Pasukaba and KoolHippo are trademarks of KoolHippo LLC. Steam is a trademark of Valve Corporation. Android and Google Play are trademarks of Google LLC. Windows is a trademark of the Microsoft group of companies. These platform names are used only to describe where our apps are planned to be available; KoolHippo LLC is not affiliated with or endorsed by these companies. App screenshots are of our own software in development and may change.</p>
+  </div>
+</footer>
+</body>
+</html>

@@ -152,6 +152,27 @@
   to = "/tsumikaba-terms.html"
   status = 200
   force = true
+# Nemukaba (AWS Marketplace only) legal pages.
+[[redirects]]
+  from = "/nemukaba/privacy"
+  to = "/nemukaba-privacy.html"
+  status = 200
+  force = true
+[[redirects]]
+  from = "/nemukaba/privacy/"
+  to = "/nemukaba-privacy.html"
+  status = 200
+  force = true
+[[redirects]]
+  from = "/nemukaba/terms"
+  to = "/nemukaba-terms.html"
+  status = 200
+  force = true
+[[redirects]]
+  from = "/nemukaba/terms/"
+  to = "/nemukaba-terms.html"
+  status = 200
+  force = true
 [[redirects]]
   from = "/mizukaba/privacy"
   to = "/mizukaba-privacy.html"

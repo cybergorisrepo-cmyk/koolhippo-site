@@ -610,6 +610,77 @@ def legal_pages():
             made.append(f"{a['id']}/{kind}")
     return made
 
+# ---------- Nemukaba: a business tool sold only on AWS Marketplace ----------
+# Kept apart from the games and apps on purpose: it is not in APPS, the nav, the footer, the home page,
+# the apps list or llms.txt. Its own legal pages come from docs/nemukaba/*.md.
+NEMU_DIR = pathlib.Path(__file__).parent.parent / "docs" / "nemukaba"
+NEMU_FEATS = [
+    ("Plain-language alarm explanations", "When an Amazon CloudWatch alarm fires, Nemukaba explains what the alarm measures, what changed and when, so the person on call starts with context instead of a bare metric."),
+    ("GitLab deploys next to each alarm", "See which GitLab pipelines and deploys reached the affected environment shortly before the alarm, with commit, author and time."),
+    ("CloudTrail security evidence", "AWS CloudTrail activity around the alarm time, such as configuration, permission and security group changes, so you can tell a bad deploy from an unexpected change."),
+    ("Read-only by design", "Nemukaba asks only for read-only access to the AWS accounts and GitLab projects you connect. It never changes your resources."),
+]
+NEMU_FAQ = [
+    ("What is Nemukaba?", "Nemukaba is a tool for engineering and operations teams that explains AWS alarms. It puts the related GitLab deploys and AWS CloudTrail activity next to each alarm, so your team can see what most likely changed."),
+    ("Where can I get Nemukaba?", "Nemukaba will be available only through AWS Marketplace, so it is billed through your AWS account. It is not released yet."),
+    ("What access does Nemukaba need?", "Read-only access to the AWS accounts and GitLab projects you choose to connect. It reads alarm details, CloudTrail activity and deployment details, and never changes your resources. You can remove its access at any time."),
+    ("Does Nemukaba sell or share my data?", "No. Your data is used only to run Nemukaba for you. There are no ads and no trackers. See the Nemukaba Privacy Policy for details."),
+    ("How do I get help?", f"Email {CONTACT}. A real person at KoolHippo LLC answers, usually within two business days."),
+]
+
+
+def nemukaba_pages():
+    import md
+    made = []
+    for kind, label in (("privacy", "Privacy Policy"), ("terms", "Terms of Use")):
+        title, body = md.convert((NEMU_DIR / f"nemukaba-{kind}.md").read_text(encoding="utf-8"))
+        other = ("terms", "Terms of Use") if kind == "privacy" else ("privacy", "Privacy Policy")
+        page(f"nemukaba-{kind}.html", f"Nemukaba {label}", f"{label} for Nemukaba, a KoolHippo LLC tool offered through AWS Marketplace.",
+             f"""<section class="wrap narrow legal">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> <span aria-hidden="true">/</span> <a href="/nemukaba">Nemukaba</a> <span aria-hidden="true">/</span> <span aria-current="page">{label}</span></nav>
+  <div class="legal-head"><img src="/img/apps/koolhippo-v3-256.webp" width="56" height="56" alt=""><h1>{title}</h1></div>
+{body}
+  <p class="meta">See also: <a href="/nemukaba/{other[0]}">Nemukaba {other[1]}</a> &middot; Questions: <a href="mailto:{CONTACT}">{CONTACT}</a></p>
+</section>""", nav_current="", canon_path=f"/nemukaba/{kind}")
+        made.append(f"nemukaba/{kind}")
+    feats = "".join(f"<li><strong>{h}.</strong> {t}</li>" for h, t in NEMU_FEATS)
+    desc = "Nemukaba by KoolHippo LLC explains AWS alarms with the GitLab deploys and AWS CloudTrail activity around them. Coming soon to AWS Marketplace."
+    ld_app = {"@type": "SoftwareApplication", "name": "Nemukaba", "applicationCategory": "DeveloperApplication",
+              "operatingSystem": "Web", "url": SITE + "/nemukaba", "description": desc, "publisher": {"@id": SITE + "/#org"}}
+    page("nemukaba.html", "Nemukaba: AWS alarms, explained", desc, f"""<section class="wrap app-page nemukaba">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> <span aria-hidden="true">/</span> <span aria-current="page">Nemukaba</span></nav>
+  <header class="app-hero">
+    <img src="/img/apps/koolhippo-v3-512.webp" width="128" height="128" alt="" fetchpriority="high">
+    <div>
+      <h1>Nemukaba</h1>
+      <p class="tagline">The sleepy hippo that keeps watch. AWS alarms, explained.</p>
+      <p class="tags"><span class="pill soon">Coming soon</span><span class="pill">AWS Marketplace</span><span class="pill">For engineering teams</span></p>
+    </div>
+  </header>
+  <div class="app-body">
+    <p>An alarm at 3 a.m. tells you something is wrong, but not why. Nemukaba connects each AWS alarm to what changed around it: the GitLab deploys that just shipped and the AWS CloudTrail activity in your account. Your on-call team gets one clear explanation with the evidence attached, instead of digging through three consoles.</p>
+    <p><strong>Made for:</strong> DevOps, SRE, platform and security teams that run on AWS and deploy with GitLab.</p>
+    <h2>What Nemukaba does</h2>
+    <ul class="ticks">{feats}</ul>
+    <h2>How it works</h2>
+    <ol>
+      <li>Subscribe to Nemukaba on AWS Marketplace.</li>
+      <li>Connect the AWS accounts and GitLab projects you want it to watch, with read-only access.</li>
+      <li>When an alarm fires, open its Nemukaba explanation to see the likely cause and the deploy and CloudTrail evidence behind it.</li>
+    </ol>
+  </div>
+  {faq_html(NEMU_FAQ, 'faq-h')}
+  <section class="support card" id="support" aria-labelledby="support-h">
+    <h2 id="support-h">Help and support</h2>
+    <p>Questions before you subscribe, or something not working? Email us and a real person at KoolHippo LLC will answer, usually within two business days.</p>
+    <p><a class="btn" href="mailto:{CONTACT}?subject=Nemukaba%20support">Email Nemukaba support</a></p>
+    <ul class="ticks"><li>Tell us your AWS Region, the alarm name and what you expected to see.</li><li>Please never send passwords, access keys or tokens by email.</li></ul>
+    <p class="support-links"><a href="/nemukaba/privacy">Nemukaba Privacy Policy</a><a href="/nemukaba/terms">Nemukaba Terms of Use</a><a href="/contact.html#accessibility">Accessibility</a></p>
+  </section>
+  <p class="note">Nemukaba is in development and not on sale yet. Features may change before release. Nemukaba is a trademark of KoolHippo LLC. AWS, Amazon CloudWatch and AWS CloudTrail are trademarks of Amazon.com, Inc. or its affiliates, and GitLab is a trademark of GitLab Inc. KoolHippo LLC is not affiliated with or endorsed by Amazon or GitLab.</p>
+</section>""", extra_ld=[ld_app, faq_ld(NEMU_FAQ)], nav_current="")
+    return made
+
 
 def build():
     OUT.mkdir(parents=True, exist_ok=True)
@@ -821,6 +892,7 @@ def build():
     app_pages()
     open_source_page()
     legal_made = legal_pages()
+    nemu_made = nemukaba_pages()
 
     SUPPORT_ROWS = "".join(
         f'<li>{icon(a["id"], 40)}<a class="support-name" href="/{a["id"]}.html#support">{a["name"]}</a>'
@@ -1026,7 +1098,8 @@ def build():
     (OUT / "google7845add569f79860.html").write_text("google-site-verification: google7845add569f79860.html", encoding="utf-8")
     (OUT / "robots.txt").write_text("User-agent: *\nAllow: /\nSitemap: https://koolhippo.com/sitemap.xml\n")
     urls = "".join(f"<url><loc>{clean_url(f)}</loc><lastmod>2026-12-12</lastmod></url>" for f in [n for n, _ in NAV] + [a["id"] + ".html" for a in APPS]) + "".join(
-        f"<url><loc>{SITE}/{m}</loc><lastmod>2026-12-12</lastmod></url>" for m in legal_made)
+        f"<url><loc>{SITE}/{m}</loc><lastmod>2026-12-12</lastmod></url>" for m in legal_made) + "".join(
+        f"<url><loc>{SITE}/{m}</loc><lastmod>2026-12-15</lastmod></url>" for m in ["nemukaba"] + nemu_made)
     (OUT / "sitemap.xml").write_text(f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{urls}</urlset>\n')
 
 
