@@ -154,17 +154,21 @@ OSS = [
      "short": "An open workbench for students, developers and defenders: hands-on labs from number theory to post-quantum standards, each showing how an idea is attacked and which vetted standard to use instead.",
      "license": "GPL-3.0-or-later", "license_name": "GNU GPL 3.0 or later", "license_url": "https://www.gnu.org/licenses/gpl-3.0.html",
      "plats": ["Windows", "macOS", "Linux"], "later": None, "lang": ["Rust"],
-     "feats": ["Nine labs in one window, every step shown",
+     "feats": ["Ten labs in one window, every step shown",
                "Design a toy cipher and test it against real attacks",
                "Benchmarks including ML-KEM and ML-DSA",
                "For learning only, never for protecting real data"],
      "download": GH + "cryptolab/releases/latest/download/CryptoLab-Setup.exe", "help": GH + "cryptolab/blob/main/docs/INSTALL.md#opening-it-the-first-time",
-     "shot": ("/img/oss/cryptolab-emulator-v1.webp", 1000, 640, "CryptoLab's Algorithm Emulator recovering a weak toy cipher's matrix and decrypting without the key")},
+     "icon_v": "v2",
+     "shot": ("/img/oss/cryptolab-hippo-coins-v2.webp", 1280, 820, "CryptoLab's Hippo Coins lab: a practice blockchain with pretend wallets, minting, sending and mining, at level 3 of 5"),
+     "more": [("/img/oss/cryptolab-welcome-v2.webp", 1280, 820, "Welcome", "CryptoLab's welcome screen with three ways to start: new to crypto, design and attack, or defend systems"),
+              ("/img/oss/cryptolab-cipher-v2.webp", 1280, 820, "Cipher Sandbox", "CryptoLab's Cipher Sandbox testing a toy cipher with avalanche and randomness charts"),
+              ("/img/oss/cryptolab-ec-v2.webp", 1280, 820, "Elliptic curves", "CryptoLab's Elliptic Curve Explorer adding two points on a curve, step by step")]},
 ]
 
 
 def oss_icon(o, size, alt=""):
-    return (f'<img class="oss-icon" src="/img/oss/{o["id"]}-icon-v1-{128 if size <= 64 else 256}.webp" '
+    return (f'<img class="oss-icon" src="/img/oss/{o["id"]}-icon-{o.get("icon_v", "v1")}-{128 if size <= 64 else 256}.webp" '
             f'width="{size}" height="{size}" alt="{alt}" loading="lazy" decoding="async">')
 
 
@@ -172,7 +176,7 @@ def oss_ld():
     return [{"@type": "SoftwareSourceCode", "@id": f"{SITE}/open-source#{o['id']}", "name": o["name"],
              "description": o["short"], "codeRepository": GH + o["id"], "license": o["license_url"],
              "programmingLanguage": o["lang"], "url": f"{SITE}/open-source#{o['id']}",
-             "image": f"{SITE}/img/oss/{o['id']}-icon-v1-256.webp",
+             "image": f"{SITE}/img/oss/{o['id']}-icon-{o.get('icon_v', 'v1')}-256.webp",
              "author": {"@id": SITE + "/#org"}, "copyrightHolder": {"@id": SITE + "/#org"}} for o in OSS]
 
 
@@ -189,6 +193,10 @@ def open_source_page():
                      f'<a href="{o["help"]}">see how to open it</a>.</p>' if o.get("help") else "")
         src_cls = "btn ghost" if o["download"] else "btn"
         img, w, h, alt = o["shot"]
+        more = ""
+        if o.get("more"):
+            figs = "".join(f'<figure><a href="{m[0]}"><img src="{m[0]}" width="{m[1]}" height="{m[2]}" loading="lazy" decoding="async" alt="{m[4]}"></a><figcaption>{m[3]}</figcaption></figure>' for m in o["more"])
+            more = f'\n    <div class="oss-more" aria-label="More {o["name"]} screens">{figs}</div>'
         cards.append(f"""<article class="oss-project{' flip' if i % 2 else ''}" id="{o['id']}" aria-labelledby="{o['id']}-h">
     <div class="oss-text">
       {oss_icon(o, 88)}
@@ -200,7 +208,7 @@ def open_source_page():
       <p class="cta">{dl}<a class="{src_cls}" href="{GH}{o['id']}">Source on GitHub<span class="sr"> for {o['name']}</span></a></p>
       {help_link}
     </div>
-    <figure class="shot oss-shot"><img src="{img}" width="{w}" height="{h}" loading="lazy" decoding="async" alt="{alt}"></figure>
+    <figure class="shot oss-shot"><img src="{img}" width="{w}" height="{h}" loading="lazy" decoding="async" alt="{alt}"></figure>{more}
   </article>""")
     nl = "\n"
     page("open-source.html", "Open source",
@@ -233,7 +241,7 @@ def open_source_page():
     <li>Have a question or idea? Open an issue on the project's GitHub page, or email <a href="mailto:{CONTACT}">{CONTACT}</a>.</li>
   </ul>
   <p class="note">Copyright 2026 KoolHippo LLC (CryptoLab: KoolHippo LLC and CryptoLab contributors). The KoolHippo name, the hippo artwork and the Masukaba and Pasukaba names are trademarks of KoolHippo LLC and are not licensed under the open-source licenses. QR Code is a registered trademark of DENSO WAVE INCORPORATED. Windows is a trademark of Microsoft Corporation. GitHub is a trademark of GitHub, Inc. Other names belong to their owners.</p>
-</section>""", extra_ld=oss_ld(), og="og-open-source-v2.jpg",
+</section>""", extra_ld=oss_ld(), og="og-open-source-v3.jpg",
          og_alt="KoolHippo open source: Masukaba QR maker, Pasukaba passport photo maker and CryptoLab")
 
 
