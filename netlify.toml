@@ -183,6 +183,17 @@
   to = "/nemukaba-security.html"
   status = 200
   force = true
+# KoolHippo Pro Tools shared security page.
+[[redirects]]
+  from = "/pro-tools/security"
+  to = "/pro-tools-security.html"
+  status = 200
+  force = true
+[[redirects]]
+  from = "/pro-tools/security/"
+  to = "/pro-tools-security.html"
+  status = 200
+  force = true
 [[redirects]]
   from = "/mizukaba/privacy"
   to = "/mizukaba-privacy.html"
