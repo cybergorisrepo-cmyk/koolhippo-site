@@ -174,6 +174,16 @@
   status = 200
   force = true
 [[redirects]]
+  from = "/nemukaba/security"
+  to = "/nemukaba-security.html"
+  status = 200
+  force = true
+[[redirects]]
+  from = "/nemukaba/security/"
+  to = "/nemukaba-security.html"
+  status = 200
+  force = true
+[[redirects]]
   from = "/mizukaba/privacy"
   to = "/mizukaba-privacy.html"
   status = 200

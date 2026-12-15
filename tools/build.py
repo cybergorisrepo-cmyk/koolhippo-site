@@ -618,12 +618,15 @@ NEMU_FEATS = [
     ("Plain-language alarm explanations", "When an Amazon CloudWatch alarm fires, Nemukaba explains what the alarm measures, what changed and when, so the person on call starts with context instead of a bare metric."),
     ("GitLab deploys next to each alarm", "See which GitLab pipelines and deploys reached the affected environment shortly before the alarm, with commit, author and time."),
     ("CloudTrail security evidence", "AWS CloudTrail activity around the alarm time, such as configuration, permission and security group changes, so you can tell a bad deploy from an unexpected change."),
-    ("Read-only by design", "Nemukaba asks only for read-only access to the AWS accounts and GitLab projects you connect. It never changes your resources."),
+    ("Cost tracking with ways to save", "See your AWS spending and catch spikes early. The same screen lists ways to save, such as idle or oversized resources, with the estimated monthly savings for each."),
+    ("One-click setup in your own account", "Nemukaba runs inside your own AWS account. Setup shows you what it will create and starts only after you approve, and your data never leaves your account."),
+    ("Read-only by design", "Nemukaba analyzes with read-only access to the AWS accounts and GitLab projects you connect. It never changes or deletes your resources."),
 ]
 NEMU_FAQ = [
     ("What is Nemukaba?", "Nemukaba is a tool for engineering and operations teams that explains AWS alarms. It puts the related GitLab deploys and AWS CloudTrail activity next to each alarm, so your team can see what most likely changed."),
     ("Where can I get Nemukaba?", "Nemukaba will be available only through AWS Marketplace, so it is billed through your AWS account. It is not released yet."),
-    ("What access does Nemukaba need?", "Read-only access to the AWS accounts and GitLab projects you choose to connect. It reads alarm details, CloudTrail activity and deployment details, and never changes your resources. You can remove its access at any time."),
+    ("Where does Nemukaba run?", "In your own AWS account. One-click setup creates what Nemukaba needs only after you approve it, and your alarm, CloudTrail, deploy and cost data stays in your account. You can remove it at any time."),
+    ("What access does Nemukaba need?", "Read-only access to the AWS accounts and GitLab projects you choose to connect. It reads alarm details, CloudTrail activity, deployment details and cost data, and never changes your resources. You can remove its access at any time."),
     ("Does Nemukaba sell or share my data?", "No. Your data is used only to run Nemukaba for you. There are no ads and no trackers. See the Nemukaba Privacy Policy for details."),
     ("How do I get help?", f"Email {CONTACT}. A real person at KoolHippo LLC answers, usually within two business days."),
 ]
@@ -632,19 +635,20 @@ NEMU_FAQ = [
 def nemukaba_pages():
     import md
     made = []
-    for kind, label in (("privacy", "Privacy Policy"), ("terms", "Terms of Use")):
+    kinds = (("privacy", "Privacy Policy"), ("terms", "Terms of Use"), ("security", "Security"))
+    for kind, label in kinds:
         title, body = md.convert((NEMU_DIR / f"nemukaba-{kind}.md").read_text(encoding="utf-8"))
-        other = ("terms", "Terms of Use") if kind == "privacy" else ("privacy", "Privacy Policy")
-        page(f"nemukaba-{kind}.html", f"Nemukaba {label}", f"{label} for Nemukaba, a KoolHippo LLC tool offered through AWS Marketplace.",
+        page(f"nemukaba-{kind}.html", f"Nemukaba {label}", f"{"How Nemukaba keeps your AWS account and data safe" if kind == "security" else label + " for Nemukaba"}, a KoolHippo LLC tool offered through AWS Marketplace.",
              f"""<section class="wrap narrow legal">
   <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> <span aria-hidden="true">/</span> <a href="/nemukaba">Nemukaba</a> <span aria-hidden="true">/</span> <span aria-current="page">{label}</span></nav>
   <div class="legal-head"><img src="/img/apps/koolhippo-v3-256.webp" width="56" height="56" alt=""><h1>{title}</h1></div>
 {body}
-  <p class="meta">See also: <a href="/nemukaba/{other[0]}">Nemukaba {other[1]}</a> &middot; Questions: <a href="mailto:{CONTACT}">{CONTACT}</a></p>
+  <p class="meta">See also: {" &middot; ".join(f'<a href="/nemukaba/{k}">Nemukaba {l}</a>' for k, l in kinds if k != kind)} &middot; Questions: <a href="mailto:{CONTACT}">{CONTACT}</a></p>
 </section>""", nav_current="", canon_path=f"/nemukaba/{kind}")
         made.append(f"nemukaba/{kind}")
     feats = "".join(f"<li><strong>{h}.</strong> {t}</li>" for h, t in NEMU_FEATS)
-    desc = "Nemukaba by KoolHippo LLC explains AWS alarms with the GitLab deploys and AWS CloudTrail activity around them. Coming soon to AWS Marketplace."
+    desc = "Nemukaba by KoolHippo LLC explains AWS alarms with the GitLab deploys and AWS CloudTrail activity around them, and finds ways to save on AWS costs. Runs in your own AWS account. Coming soon to AWS Marketplace."
+    # TODO: add real Nemukaba screenshots, an icon and a share card (og=) once they exist; for now it uses the KoolHippo logo.
     ld_app = {"@type": "SoftwareApplication", "name": "Nemukaba", "applicationCategory": "DeveloperApplication",
               "operatingSystem": "Web", "url": SITE + "/nemukaba", "description": desc, "publisher": {"@id": SITE + "/#org"}}
     page("nemukaba.html", "Nemukaba: AWS alarms, explained", desc, f"""<section class="wrap app-page nemukaba">
@@ -658,15 +662,16 @@ def nemukaba_pages():
     </div>
   </header>
   <div class="app-body">
-    <p>An alarm at 3 a.m. tells you something is wrong, but not why. Nemukaba connects each AWS alarm to what changed around it: the GitLab deploys that just shipped and the AWS CloudTrail activity in your account. Your on-call team gets one clear explanation with the evidence attached, instead of digging through three consoles.</p>
+    <p>An alarm at 3 a.m. tells you something is wrong, but not why. Nemukaba connects each AWS alarm to what changed around it: the GitLab deploys that just shipped and the AWS CloudTrail activity in your account. Your on-call team gets one clear explanation with the evidence attached, instead of digging through three consoles. It also keeps an eye on spending, with a list of ways to save. Nemukaba runs in your own AWS account, so your data stays there.</p>
     <p><strong>Made for:</strong> DevOps, SRE, platform and security teams that run on AWS and deploy with GitLab.</p>
     <h2>What Nemukaba does</h2>
     <ul class="ticks">{feats}</ul>
     <h2>How it works</h2>
     <ol>
       <li>Subscribe to Nemukaba on AWS Marketplace.</li>
-      <li>Connect the AWS accounts and GitLab projects you want it to watch, with read-only access.</li>
-      <li>When an alarm fires, open its Nemukaba explanation to see the likely cause and the deploy and CloudTrail evidence behind it.</li>
+      <li>Run the one-click setup in your own AWS account. It shows what it will create and waits for your approval.</li>
+      <li>Connect the GitLab projects you want it to watch, with read-only access.</li>
+      <li>When an alarm fires, open its Nemukaba explanation to see the likely cause and the deploy and CloudTrail evidence behind it. Check the cost screen for spikes and ways to save.</li>
     </ol>
   </div>
   {faq_html(NEMU_FAQ, 'faq-h')}
@@ -674,8 +679,8 @@ def nemukaba_pages():
     <h2 id="support-h">Help and support</h2>
     <p>Questions before you subscribe, or something not working? Email us and a real person at KoolHippo LLC will answer, usually within two business days.</p>
     <p><a class="btn" href="mailto:{CONTACT}?subject=Nemukaba%20support">Email Nemukaba support</a></p>
-    <ul class="ticks"><li>Tell us your AWS Region, the alarm name and what you expected to see.</li><li>Please never send passwords, access keys or tokens by email.</li></ul>
-    <p class="support-links"><a href="/nemukaba/privacy">Nemukaba Privacy Policy</a><a href="/nemukaba/terms">Nemukaba Terms of Use</a><a href="/contact.html#accessibility">Accessibility</a></p>
+    <ul class="ticks"><li>Found a security problem? Email us with "Nemukaba Security" in the subject. See <a href="/nemukaba/security">how Nemukaba keeps your account safe</a>.</li><li>Tell us your AWS Region, the alarm name and what you expected to see.</li><li>Please never send passwords, access keys or tokens by email.</li></ul>
+    <p class="support-links"><a href="/nemukaba/privacy">Nemukaba Privacy Policy</a><a href="/nemukaba/terms">Nemukaba Terms of Use</a><a href="/nemukaba/security">Nemukaba Security</a><a href="/contact.html#accessibility">Accessibility</a></p>
   </section>
   <p class="note">Nemukaba is in development and not on sale yet. Features may change before release. Nemukaba is a trademark of KoolHippo LLC. AWS, Amazon CloudWatch and AWS CloudTrail are trademarks of Amazon.com, Inc. or its affiliates, and GitLab is a trademark of GitLab Inc. KoolHippo LLC is not affiliated with or endorsed by Amazon or GitLab.</p>
 </section>""", extra_ld=[ld_app, faq_ld(NEMU_FAQ)], nav_current="")
