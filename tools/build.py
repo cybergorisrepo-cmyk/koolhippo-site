@@ -4,6 +4,7 @@ import sys, pathlib
 
 OUT = pathlib.Path(sys.argv[1])
 CONTACT = "koolhippollc@gmail.com"
+DISCORD = "https://discord.gg/2upfzVVbz"  # permanent invite; koolhippo.com/discord redirects here (netlify.toml)
 UPDATED = "December 11, 2026"
 TERMS_UPDATED = "December 12, 2026"
 PRIVACY_UPDATED = "December 12, 2026"
@@ -20,7 +21,7 @@ BRAND_SVG = pathlib.Path(__file__).parent / "brand" / "koolhippo-small.svg"
 NAV = [("index.html", "Home"), ("about.html", "About"), ("apps.html", "Apps"),
        ("open-source.html", "Open source"), ("contact.html", "Contact"), ("privacy.html", "Privacy"), ("terms.html", "Terms")]
 
-import hashlib as _h, pathlib as _p, json as _json
+import hashlib as _h, pathlib as _p, json as _json, re as _re
 CSS_VER = _h.sha256((_p.Path(__file__).parent / "style.css").read_bytes()).hexdigest()[:10]
 SITE = "https://koolhippo.com"
 INDEXNOW_KEY = "7c1e9b4a2f6d48e3a05b91c7d2e4f8a6"
@@ -111,7 +112,7 @@ def page(fname, title, desc, body, extra_ld=None, nav_current=None, canon_path=N
       <div><h2 class="foot-h">Apps</h2><div class="foot-apps">{foot_apps}</div></div>
       <div><h2 class="foot-h">Company</h2><a href="/about.html">About KoolHippo</a><a href="/open-source.html">Open source</a><a href="/contact.html">Contact &amp; support</a><a href="/contact.html#accessibility">Accessibility</a></div>
       <div><h2 class="foot-h">Legal</h2><a href="/privacy.html">Privacy Policy</a><a href="/terms.html">Terms of Use</a></div>
-      <div class="foot-follow"><h2 class="foot-h">Follow us</h2><div class="foot-social"><a href="https://www.youtube.com/@koolhippo" rel="me noopener">YouTube</a><a href="https://www.instagram.com/koolhippo.studio/" rel="me noopener">Instagram</a><a href="https://www.facebook.com/profile.php?id=61597189094221" rel="me noopener">Facebook</a><a href="https://x.com/koolhippostudio" rel="me noopener">X</a><a href="https://www.tiktok.com/@koolhippo.studio" rel="me noopener">TikTok</a><a href="https://www.threads.com/@koolhippo.studio" rel="me noopener">Threads</a><a href="https://discord.gg/2upfzVVbz" rel="me noopener">Discord</a></div></div>
+      <div class="foot-follow"><h2 class="foot-h">Follow us</h2><div class="foot-social"><a href="https://www.youtube.com/@koolhippo" rel="me noopener">YouTube</a><a href="https://www.instagram.com/koolhippo.studio/" rel="me noopener">Instagram</a><a href="https://www.facebook.com/profile.php?id=61597189094221" rel="me noopener">Facebook</a><a href="https://x.com/koolhippostudio" rel="me noopener">X</a><a href="https://www.tiktok.com/@koolhippo.studio" rel="me noopener">TikTok</a><a href="https://www.threads.com/@koolhippo.studio" rel="me noopener">Threads</a><a href="{DISCORD}" rel="me noopener">Discord</a></div></div>
     </div>
     <div class="foot-base">
       <span>&copy; 2026 KoolHippo LLC. All rights reserved.</span>
@@ -507,6 +508,7 @@ SITE_FAQ = [
     ("Do KoolHippo apps collect my data?", "Our apps are designed to keep your files and records on your device, and we do not sell personal data. Our PC apps have no ads. Our free Android apps show a small ad from Google AdMob, which may collect device information to show ads, and each one has its own privacy policy that explains it."),
     ("Do KoolHippo apps use AI?", "Some apps may offer optional AI features, such as Kirikaba's editing assistant. They are off unless you turn them on, and we disclose AI use on each store page."),
     ("How do I contact KoolHippo?", "Email koolhippollc@gmail.com. We answer support, business and press questions ourselves."),
+    ("Does KoolHippo have a Discord server?", 'Yes! Join the KoolHippo Discord at <a href="/discord">koolhippo.com/discord</a> to chat with us, see early previews and share ideas for each app. It is free to join.'),
 ]
 
 
@@ -517,7 +519,7 @@ def faq_html(items, hid):
 
 def faq_ld(items):
     return {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q,
-            "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in items]}
+            "acceptedAnswer": {"@type": "Answer", "text": _re.sub(r"<[^>]+>", "", a)}} for q, a in items]}
 
 
 def support_html(a):
@@ -530,6 +532,7 @@ def support_html(a):
     <h2 id="support-h">Help and support</h2>
     <p>Questions, ideas or something not working? Email us and a real person at KoolHippo will answer, usually within two business days.</p>
     <p><a class="btn" href="mailto:{CONTACT}?subject={subject}">Email {a['name']} support</a></p>
+    <p>Prefer to chat? Ask in the <a href="{DISCORD}">KoolHippo Discord</a>, where each app has its own channel.</p>
     <ul class="ticks">{feedback}<li>Tell us your device, its system version and the app version, plus what you expected to happen.</li><li>Please never send passwords or payment details by email.</li></ul>
     <p class="support-links"><a href="{links['privacy']}">{a['name']} Privacy Policy</a><a href="{links['terms']}">{a['name']} Terms of Use</a><a href="/contact.html#accessibility">Accessibility</a></p>
   </section>"""
@@ -764,7 +767,7 @@ def build():
 
 <section class="wrap center closing reveal">
   <h2>Made in Alabama.<br>Made with care.</h2>
-  <p><a class="btn" href="/contact.html">Say hello</a></p>
+  <p class="cta"><a class="btn" href="/contact.html">Say hello</a><a class="btn ghost" href="{DISCORD}">Join our Discord</a></p>
 </section>""", extra_ld=[faq_ld(SITE_FAQ)])
 
     page("about.html", "About",
@@ -835,6 +838,12 @@ def build():
     <h2>Email</h2>
     <p><a class="big" href="mailto:{CONTACT}">{CONTACT}</a></p>
     <p>We aim to reply within two business days.</p>
+  </div>
+  <div class="card contact" id="discord">
+    <h2>Discord</h2>
+    <p>Chat with us and other fans, see early previews and share ideas. Each app has its own channel.</p>
+    <p><a class="btn" href="{DISCORD}">Join the KoolHippo Discord</a></p>
+    <p class="meta">Short link: <a href="/discord">koolhippo.com/discord</a></p>
   </div>
   <h2>Getting help faster</h2>
   <ul class="ticks">
@@ -1011,6 +1020,7 @@ def build():
 
 - [About]({SITE}/about): company details
 - [Contact and support]({SITE}/contact): {CONTACT}
+- [Discord community]({SITE}/discord): chat, early previews and feedback
 - [Privacy Policy]({SITE}/privacy)
 - [Terms of Use]({SITE}/terms)
 
