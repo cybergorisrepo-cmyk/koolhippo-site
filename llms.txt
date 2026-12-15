@@ -8,6 +8,7 @@
 - [Kiramote](https://koolhippo.com/kiramote): A sparkly emote maker for streamers and artists. Clean up, animate and export your own art. Status: Coming soon. Planned for Steam (PC).
 - [Pochipad](https://koolhippo.com/pochipad): Drive your Windows desktop with a gamepad, plus borderless and window tools for games. Status: Coming soon. Planned for Steam (Windows).
 - [Mochikaba](https://koolhippo.com/mochikaba): A cozy desktop pet. Feed it watermelon, play mini-games and keep each other company while you work. Status: Coming soon. Planned for Steam (Windows).
+- [Tsumikaba](https://koolhippo.com/tsumikaba): A cute build helper for Minecraft builds: exact block counts, layer-by-layer steps and block art from your pictures. Status: Coming soon. Planned for Steam (PC).
 - [Otonikki](https://koolhippo.com/otonikki): A cute music player for the songs you own, with listening stats and a song diary. Status: Coming soon. Planned for Steam (PC).
 - [Kirikaba](https://koolhippo.com/kirikaba): A friendly video editor for creators, with captions and an optional AI assistant you can switch off. Status: In development. Planned for Steam (Windows).
 - [Kohikaba](https://koolhippo.com/kohikaba): A cute coffee finder for cafes, roasters and bean shops, from big chains to small independents. Status: Coming soon. Planned for Google Play (Android).
@@ -32,6 +33,8 @@
 ## App privacy policies
 
 - [Kurotone Privacy Policy](https://koolhippo.com/kurotone/privacy)
+- [Tsumikaba Privacy Policy](https://koolhippo.com/tsumikaba/privacy)
+- [Tsumikaba Terms of Use](https://koolhippo.com/tsumikaba/terms)
 - [Kohikaba Privacy Policy](https://koolhippo.com/kohikaba/privacy)
 - [Okikaba Privacy Policy](https://koolhippo.com/okikaba/privacy)
 - [Okikaba Terms of Use](https://koolhippo.com/okikaba/terms)

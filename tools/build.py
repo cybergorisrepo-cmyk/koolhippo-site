@@ -149,7 +149,7 @@ OSS = [
                "U.S., Canada, UK, EU, Australia, Japan and more",
                "Never edits your face, as agencies require"],
      "download": GH + "pasukaba/releases/latest/download/Pasukaba-Windows.exe", "help": GH + "pasukaba#download-windows",
-     "shot": ("/img/oss/pasukaba-logo-v1.webp", 1000, 640, "The Pasukaba app icon: a smiling hippo in a passport photo frame")},
+     "shot": ("/img/oss/pasukaba-sheet-v1.webp", 1000, 640, "A print sheet made by Pasukaba: six 2 by 2 inch photos of our hippo mascot on 5 by 7 inch paper, with a ruler to check the print size")},
     {"id": "cryptolab", "name": "CryptoLab", "jp": None, "line": "Learn cryptography by building it, then breaking it.",
      "short": "An open workbench for students, developers and defenders: hands-on labs from number theory to post-quantum standards, each showing how an idea is attacked and which vetted standard to use instead.",
      "license": "GPL-3.0-or-later", "license_name": "GNU GPL 3.0 or later", "license_url": "https://www.gnu.org/licenses/gpl-3.0.html",
@@ -233,7 +233,7 @@ def open_source_page():
     <li>Have a question or idea? Open an issue on the project's GitHub page, or email <a href="mailto:{CONTACT}">{CONTACT}</a>.</li>
   </ul>
   <p class="note">Copyright 2026 KoolHippo LLC (CryptoLab: KoolHippo LLC and CryptoLab contributors). The KoolHippo name, the hippo artwork and the Masukaba and Pasukaba names are trademarks of KoolHippo LLC and are not licensed under the open-source licenses. QR Code is a registered trademark of DENSO WAVE INCORPORATED. Windows is a trademark of Microsoft Corporation. GitHub is a trademark of GitHub, Inc. Other names belong to their owners.</p>
-</section>""", extra_ld=oss_ld(), og="og-open-source-v1.jpg",
+</section>""", extra_ld=oss_ld(), og="og-open-source-v2.jpg",
          og_alt="KoolHippo open source: Masukaba QR maker, Pasukaba passport photo maker and CryptoLab")
 
 
@@ -271,6 +271,14 @@ APPS = [
                 "More animal friends, outfits and achievements unlocked by playing, never by paying or by random draws.",
                 "A gentle focus timer, a melon garden and the Melon Catch mini-game.",
                 "Designed to stay light on your PC and to hide while you play full-screen games."]),
+    dict(id="tsumikaba", name="Tsumikaba", jp=None, plats=["Steam (PC)"], status="Coming soon",
+         line="Build anything, block by block, with a hippo buddy.",
+         short="A cute build helper for Minecraft builds: exact block counts, layer-by-layer steps and block art from your pictures.",
+         cat="DesignApplication", os="Windows, macOS, Linux",
+         feats=["Open a build file (.litematic, .schem, .nbt or .mcstructure) for exact block counts, in stacks and shulker boxes.",
+                "Layer-by-layer steps with a 3D view, plus where to find each block and how to craft it.",
+                "Turn any picture or screenshot into a block art plan with a shopping list.",
+                "Original starter builds, a toy-brick parts list, and one-tap sharing. No ads, no accounts, no tracking."]),
     dict(id="otonikki", name="Otonikki", jp="おとにっき", plats=["Steam (PC)"], status="Coming soon",
          line="Your music. Your year. Your diary.",
          short="A cute music player for the songs you own, with listening stats and a song diary.",
@@ -334,6 +342,10 @@ def app_legal(a):
 APP = {a["id"]: a for a in APPS}
 
 
+def jp(a):
+    return f'<span class="jp" lang="ja">{a["jp"]}</span>' if a.get("jp") else ""
+
+
 def icon(app_id, size, alt="", cls=""):
     c = f' class="{cls}"' if cls else ""
     return (f'<img{c} src="/img/apps/{app_id}-v3-256.webp" srcset="/img/apps/{app_id}-v3-512.webp 2x" '
@@ -351,7 +363,7 @@ def app_grid():
     for a in APPS:
         out.append(f"""<li><article class="app-card">
   {icon(a['id'], 72)}
-  <h3><a class="stretch" href="/{a['id']}.html">{a['name']}</a> <span class="jp" lang="ja">{a['jp']}</span></h3>
+  <h3><a class="stretch" href="/{a['id']}.html">{a['name']}</a> {jp(a)}</h3>
   {tags(a)}
   <p>{a['short']}</p>
   <span class="more" aria-hidden="true">Learn more</span>
@@ -363,7 +375,7 @@ def next_card(a, theme):
     feats = "".join(f"<li>{f}</li>" for f in a["feats"][:3])
     return f"""<article class="next {theme}">
   {icon(a['id'], 72)}
-  <h3>{a['name']} <span class="jp" lang="ja">{a['jp']}</span></h3>
+  <h3>{a['name']} {jp(a)}</h3>
   <p class="line">{a['line']}</p>
   {tags(a)}
   <ul>{feats}</ul>
@@ -373,7 +385,7 @@ def next_card(a, theme):
 
 def software_ld():
     return [{"@type": "SoftwareApplication", "@id": f"{SITE}/{a['id']}#app", "name": a["name"],
-             "alternateName": a["jp"], "description": a["short"], "applicationCategory": a["cat"],
+             **({"alternateName": a["jp"]} if a.get("jp") else {}), "description": a["short"], "applicationCategory": a["cat"],
              "operatingSystem": a["os"], "url": f"{SITE}/{a['id']}",
              "image": f"{SITE}/img/apps/{a['id']}-v3-512.webp",
              "publisher": {"@id": SITE + "/#org"}, "author": {"@id": SITE + "/#org"}} for a in APPS]
@@ -412,6 +424,18 @@ LONG = {
         shots=[("/img/shots/mochikaba-moods-v1.webp", 800, 380, "The Mochikaba hippo in seven moods and outfits: idle, a bow, a sleepy beanie, a crown while eating watermelon, a flower, sitting and cheering", ""),
                ("/img/shots/mochikaba-friends-v1.webp", 1140, 720, "Twenty-one Mochikaba animal friends, including a hippo, cat, dog, bunny, chick, capybara, axolotl, red panda, penguin and panda", "")],
         shot_note="Work-in-progress art from the game in development. It will change before release."),
+    "tsumikaba": dict(
+        title="Tsumikaba: cute build helper for Minecraft builds",
+        desc="Tsumikaba by KoolHippo LLC is a cute build helper for Minecraft builds: exact block counts from build files, layer-by-layer steps, where to find and how to craft each block, and block art from your pictures. Coming soon to Steam.",
+        about=["Tsumikaba is a friendly build buddy for anyone who builds with blocks. Pick one of our original starter builds, open a build file, or choose a picture, and Tsumikaba tells you exactly what you need, where to find it, how to craft it and how to build it, layer by layer.",
+               "Turn the 3D view to see every side, tick off each layer as you go and rank up from New Builder to Master Builder. Tsumikaba has no ads, no accounts and no tracking: your files and pictures stay on your computer, and it only shares when you choose to."],
+        who="Builders of every age, families building together, and parents looking for a calm, ad-free helper.",
+        shots=[("/img/shots/tsumikaba-materials-v1.webp", 1280, 720, "Tsumikaba build plan for the Hippo Cottage starter build, with a 3D view and the list of blocks it is made of", ""),
+               ("/img/shots/tsumikaba-craft-v1.webp", 1280, 720, "Tsumikaba showing where to find Spruce Stairs and how to craft them", "")],
+        shot_note="Screens from the app in development, showing our own original starter builds. They may change before release.",
+        notice="Tsumikaba is an independent app made by KoolHippo LLC. NOT AN OFFICIAL MINECRAFT PRODUCT. NOT APPROVED BY OR ASSOCIATED WITH MOJANG OR MICROSOFT. Minecraft is a trademark of Mojang Synergies AB. Tsumikaba uses no game art; its toy-brick lists are not affiliated with any toy company.",
+        faq_extra=[("Is Tsumikaba made by Mojang or Microsoft?", "No. Tsumikaba is an independent app made by KoolHippo LLC. It is not an official Minecraft product and is not approved by or associated with Mojang or Microsoft."),
+                   ("Does Tsumikaba collect my data?", "No. There are no ads, no accounts and no tracking. Build files and pictures stay on your computer. The full details are in the Tsumikaba Privacy Policy.")]),
     "otonikki": dict(
         title="Otonikki: cute music player with listening stats",
         desc="Otonikki by KoolHippo LLC is a cute offline music player for the songs you own, with listening stats, a yearly recap card and a song diary with stickers. Coming soon to Steam.",
@@ -478,7 +502,7 @@ PHONE_FAQ = [
 
 SITE_FAQ = [
     ("What is KoolHippo LLC?", "KoolHippo LLC is a small, independent software company in Alabama, United States, founded by Wesly Goris. We make cute, simple apps for your PC and your phone."),
-    ("What apps does KoolHippo make?", "For PC: Kurotone (manga-style art and drawing practice, also planned for Android), Kiramote (emote maker), Pochipad (gamepad desktop control), Mochikaba (hippo desktop pet), Otonikki (music player with listening stats) and Kirikaba (video editor with optional AI help). For Android phones: Kohikaba (coffee shop finder), Okikaba (alarm clock), Zenikaba (expense tracker) and Mizukaba (water reminder)."),
+    ("What apps does KoolHippo make?", "For PC: Kurotone (manga-style art and drawing practice, also planned for Android), Kiramote (emote maker), Pochipad (gamepad desktop control), Mochikaba (hippo desktop pet), Tsumikaba (build helper for block builds), Otonikki (music player with listening stats) and Kirikaba (video editor with optional AI help). For Android phones: Kohikaba (coffee shop finder), Okikaba (alarm clock), Zenikaba (expense tracker) and Mizukaba (water reminder)."),
     ("Can I get KoolHippo apps yet?", "Not yet. All of our apps are in development. Store links for Steam and Google Play will appear on each app's page when it launches."),
     ("Do KoolHippo apps collect my data?", "Our apps are designed to keep your files and records on your device, and we do not sell personal data. Our PC apps have no ads. Our free Android apps show a small ad from Google AdMob, which may collect device information to show ads, and each one has its own privacy policy that explains it."),
     ("Do KoolHippo apps use AI?", "Some apps may offer optional AI features, such as Kirikaba's editing assistant. They are off unless you turn them on, and we disclose AI use on each store page."),
@@ -516,7 +540,7 @@ def app_pages():
         L = LONG[a["id"]]
         plats = " and ".join(a["plats"])
         faqs = [(q.format(name=a["name"]), ans.format(name=a["name"], plats=plats))
-                for q, ans in (PHONE_FAQ if a.get("phone") else APP_FAQ)]
+                for q, ans in (PHONE_FAQ if a.get("phone") else APP_FAQ)] + L.get("faq_extra", [])
         feats = "".join(f"<li>{f}</li>" for f in a["feats"])
         about = "".join(f"<p>{t}</p>" for t in L["about"])
         shots = "".join(f'  <figure class="shot {c}"><img src="{src}" width="{w}" height="{h}" loading="lazy" decoding="async" alt="{alt}"></figure>'
@@ -542,7 +566,7 @@ def app_pages():
   <header class="app-hero">
     {icon(a['id'], 128).replace(' loading="lazy"', ' fetchpriority="high"')}
     <div>
-      <h1>{a['name']} <span class="jp" lang="ja">{a['jp']}</span></h1>
+      <h1>{a['name']} {jp(a)}</h1>
       <p class="tagline">{a['line']}</p>
       {tags(a)}
     </div>
@@ -558,7 +582,7 @@ def app_pages():
   <h2 class="more-h">More from KoolHippo</h2>
   <ul class="more-apps">{others}</ul>
   <p class="note">{a['name']} is in development and not on sale yet. Names, features and platforms may change before release. {a['name']} is a trademark of KoolHippo LLC.</p>
-  {credit}
+  {credit}{f'<p class="note">{L["notice"]}</p>' if L.get("notice") else ""}
 </section>""", extra_ld=[ld_app, crumbs, faq_ld(faqs)], nav_current="apps.html",
              og=f"og-{a['id']}-v1.jpg", og_alt=f"{a['name']} by KoolHippo LLC: {a['line']} {a['status']}.")
 
@@ -576,7 +600,7 @@ def legal_pages():
             fname = f"{a['id']}-{kind}.html"
             other = ("terms", "Terms of Use") if kind == "privacy" else ("privacy", "Privacy Policy")
             page(fname, f"{a['name']} {label}",
-                 f"{label} for {a['name']}, an Android app by KoolHippo LLC.",
+                 f"{label} for {a['name']}, an app by KoolHippo LLC.",
                  f"""<section class="wrap narrow legal">
   <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> <span aria-hidden="true">/</span> <a href="/{a['id']}.html">{a['name']}</a> <span aria-hidden="true">/</span> <span aria-current="page">{label}</span></nav>
   <div class="legal-head">{icon(a['id'], 56)}<h1>{title}</h1></div>
@@ -596,7 +620,7 @@ def build():
     k = APP
 
     page("index.html", "Home",
-         "KoolHippo LLC is an independent Alabama software studio making cute, simple apps for your PC and phone: Kurotone, Kiramote, Pochipad, Mochikaba, Otonikki, Kirikaba, Kohikaba, Okikaba, Zenikaba and Mizukaba.",
+         "KoolHippo LLC is an independent Alabama software studio making cute, simple apps for your PC and phone: Kurotone, Kiramote, Pochipad, Mochikaba, Tsumikaba, Otonikki, Kirikaba, Kohikaba, Okikaba, Zenikaba and Mizukaba.",
          f"""<section class="hero">
   <div class="wrap center">
     <div class="hero-art" aria-hidden="true">{HERO_ART}</div>
@@ -690,10 +714,11 @@ def build():
 <section class="tile light reveal" aria-labelledby="next-h">
   <div class="wrap wide center">
     <p class="eyebrow">Also on the way</p>
-    <h2 class="tile-title small" id="next-h">Cozy, musical and quick.</h2>
-    <p class="tile-sub">Three more apps in the works for your desktop.</p>
-    <div class="next-grid">
+    <h2 class="tile-title small" id="next-h">Cozy, musical, quick and blocky.</h2>
+    <p class="tile-sub">Four more apps in the works for your desktop.</p>
+    <div class="next-grid four">
 {next_card(k['mochikaba'], 'mint')}
+{next_card(k['tsumikaba'], 'sky')}
 {next_card(k['otonikki'], 'peach')}
 {next_card(k['kirikaba'], 'night')}
     </div>
@@ -774,7 +799,7 @@ def build():
         details.append(f"""  <article class="app-detail" id="{a['id']}">
     {icon(a['id'], 112)}
     <div>
-      <div class="app-head"><h2>{a['name']}</h2><span class="jp" lang="ja">{a['jp']}</span></div>
+      <div class="app-head"><h2>{a['name']}</h2>{jp(a)}</div>
       <p class="tagline">{a['line']}</p>
       {tags(a)}
       <p>{a['short']}</p>
@@ -785,13 +810,13 @@ def build():
     jump = "".join(f'<li><a href="#{a["id"]}">{icon(a["id"], 32)}{a["name"]}</a></li>' for a in APPS)
     nl = "\n"
     page("apps.html", "Apps",
-         "Apps in development at KoolHippo LLC: Kurotone, Kiramote, Pochipad, Mochikaba, Otonikki and Kirikaba for Steam, and Kohikaba, Okikaba, Zenikaba and Mizukaba for Android on Google Play.",
+         "Apps in development at KoolHippo LLC: Kurotone, Kiramote, Pochipad, Mochikaba, Tsumikaba, Otonikki and Kirikaba for Steam, and Kohikaba, Okikaba, Zenikaba and Mizukaba for Android on Google Play.",
          f"""<section class="wrap apps-page">
   <h1>Our apps</h1>
   <p class="lead">All of our apps are in development and not available yet. Store links will appear here when each one launches.</p>
   <nav aria-label="Jump to an app"><ul class="jump">{jump}</ul></nav>
 {nl.join(details)}
-  <p class="note">Names, features and platforms may change before release. We have not announced prices or release dates. Where an app uses AI, such as Kirikaba's optional assistant or AI-assisted translations, we will say so on its store page, as Steam requires. Other product names belong to their owners.</p>
+  <p class="note">Names, features and platforms may change before release. We have not announced prices or release dates. Where an app uses AI, such as Kirikaba's optional assistant or AI-assisted translations, we will say so on its store page, as Steam requires. Tsumikaba is not an official Minecraft product and is not approved by or associated with Mojang or Microsoft; Minecraft is a trademark of Mojang Synergies AB. Other product names belong to their owners.</p>
 </section>""", extra_ld=software_ld())
     app_pages()
     open_source_page()
