@@ -66,7 +66,7 @@ def page(fname, title, desc, body, extra_ld=None, nav_current=None, canon_path=N
     graph += extra_ld or []
     jsonld = "" if fname == "404.html" else ld({"@context": "https://schema.org", "@graph": graph})
     foot_apps = "".join(f'<a href="/{a["id"]}.html">{a["name"]}</a>' for a in APPS)
-    TM_NAMES = ", ".join([a["name"] for a in APPS] + ["Masukaba", "Kakikaba", "Pasukaba"])
+    TM_NAMES = ", ".join([a["name"] for a in APPS] + ["Masukaba", "Pasukaba"])
     html = f"""<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -138,18 +138,8 @@ OSS = [
                "Works offline, with no ads, tracking or analytics",
                "Wi-Fi signs, menus, review cards and batch printing",
                "Checks a code scans before you print it"],
-     "download": "https://cybergorisrepo-cmyk.github.io/masukaba/",
+     "download": GH + "masukaba/releases/latest/download/Masukaba-Windows.exe", "help": "https://cybergorisrepo-cmyk.github.io/masukaba/#g-win",
      "shot": ("/img/oss/masukaba-make-v1.webp", 1180, 780, "Masukaba making a QR code for a menu web address, with a Scans perfectly check")},
-    {"id": "kakikaba", "name": "Kakikaba", "jp": "カキカバ", "line": "A cute, friendly code editor for learning Python.",
-     "short": "A beginner code editor for students, teachers and hobbyists. Python is built in, so you type, press Run, and a friendly hippo explains any error in plain words.",
-     "license": "Apache-2.0", "license_name": "Apache License 2.0", "license_url": "https://www.apache.org/licenses/LICENSE-2.0",
-     "plats": ["Windows"], "later": "Mac and Linux later", "lang": ["Rust", "JavaScript"],
-     "feats": ["Python built in, nothing else to install",
-               "30+ common errors explained in plain words",
-               "Watch it run line by line, plus a live plotter",
-               "Raspberry Pi Pico and CircuitPython boards"],
-     "download": "https://cybergorisrepo-cmyk.github.io/kakikaba/",
-     "shot": ("/img/oss/kakikaba-helper-v1.webp", 1180, 780, "Kakikaba's hippo helper explaining a mixed text and number error, with the problem line highlighted")},
     {"id": "pasukaba", "name": "Pasukaba", "jp": "パスカバ", "line": "Passport and ID photos at home. Free, forever.",
      "short": "A passport and ID photo maker for families and travelers. It sizes the head for each document, checks the photo, and makes print sheets for home or any photo counter.",
      "license": "Apache-2.0", "license_name": "Apache License 2.0", "license_url": "https://www.apache.org/licenses/LICENSE-2.0",
@@ -158,7 +148,7 @@ OSS = [
                "Photos never leave your computer",
                "U.S., Canada, UK, EU, Australia, Japan and more",
                "Never edits your face, as agencies require"],
-     "download": "https://cybergorisrepo-cmyk.github.io/pasukaba/",
+     "download": GH + "pasukaba/releases/latest/download/Pasukaba-Windows.exe", "help": GH + "pasukaba#download-windows",
      "shot": ("/img/oss/pasukaba-logo-v1.webp", 1000, 640, "The Pasukaba app icon: a smiling hippo in a passport photo frame")},
     {"id": "cryptolab", "name": "CryptoLab", "jp": None, "line": "Learn cryptography by building it, then breaking it.",
      "short": "An open workbench for students, developers and defenders: hands-on labs from number theory to post-quantum standards, each showing how an idea is attacked and which vetted standard to use instead.",
@@ -168,7 +158,7 @@ OSS = [
                "Design a toy cipher and test it against real attacks",
                "Benchmarks including ML-KEM and ML-DSA",
                "For learning only, never for protecting real data"],
-     "download": None,
+     "download": GH + "cryptolab/releases/latest/download/CryptoLab-Setup.exe", "help": GH + "cryptolab/blob/main/docs/INSTALL.md#opening-it-the-first-time",
      "shot": ("/img/oss/cryptolab-emulator-v1.webp", 1000, 640, "CryptoLab's Algorithm Emulator recovering a weak toy cipher's matrix and decrypting without the key")},
 ]
 
@@ -193,8 +183,10 @@ def open_source_page():
         plats = "".join(f'<span class="pill">{x}</span>' for x in o["plats"])
         later = f'<span class="pill">{o["later"]}</span>' if o["later"] else ""
         feats = "".join(f"<li>{f}</li>" for f in o["feats"])
-        dl = (f'<a class="btn" href="{o["download"]}">Download free<span class="sr"> {o["name"]}</span></a>'
+        dl = (f'<a class="btn" href="{o["download"]}">Download for Windows<span class="sr"> ({o["name"]}, free)</span></a>'
               if o["download"] else "")
+        help_link = (f'<p class="note">Free, about a minute to set up. Windows may ask "are you sure?" the first time: '
+                     f'<a href="{o["help"]}">see how to open it</a>.</p>' if o.get("help") else "")
         src_cls = "btn ghost" if o["download"] else "btn"
         img, w, h, alt = o["shot"]
         cards.append(f"""<article class="oss-project{' flip' if i % 2 else ''}" id="{o['id']}" aria-labelledby="{o['id']}-h">
@@ -206,12 +198,13 @@ def open_source_page():
       <p>{o['short']}</p>
       <ul class="ticks">{feats}</ul>
       <p class="cta">{dl}<a class="{src_cls}" href="{GH}{o['id']}">Source on GitHub<span class="sr"> for {o['name']}</span></a></p>
+      {help_link}
     </div>
     <figure class="shot oss-shot"><img src="{img}" width="{w}" height="{h}" loading="lazy" decoding="async" alt="{alt}"></figure>
   </article>""")
     nl = "\n"
     page("open-source.html", "Open source",
-         "KoolHippo LLC supports the open-source community with free, public software: Masukaba, a QR code maker whose codes never expire; Kakikaba, a beginner Python code editor; Pasukaba, a passport and ID photo maker; and CryptoLab, a cryptography learning workbench.",
+         "KoolHippo LLC supports the open-source community with free, public software: Masukaba, a QR code maker whose codes never expire; Pasukaba, a passport and ID photo maker; and CryptoLab, a cryptography learning workbench.",
          f"""<section class="wrap center oss-hero">
   <p class="eyebrow">Open source</p>
   <h1>Built in the open.<br><span class="grad">Free for everyone.</span></h1>
@@ -234,14 +227,14 @@ def open_source_page():
 <section class="wrap narrow oss-notes">
   <h2>Good to know</h2>
   <ul class="ticks">
-    <li>These projects are free to use, copy and change under their licenses: Masukaba, Kakikaba and Pasukaba under the <a href="https://www.apache.org/licenses/LICENSE-2.0">Apache License 2.0</a>, CryptoLab under the <a href="https://www.gnu.org/licenses/gpl-3.0.html">GNU General Public License 3.0 or later</a>.</li>
+    <li>These projects are free to use, copy and change under their licenses: Masukaba and Pasukaba under the <a href="https://www.apache.org/licenses/LICENSE-2.0">Apache License 2.0</a>, CryptoLab under the <a href="https://www.gnu.org/licenses/gpl-3.0.html">GNU General Public License 3.0 or later</a>.</li>
     <li>They are provided as is, without warranty, as their licenses explain. Downloads are not code-signed yet, so your computer may show a warning the first time you open them.</li>
     <li>Pasukaba helps you meet published photo size rules, but the agency that gets your photo decides if it is accepted. It is not made by, or affiliated with, any government agency.</li>
     <li>Have a question or idea? Open an issue on the project's GitHub page, or email <a href="mailto:{CONTACT}">{CONTACT}</a>.</li>
   </ul>
-  <p class="note">Copyright 2026 KoolHippo LLC (CryptoLab: KoolHippo LLC and CryptoLab contributors). The KoolHippo name, the hippo artwork and the Masukaba, Kakikaba and Pasukaba names are trademarks of KoolHippo LLC and are not licensed under the open-source licenses. QR Code is a registered trademark of DENSO WAVE INCORPORATED. Python is a trademark of the Python Software Foundation. Raspberry Pi is a trademark of Raspberry Pi Ltd. Windows is a trademark of Microsoft Corporation. GitHub is a trademark of GitHub, Inc. Other names belong to their owners.</p>
+  <p class="note">Copyright 2026 KoolHippo LLC (CryptoLab: KoolHippo LLC and CryptoLab contributors). The KoolHippo name, the hippo artwork and the Masukaba and Pasukaba names are trademarks of KoolHippo LLC and are not licensed under the open-source licenses. QR Code is a registered trademark of DENSO WAVE INCORPORATED. Windows is a trademark of Microsoft Corporation. GitHub is a trademark of GitHub, Inc. Other names belong to their owners.</p>
 </section>""", extra_ld=oss_ld(), og="og-open-source-v1.jpg",
-         og_alt="KoolHippo open source: Masukaba QR maker, Kakikaba code editor, Pasukaba passport photo maker and CryptoLab")
+         og_alt="KoolHippo open source: Masukaba QR maker, Pasukaba passport photo maker and CryptoLab")
 
 
 # The public line-up. Internal tools (Hondana, Tax Desk, StockThumbs) are never listed here.

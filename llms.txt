@@ -18,7 +18,6 @@
 ## Open source
 
 - [Masukaba](https://github.com/cybergorisrepo-cmyk/masukaba): Free QR codes that never expire. A QR code maker for small businesses, schools and anyone else. It makes static codes only, so the code works without any server, account or subscription. Free, Apache License 2.0. Available for Windows, macOS, Linux.
-- [Kakikaba](https://github.com/cybergorisrepo-cmyk/kakikaba): A cute, friendly code editor for learning Python. A beginner code editor for students, teachers and hobbyists. Python is built in, so you type, press Run, and a friendly hippo explains any error in plain words. Free, Apache License 2.0. Available for Windows.
 - [Pasukaba](https://github.com/cybergorisrepo-cmyk/pasukaba): Passport and ID photos at home. Free, forever. A passport and ID photo maker for families and travelers. It sizes the head for each document, checks the photo, and makes print sheets for home or any photo counter. Free, Apache License 2.0. Available for Windows.
 - [CryptoLab](https://github.com/cybergorisrepo-cmyk/cryptolab): Learn cryptography by building it, then breaking it. An open workbench for students, developers and defenders: hands-on labs from number theory to post-quantum standards, each showing how an idea is attacked and which vetted standard to use instead. Free, GNU GPL 3.0 or later. Available for Windows, macOS, Linux.
 - [Open source at KoolHippo](https://koolhippo.com/open-source)
