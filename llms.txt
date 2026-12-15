@@ -27,6 +27,7 @@
 
 - [About](https://koolhippo.com/about): company details
 - [Contact and support](https://koolhippo.com/contact): koolhippollc@gmail.com
+- [Discord community](https://koolhippo.com/discord): chat, early previews and feedback
 - [Privacy Policy](https://koolhippo.com/privacy)
 - [Terms of Use](https://koolhippo.com/terms)
 

@@ -191,6 +191,7 @@ main section.wrap{padding-top:3rem;padding-bottom:3rem}
 .facts{display:grid;grid-template-columns:max-content 1fr;gap:.6rem 1.75rem;background:var(--soft);padding:1.5rem 1.75rem;border-radius:var(--radius)}
 .facts dt{color:var(--muted)}
 .facts dd{margin:0;font-weight:600}
+.contact h2{margin-top:0}.contact+.contact{margin-top:1rem}
 .contact .big{font-size:1.4rem;font-weight:700;text-decoration:none;word-break:break-all}
 .legal h2{font-size:1.3rem;margin-top:1.8em}
 .legal p,.legal li{color:#3b3950}
@@ -428,3 +429,11 @@ main section.wrap{padding-top:3rem;padding-bottom:3rem}
 @media (max-width:22em){.app-hero{flex-direction:column;align-items:flex-start;gap:.75rem}.app-hero > div{min-width:0;max-width:100%}.app-hero h1{font-size:2.2rem}.btn{white-space:normal;text-align:center;max-width:100%}}
 /* phones: let the showcase use the full screen width (its picture already has soft margins) */
 @media (max-width:40em){.showcase{padding:0;margin-top:1rem}.showcase figcaption{margin-top:-.5rem;padding:0 var(--pad)}}
+/* extra screens under an open-source project (full width, below text + main shot) */
+.oss-more{grid-column:1/-1;display:grid;grid-template-columns:repeat(auto-fit,minmax(14rem,1fr));gap:1.25rem;margin:0}
+.oss-more figure{margin:0;text-align:center}
+.oss-more a{display:block;border-radius:.9rem;overflow:hidden;box-shadow:0 .9rem 2.2rem rgba(29,27,46,.14);transition:transform .3s var(--ease)}
+.oss-more a:hover{transform:translateY(-3px)}
+.oss-more img{display:block;width:100%;height:auto}
+.oss-more figcaption{color:var(--muted);font-size:.9rem;font-weight:600;margin-top:.6rem}
+@media (hover:none){.oss-more a:hover{transform:none}}
