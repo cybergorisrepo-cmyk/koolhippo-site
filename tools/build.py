@@ -18,7 +18,7 @@ BRAND_SVG = pathlib.Path(__file__).parent / "brand" / "koolhippo-small.svg"
 
 
 NAV = [("index.html", "Home"), ("about.html", "About"), ("apps.html", "Apps"),
-       ("open-source.html", "Open source"), ("contact.html", "Contact"), ("privacy.html", "Privacy"), ("terms.html", "Terms")]
+       ("open-source.html", "Open source"), ("cloud-security.html", "<span class=\"nav-long\">Cloud &amp; Security</span><span class=\"nav-short\">Business</span>"), ("contact.html", "Contact"), ("privacy.html", "Privacy"), ("terms.html", "Terms")]
 
 import hashlib as _h, pathlib as _p, json as _json
 CSS_VER = _h.sha256((_p.Path(__file__).parent / "style.css").read_bytes()).hexdigest()[:10]
@@ -757,7 +757,7 @@ def cloud_security_pages():
   <div class="legal-head"><img src="/img/apps/koolhippo-v3-256.webp" width="56" height="56" alt=""><h1>{title}</h1></div>
 {body}
   <p class="meta">See also: <a href="/cloud-security">Cloud &amp; Security</a> &middot; <a href="/nemukaba/security">Nemukaba security</a> &middot; Questions: <a href="mailto:{CONTACT}">{CONTACT}</a></p>
-</section>""", nav_current="", canon_path="/cloud-security/trust")
+</section>""", nav_current="cloud-security.html", canon_path="/cloud-security/trust")
     cards = ""
     for t in CLOUD_TOOLS:
         feats = "".join(f"<li>{f}</li>" for f in t["feats"])
@@ -796,7 +796,7 @@ def cloud_security_pages():
   </section>
   <p class="note">KoolHippo LLC &middot; Huntsville, Alabama &middot; <a href="mailto:{CONTACT}">{CONTACT}</a></p>
   <p class="note">These tools are in development and not on sale yet. Features and prices may change before release. They help you meet your own security requirements; your organization decides whether they fit its rules. Nemukaba is a trademark of KoolHippo LLC. AWS, Amazon CloudWatch and AWS CloudTrail are trademarks of Amazon.com, Inc. or its affiliates; Kubernetes and GitLab are trademarks of their owners. KoolHippo LLC is not affiliated with or endorsed by these companies.</p>
-</section>""", nav_current="")
+</section>""", nav_current="cloud-security.html")
 
 
 def build():
