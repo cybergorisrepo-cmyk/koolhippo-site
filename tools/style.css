@@ -437,3 +437,15 @@ main section.wrap{padding-top:3rem;padding-bottom:3rem}
 .oss-more img{display:block;width:100%;height:auto}
 .oss-more figcaption{color:var(--muted);font-size:.9rem;font-weight:600;margin-top:.6rem}
 @media (hover:none){.oss-more a:hover{transform:none}}
+/* Nemukaba pricing (draft) */
+.pricing{margin:2.5rem 0}
+.plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));gap:1.25rem;margin:1.5rem 0}
+.plan{display:flex;flex-direction:column}
+.plan h3{margin:0 0 .25rem}
+.plan .price{font-size:1.1rem;margin:.25rem 0 1rem}
+.plan .price strong{font-size:2rem}
+.plan ul{flex:1}
+.plan.featured{border-color:var(--purple);box-shadow:0 .6rem 1.4rem rgba(29,27,46,.10)}
+.btn[aria-disabled="true"]{opacity:.55;pointer-events:none}
+.buy{margin-top:1.5rem}
+.buy .btn{margin:.5rem 0 0}

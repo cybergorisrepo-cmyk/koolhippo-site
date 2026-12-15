@@ -644,11 +644,12 @@ NEMU_SHOTS = [
 ]
 NEMU_FAQ = [
     ("What is Nemukaba?", "Nemukaba is a tool for engineering and IT teams that explains cloud alarms. It puts the related deploys, AWS CloudTrail changes, logs, security warnings and cost data next to each alarm, so your team can see what most likely went wrong and how to fix it."),
-    ("Where can I get Nemukaba?", "Nemukaba is coming to AWS Marketplace. It is not released yet, and we are not taking orders."),
+    ("Where can I get Nemukaba?", "Buy it on koolhippo.com, with checkout by Paddle, or subscribe on AWS Marketplace with your AWS account."),
     ("Where does Nemukaba run?", "In your own environment: your own AWS account, your own server with Docker or Kubernetes, or a Windows or Linux PC. Your data stays in your environment. It is never sent to KoolHippo. Alerts go only where you send them."),
     ("What can it connect to?", "AWS first, with Amazon CloudWatch alarms and AWS CloudTrail. It also works with Kubernetes (EKS, AKS, GKE and others), GitLab, and alerts from tools such as Prometheus Alertmanager and Grafana. Microsoft Azure and Google Cloud are in preview, and it also reads DigitalOcean and Oracle Cloud costs. It runs on Docker, Linux and Windows."),
     ("What access does Nemukaba need?", "Read-only access to your cloud, through an AWS IAM role, so it never needs your access keys. GitLab connects with a token you create. Read-only by default. Allow merge requests only if you want drafted fixes, and a person always approves them."),
-    ("How much does Nemukaba cost?", "Planned pricing: a Free plan for 1 cloud account and 3 people, Team at $149 a month and Business at $499 a month. We are not taking payments yet, and prices may change before launch."),
+    ("How much does Nemukaba cost?", "A Free plan for 1 cloud account and 3 people, Team at $149 a month and Business at $499 a month. Buy on koolhippo.com through Paddle or on AWS Marketplace."),
+    ("Can I get a refund?", "Yes. Orders on koolhippo.com have a 30-day money-back guarantee. See the Nemukaba Refund Policy. AWS Marketplace orders follow AWS Marketplace's refund process."),
     ("Is there a free trial?", "Yes. Every install can start one 14-day Business trial, with no card and no sign-up. When it ends, Nemukaba goes back to the Free plan and keeps all your data."),
     ("Does Nemukaba use AI?", "Only if you turn it on. AI is off by default, and the built-in rules engine explains alarms without it. If you turn on AI, incident details go to the AI service you choose (Amazon Bedrock or Anthropic) under your own account, with secrets and personal data masked first."),
     ("Does Nemukaba sell or share my data?", "No. Your data stays in your environment. It is never sent to KoolHippo. Nemukaba has no ads, trackers or telemetry. See the Nemukaba Privacy Policy for details."),
@@ -659,7 +660,7 @@ NEMU_FAQ = [
 def nemukaba_pages():
     import md
     made = []
-    kinds = (("privacy", "Privacy Policy"), ("terms", "Terms of Use"), ("security", "Security"))
+    kinds = (("privacy", "Privacy Policy"), ("terms", "Terms of Use"), ("refunds", "Refund Policy"), ("security", "Security"))
     for kind, label in kinds:
         title, body = md.convert((NEMU_DIR / f"nemukaba-{kind}.md").read_text(encoding="utf-8"))
         page(f"nemukaba-{kind}.html", f"Nemukaba {label}", f"{"How Nemukaba keeps your AWS account and data safe" if kind == "security" else label + " for Nemukaba"}, a KoolHippo LLC tool offered through AWS Marketplace.",
@@ -686,7 +687,7 @@ def nemukaba_pages():
     <div>
       <h1>Nemukaba</h1>
       <p class="tagline">The sleepy hippo that keeps watch, so your team can sleep. Cloud alarms, explained.</p>
-      <p class="tags"><span class="pill soon">Coming soon</span><span class="pill">Coming to AWS Marketplace</span><span class="pill">For DevOps, SRE and IT teams</span></p>
+      <p class="tags"><span class="pill soon">Coming soon</span><span class="pill">Coming to AWS Marketplace</span><a class="pill" href="#pricing">See plans and pricing</a><span class="pill">For DevOps, SRE and IT teams</span></p>
       <p class="note">Part of <a href="/cloud-security">KoolHippo Cloud &amp; Security</a>.</p>
     </div>
   </header>
@@ -711,14 +712,41 @@ def nemukaba_pages():
       <li>155 automated tests on SQLite, PostgreSQL and Oracle, plus fuzz testing with thousands of random inputs and abuse tests on every page.</li>
       <li>Release images are signed with Sigstore and ship with a software bill of materials (SBOM).</li>
     </ul>
-    <h2>Planned pricing</h2>
-    <ul class="ticks">
-      <li><strong>Free.</strong> 1 cloud account, 3 people, 30 days of history. Explanations from the built-in rules.</li>
-      <li><strong>Team, $149 a month.</strong> 5 cloud accounts, 15 people, 1 year of history, AI explanations.</li>
-      <li><strong>Business, $499 a month.</strong> Unlimited cloud accounts and people, 2 years of history, AI explanations and single sign-on.</li>
-    </ul>
-    <p><strong>14-day free trial</strong> of Business: one click, no card, no sign-up. Afterwards it goes back to Free and keeps your data. Enterprise plans will come later. Not on sale yet: prices may change before launch.</p>
   </div>
+  <section class="pricing" id="pricing" aria-labelledby="pricing-h">
+    <h2 id="pricing-h">Plans and pricing</h2>
+    <p class="lead">Prices in US dollars. Pay monthly, cancel any time. Every install can start a 14-day free Business trial: one click, no card, no sign-up.</p>
+    <!-- DRAFT (not public): checkout buttons are placeholders until Paddle and AWS Marketplace are live. Paddle price IDs: TODO. -->
+    <div class="plans">
+      <article class="plan card">
+        <h3>Free</h3>
+        <p class="price"><strong>$0</strong></p>
+        <ul class="ticks"><li>1 cloud account</li><li>3 people</li><li>30 days of history</li><li>Explanations from the built-in rules</li></ul>
+        <p><a class="btn ghost" href="#how-to-get">Get Nemukaba</a></p>
+      </article>
+      <article class="plan card featured">
+        <h3>Team</h3>
+        <p class="price"><strong>$149</strong> a month</p>
+        <ul class="ticks"><li>5 cloud accounts</li><li>15 people</li><li>1 year of history</li><li>AI explanations</li></ul>
+        <p><a class="btn" href="#buy" data-paddle-price="PADDLE_PRICE_TEAM_MONTHLY" aria-disabled="true">Buy Team</a></p>
+      </article>
+      <article class="plan card">
+        <h3>Business</h3>
+        <p class="price"><strong>$499</strong> a month</p>
+        <ul class="ticks"><li>Unlimited cloud accounts</li><li>Unlimited people</li><li>2 years of history</li><li>AI explanations and single sign-on</li></ul>
+        <p><a class="btn" href="#buy" data-paddle-price="PADDLE_PRICE_BUSINESS_MONTHLY" aria-disabled="true">Buy Business</a></p>
+      </article>
+    </div>
+    <p>Need more? Enterprise plans are coming later. Email <a href="mailto:{CONTACT}?subject=Nemukaba%20Enterprise">{CONTACT}</a>.</p>
+    <div class="buy card" id="buy">
+      <h3 id="how-to-get">Two ways to buy</h3>
+      <ul class="ticks">
+        <li><strong>Buy on koolhippo.com.</strong> Secure checkout by Paddle, our reseller and Merchant of Record, which handles payment, sales tax and invoices. Your license key arrives by email.</li>
+        <li><strong>Buy on AWS Marketplace.</strong> Subscribe with your AWS account and pay on your AWS bill. <a class="btn ghost" href="#AWS_MARKETPLACE_LISTING_URL" aria-disabled="true">Available on AWS Marketplace</a></li>
+      </ul>
+      <p class="note">30-day money-back guarantee on koolhippo.com orders. See the <a href="/nemukaba/refunds">Nemukaba Refund Policy</a> and <a href="/nemukaba/terms">Terms of Use</a>.</p>
+    </div>
+  </section>
 {shots}  <p class="shot-note">Screens from Nemukaba in development, using its built-in practice data. They may change before release.</p>
   {faq_html(NEMU_FAQ, 'faq-h')}
   <section class="support card" id="support" aria-labelledby="support-h">
@@ -726,7 +754,7 @@ def nemukaba_pages():
     <p>Questions before you subscribe, or something not working? Email us and a real person at KoolHippo LLC will answer, usually within two business days.</p>
     <p><a class="btn" href="mailto:{CONTACT}?subject=Nemukaba%20support">Email Nemukaba support</a></p>
     <ul class="ticks"><li>Found a security problem? Email us with "Nemukaba Security" in the subject. See <a href="/nemukaba/security">how Nemukaba keeps your account safe</a>.</li><li>Tell us the Nemukaba version, where it runs (AWS, Docker, Kubernetes or PC), the alarm name and what you expected to see.</li><li>Please never send passwords, access keys or tokens by email.</li></ul>
-    <p class="support-links"><a href="/nemukaba/privacy">Nemukaba Privacy Policy</a><a href="/nemukaba/terms">Nemukaba Terms of Use</a><a href="/nemukaba/security">Nemukaba Security</a><a href="/contact.html#accessibility">Accessibility</a></p>
+    <p class="support-links"><a href="/nemukaba/privacy">Nemukaba Privacy Policy</a><a href="/nemukaba/terms">Nemukaba Terms of Use</a><a href="/nemukaba/refunds">Nemukaba Refund Policy</a><a href="/nemukaba/security">Nemukaba Security</a><a href="/contact.html#accessibility">Accessibility</a></p>
   </section>
   <p class="note">Nemukaba is made by KoolHippo LLC. It is in development and not on sale yet. Features may change before release. Nemukaba is a trademark of KoolHippo LLC. AWS, Amazon Web Services, Amazon CloudWatch, AWS CloudTrail and Amazon Bedrock are trademarks of Amazon.com, Inc. or its affiliates. GitLab, Kubernetes, Microsoft Azure, Microsoft Teams, Google Cloud, DigitalOcean, Slack, Grafana, Prometheus, Oracle, Claude and Anthropic are trademarks of their owners. KoolHippo LLC is not affiliated with or endorsed by these companies.</p>
 </section>""", extra_ld=[ld_app, faq_ld(NEMU_FAQ)], nav_current="")

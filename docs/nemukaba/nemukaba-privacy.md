@@ -35,6 +35,14 @@ If you email support@koolhippo.com, we use your message only to help you and imp
 for **up to 2 years**, or delete them sooner if you ask. Please do not send secrets or raw logs; if you must share a log,
 remove secrets first.
 
+## 3a. Payments
+If you buy Nemukaba on koolhippo.com, the purchase is handled by Paddle.com Market Ltd ("Paddle"), our reseller and
+Merchant of Record. Paddle collects your name, email, billing address, payment details and tax information to process
+the order, and acts as an independent controller of that data under its own privacy notice
+([paddle.com/legal/privacy](https://www.paddle.com/legal/privacy)). Paddle shares with us your name, email, company,
+country and order details so we can provide your license and support. We keep order records for 7 years for tax and
+accounting. We never see your full card number.
+
 ## 4. Your rights
 You control all data in your environment and can export or delete it any time (Settings > Back up, or the database
 itself). For the support emails we hold, you can ask us to see, correct or delete them; we answer within 45 days. This
