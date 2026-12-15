@@ -1,6 +1,6 @@
 # Tsumikaba Terms of Use
 
-**Effective:** December 15, 2026 · **Publisher:** KoolHippo LLC, Alabama, USA · **Contact:** koolhippollc@gmail.com
+**Effective:** December 15, 2026 · **Publisher:** KoolHippo LLC, Alabama, USA · **Contact:** support@koolhippo.com
 
 Tsumikaba is not released yet. We will update this date if anything changes before or after launch.
 

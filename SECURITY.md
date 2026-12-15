@@ -5,7 +5,7 @@ It has no server code, no forms, no cookies, no third-party scripts and no secre
 
 ## Reporting a vulnerability
 
-Please email **koolhippollc@gmail.com** with "Security" in the subject line.
+Please email **security@koolhippo.com** with "Security" in the subject line.
 Do not open a public issue for security problems. We aim to reply within a few business days.
 
 ## Rules for contributors

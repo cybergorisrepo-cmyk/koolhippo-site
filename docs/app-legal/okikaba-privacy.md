@@ -1,7 +1,7 @@
 # Okikaba Privacy Policy
 
 **Effective:** December 12, 2026 · **Publisher:** KoolHippo LLC, Alabama, USA ·
-**Contact:** koolhippollc@gmail.com
+**Contact:** support@koolhippo.com
 
 ## The short version
 Your alarms stay on your phone. KoolHippo LLC does not collect your name, email, contacts, location,

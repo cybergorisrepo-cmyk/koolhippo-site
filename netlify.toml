@@ -23,6 +23,13 @@
   status = 301
   force = true
 
+# Short, easy-to-share link to the KoolHippo Discord server (permanent invite). 302 so the target can change later.
+[[redirects]]
+  from = "/discord"
+  to = "https://discord.gg/2upfzVVbz"
+  status = 302
+  force = true
+
 # Repo-only folders (docs, build tools) are not part of the website.
 [[redirects]]
   from = "/docs/*"
@@ -160,6 +167,48 @@
 [[redirects]]
   from = "/tsumikaba/terms/"
   to = "/tsumikaba-terms.html"
+  status = 200
+  force = true
+# Nemukaba (AWS Marketplace only) legal pages.
+[[redirects]]
+  from = "/nemukaba/privacy"
+  to = "/nemukaba-privacy.html"
+  status = 200
+  force = true
+[[redirects]]
+  from = "/nemukaba/privacy/"
+  to = "/nemukaba-privacy.html"
+  status = 200
+  force = true
+[[redirects]]
+  from = "/nemukaba/terms"
+  to = "/nemukaba-terms.html"
+  status = 200
+  force = true
+[[redirects]]
+  from = "/nemukaba/terms/"
+  to = "/nemukaba-terms.html"
+  status = 200
+  force = true
+[[redirects]]
+  from = "/nemukaba/security"
+  to = "/nemukaba-security.html"
+  status = 200
+  force = true
+[[redirects]]
+  from = "/nemukaba/security/"
+  to = "/nemukaba-security.html"
+  status = 200
+  force = true
+# Cloud & Security trust page.
+[[redirects]]
+  from = "/cloud-security/trust"
+  to = "/cloud-security-trust.html"
+  status = 200
+  force = true
+[[redirects]]
+  from = "/cloud-security/trust/"
+  to = "/cloud-security-trust.html"
   status = 200
   force = true
 [[redirects]]

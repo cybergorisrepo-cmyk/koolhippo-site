@@ -1,6 +1,6 @@
 # NEMUKABA Security and Trust
 
-**Product:** NEMUKABA, a cloud incident helper for engineering and IT teams · **Publisher:** KoolHippo LLC, Alabama, USA · **Contact:** koolhippollc@gmail.com
+**Product:** NEMUKABA, a cloud incident helper for engineering and IT teams · **Publisher:** KoolHippo LLC, Alabama, USA · **Contact:** support@koolhippo.com
 
 NEMUKABA is not on sale yet. This page explains how it protects your cloud and your data. We will update it before launch if anything changes.
 
@@ -31,7 +31,7 @@ NEMUKABA is not on sale yet. This page explains how it protects your cloud and y
 
 ## Security packet and reporting a problem
 
-For a copy of our security packet (security controls, setup permissions and test results), or to report a security issue, email koolhippollc@gmail.com. Please include steps to reproduce.
+For a copy of our security packet (security controls, setup permissions and test results), or to report a security issue, email support@koolhippo.com. Please include steps to reproduce.
 
 ## Not official
 

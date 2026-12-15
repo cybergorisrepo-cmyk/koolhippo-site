@@ -1,4 +1,4 @@
-Contact: mailto:koolhippollc@gmail.com
+Contact: mailto:security@koolhippo.com
 Expires: 2027-12-13T00:00:00.000Z
 Preferred-Languages: en
 Canonical: https://koolhippo.com/.well-known/security.txt

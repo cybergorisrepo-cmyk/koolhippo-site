@@ -1,6 +1,6 @@
 # Okikaba Terms of Use
 
-**Publisher:** KoolHippo LLC (Alabama, USA) · koolhippollc@gmail.com
+**Publisher:** KoolHippo LLC (Alabama, USA) · support@koolhippo.com
 
 1. **License.** KoolHippo LLC grants you a personal, non-transferable, revocable license to use Okikaba on
    devices you own or control, under these terms and Google Play's terms. All rights not granted are reserved.

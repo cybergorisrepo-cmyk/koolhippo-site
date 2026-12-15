@@ -32,7 +32,7 @@ yourself), then "Add new > Organization". Fields:
 | Short description (≤ 140) | KoolHippo LLC is an Alabama software studio making cute, easy creative and desktop apps for PC and Android. |
 | Headquarters | Alabama, United States (add the city only if you want it public) |
 | Founder | Wesly Goris |
-| Contact email | koolhippollc@gmail.com |
+| Contact email | support@koolhippo.com |
 | Company type | For profit, private |
 | Operating status | Active |
 | Industries | Software, Consumer Software, Apps |

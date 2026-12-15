@@ -1,7 +1,7 @@
 # Tsumikaba Privacy Policy
 
 **Effective:** December 15, 2026 · **App:** Tsumikaba (Steam for Windows, macOS and Linux; Android planned) ·
-**Publisher:** KoolHippo LLC, Alabama, USA · **Contact:** koolhippollc@gmail.com
+**Publisher:** KoolHippo LLC, Alabama, USA · **Contact:** support@koolhippo.com
 
 Tsumikaba is not released yet. We will update this date if anything changes before or after launch.
 
@@ -34,7 +34,7 @@ big update. We ask at most once every 12 months (sooner only if a parent decisio
 The answer stays on your device and is never sent to us or anyone else.
 
 ## Feedback emails
-"Send feedback" opens your own email app with a message to koolhippollc@gmail.com. If you send it, we use your email only
+"Send feedback" opens your own email app with a message to support@koolhippo.com. If you send it, we use your email only
 to reply, then delete it. We never add it to a list. If a child writes to us, we answer once and delete it.
 
 ## Not official
@@ -45,4 +45,4 @@ WITH MOJANG OR MICROSOFT.
 If this policy changes we will update the date above and tell the app stores, as Alabama law requires.
 
 ## Contact
-KoolHippo LLC · koolhippollc@gmail.com
+KoolHippo LLC · support@koolhippo.com

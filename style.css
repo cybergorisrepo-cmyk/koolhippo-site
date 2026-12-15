@@ -37,6 +37,7 @@ a:focus-visible,.btn:focus-visible{outline:3px solid var(--purple);outline-offse
 .site-header nav{display:flex;gap:.25rem}
 .site-header nav a{white-space:nowrap;color:var(--ink);text-decoration:none;font-size:.86rem;padding:.35rem .75rem;border-radius:999px;opacity:.82;transition:background .2s,opacity .2s}
 .site-header nav a:hover{opacity:1;background:var(--soft)}
+.nav-short{display:none}
 .site-header nav a[aria-current=page]{opacity:1;background:var(--soft);color:var(--purple);font-weight:600}
 
 /* ---------- type ---------- */
@@ -190,6 +191,7 @@ main section.wrap{padding-top:3rem;padding-bottom:3rem}
 .facts{display:grid;grid-template-columns:max-content 1fr;gap:.6rem 1.75rem;background:var(--soft);padding:1.5rem 1.75rem;border-radius:var(--radius)}
 .facts dt{color:var(--muted)}
 .facts dd{margin:0;font-weight:600}
+.contact h2{margin-top:0}.contact+.contact{margin-top:1rem}
 .contact .big{font-size:1.4rem;font-weight:700;text-decoration:none;word-break:break-all}
 .legal h2{font-size:1.3rem;margin-top:1.8em}
 .legal p,.legal li{color:#3b3950}
@@ -237,7 +239,7 @@ main section.wrap{padding-top:3rem;padding-bottom:3rem}
   .app-detail > img{width:4.5rem;height:4.5rem}
 }
 /* mid-size screens (phones sideways, small tablets): Privacy and Terms stay in the footer so the menu fits on one line */
-@media (min-width:40.01em) and (max-width:56em){.site-header nav a:nth-child(n+6){display:none}}
+@media (min-width:40.01em) and (max-width:56em){.site-header nav a[href="/privacy.html"],.site-header nav a[href="/terms.html"],.site-header nav a[href="/open-source.html"]{display:none}}
 /* bigger touch areas for small text links */
 @media (pointer:coarse){.crumbs a,.support-sub a{display:inline-flex;align-items:center;min-height:44px}}
 @media (max-width:40em){
@@ -247,7 +249,8 @@ main section.wrap{padding-top:3rem;padding-bottom:3rem}
   .site-header nav{overflow-x:auto;scrollbar-width:none}
   .site-header nav::-webkit-scrollbar{display:none}
   .site-header nav a{white-space:nowrap;min-height:44px;display:inline-flex;align-items:center;padding:0 .6rem;font-size:.92rem}
-  .site-header nav a:first-child,.site-header nav a:nth-child(4),.site-header nav a:nth-child(n+6){display:none}
+  .nav-long{display:none}.nav-short{display:inline}
+  .site-header nav a:first-child,.site-header nav a[href="/open-source.html"],.site-header nav a[href="/privacy.html"],.site-header nav a[href="/terms.html"]{display:none}
   .brand{min-height:44px}
   .brand small{display:none}
   .hero{padding:3rem 0 3.5rem}
@@ -291,6 +294,8 @@ main section.wrap{padding-top:3rem;padding-bottom:3rem}
   .site-header nav a{padding:0 .45rem;font-size:.88rem}
 }
 /* very small phones (320-339px): logo only, so all menu links fit */
+/* small phones: About stays in the footer so Apps, Business and Contact fit */
+@media (max-width:31.24em){.site-header nav a[href="/about.html"]{display:none}}
 @media (max-width:21.2em){.brand > span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}.brand .logo{width:2rem;height:2rem}}
 /* whole card is clickable through its title link (screen readers hear just the app name) */
 .app-card h3 a.stretch{color:inherit;text-decoration:none}
@@ -424,3 +429,11 @@ main section.wrap{padding-top:3rem;padding-bottom:3rem}
 @media (max-width:22em){.app-hero{flex-direction:column;align-items:flex-start;gap:.75rem}.app-hero > div{min-width:0;max-width:100%}.app-hero h1{font-size:2.2rem}.btn{white-space:normal;text-align:center;max-width:100%}}
 /* phones: let the showcase use the full screen width (its picture already has soft margins) */
 @media (max-width:40em){.showcase{padding:0;margin-top:1rem}.showcase figcaption{margin-top:-.5rem;padding:0 var(--pad)}}
+/* extra screens under an open-source project (full width, below text + main shot) */
+.oss-more{grid-column:1/-1;display:grid;grid-template-columns:repeat(auto-fit,minmax(14rem,1fr));gap:1.25rem;margin:0}
+.oss-more figure{margin:0;text-align:center}
+.oss-more a{display:block;border-radius:.9rem;overflow:hidden;box-shadow:0 .9rem 2.2rem rgba(29,27,46,.14);transition:transform .3s var(--ease)}
+.oss-more a:hover{transform:translateY(-3px)}
+.oss-more img{display:block;width:100%;height:auto}
+.oss-more figcaption{color:var(--muted);font-size:.9rem;font-weight:600;margin-top:.6rem}
+@media (hover:none){.oss-more a:hover{transform:none}}
