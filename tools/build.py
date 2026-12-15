@@ -636,7 +636,8 @@ NEMU_FAQ = [
     ("Where does Nemukaba run?", "In your own environment: your own AWS account, your own server with Docker or Kubernetes, or a Windows or Linux PC. Your data stays in your own environment and is never sent to KoolHippo. Alerts go only where you send them."),
     ("What can it connect to?", "AWS first, with Amazon CloudWatch alarms and AWS CloudTrail. It also works with Kubernetes (EKS, AKS, GKE and others), GitLab, and alerts from tools such as Prometheus Alertmanager, Grafana and Datadog. Microsoft Azure, Google Cloud and DigitalOcean are in preview."),
     ("What access does Nemukaba need?", "Read-only access to your cloud, through an AWS IAM role, so it never needs your access keys. GitLab connects with a token you create. Read-only by default. Allow merge requests only if you want drafted fixes, and a person always approves them."),
-    ("How much does Nemukaba cost?", "Free to try. Team is $149 a month and Business is $499 a month, billed through AWS Marketplace. Prices may change before release."),
+    ("How much does Nemukaba cost?", "There is a Free plan for 1 cloud account and 3 people. Team is $149 a month and Business is $499 a month. Prices may change before release."),
+    ("Is there a free trial?", "Yes. Every install can start one 14-day Business trial, with no card and no sign-up. When it ends, Nemukaba goes back to the Free plan and keeps all your data."),
     ("Does Nemukaba use AI?", "Only if you turn it on. AI is off by default, and the built-in rules engine explains alarms without it. If you turn it on, it uses Claude on Amazon Bedrock or the Anthropic API, and secrets and personal data are masked before anything is sent."),
     ("Does Nemukaba sell or share my data?", "No. KoolHippo never receives your logs, alerts or costs, and Nemukaba has no ads, trackers or telemetry. See the Nemukaba Privacy Policy for details."),
     ("How do I get help?", f"Email {CONTACT}. A real person at KoolHippo LLC answers, usually within two business days."),
@@ -688,6 +689,13 @@ def nemukaba_pages():
       <li>Connect GitLab and your alert tools, and choose where alerts go: Slack, Microsoft Teams or email.</li>
       <li>When an alarm fires, open its Nemukaba card to see the likely cause, the evidence and a suggested fix. Check the cost screen for spikes and ways to save.</li>
     </ol>
+    <h2>Plans</h2>
+    <ul class="ticks">
+      <li><strong>Free.</strong> 1 cloud account, 3 people, 30 days of history. Explanations from the built-in rules.</li>
+      <li><strong>Team, $149 a month.</strong> 5 cloud accounts, 15 people, 1 year of history, AI explanations.</li>
+      <li><strong>Business, $499 a month.</strong> Unlimited cloud accounts and people, 2 years of history, AI explanations and single sign-on.</li>
+    </ul>
+    <p><strong>14-day free trial</strong> of Business, with no card and no sign-up. Plan limits only stop adding more; they never delete your data or stop your alarms.</p>
   </div>
 {shots}  <p class="shot-note">Screens from Nemukaba in development, using its built-in practice data. They may change before release.</p>
   {faq_html(NEMU_FAQ, 'faq-h')}
@@ -715,7 +723,7 @@ PRO_TOOLS = [
                 "Every answer shows its evidence, and a person approves every fix",
                 "Engineer and IT manager views, with cost tracking, savings tips and printable reports",
                 "Read-only access by default, with a tamper-evident audit log"],
-         price="Free to try. Team $149/month, Business $499/month, through AWS Marketplace.",
+         price="Free plan and a 14-day free trial. Team $149/month, Business $499/month.",
          links=[("/nemukaba", "About Nemukaba"), ("/nemukaba/trust", "Security and trust")]),
 ]
 

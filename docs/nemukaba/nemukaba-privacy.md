@@ -1,69 +1,52 @@
 # Nemukaba Privacy Policy
 
-**Effective:** December 15, 2026 · **Product:** Nemukaba, offered through AWS Marketplace ·
-**Publisher:** KoolHippo LLC, Alabama, USA · **Contact:** koolhippollc@gmail.com
+**Last updated:** 2026-12-15 · **Publisher:** KoolHippo LLC, Alabama, USA · koolhippollc@gmail.com
 
-Nemukaba is not released yet. We will update this policy and its date before launch if anything below changes.
+Nemukaba is not released yet. We will update this policy and its date before launch if anything changes.
 
 ## The short version
-- **Your data stays in your own environment and is never sent to KoolHippo.** Nemukaba runs where you install it: your
-  own AWS account, your own server (Docker or Kubernetes), or a Windows or Linux PC.
-- **Alerts go only where you send them.** Nemukaba sends nothing anywhere unless you set it up, and it masks secrets and
-  personal data first.
-- **No ads, no trackers, no telemetry.** Nemukaba and koolhippo.com have no advertising, analytics or tracking code.
-- **We never sell your data,** never use it for advertising, and never share it with data brokers.
+- NEMUKABA runs in **your own environment** (your AWS, Azure or Google Cloud account, your server, or your PC).
+  Your data stays there and is **never sent to KoolHippo LLC**. There is no telemetry, no analytics and no ads.
+- Alerts go **only** to the Slack, Microsoft Teams or email you connect.
+- Optional AI is **off by default**. When on, it runs through **Amazon Bedrock in your own AWS account**. If you choose
+  Anthropic's API instead, only a **masked** incident summary is sent there (keys, tokens, passwords, emails, card
+  numbers, account-like numbers and IP addresses are removed first).
+- GitLab connects with a token **you create**. It is read-only by default; you can allow draft merge requests, and a
+  person always reviews and merges them.
+- We never sell data, never use it for advertising and never use it to train AI.
 
-## What Nemukaba reads in your environment
-| What | Why |
-|---|---|
-| Alarms and alerts: Amazon CloudWatch, plus tools you connect such as Prometheus Alertmanager, Grafana, Datadog, Azure Monitor and Google Cloud Monitoring | To know which alarm to explain |
-| Change and activity records: AWS CloudTrail, and in preview Azure Activity Log, Google Cloud Audit Logs and DigitalOcean account actions | To show who changed what, and to spot risky or suspicious changes |
-| Logs and Kubernetes events and rollouts around the alarm time | To find errors and bad rollouts |
-| Deploys and merge requests from the GitLab projects you connect | To show which deploys happened before the alarm |
-| Cost and usage data and resource usage metrics | To show spending, spikes and ways to save |
+## 1. What NEMUKABA stores, and where
+| Data | Why | Where | Kept |
+|---|---|---|---|
+| Incident cards: alarm, evidence (deploys, config changes, log lines), causes, feedback | Explain incidents, learn from history | Your database: SQLite on the machine, or your PostgreSQL (for example Amazon RDS/Aurora) | Until you delete them (Settings > data retention) |
+| Daily cost totals per service and per tag value you pick (for example team), resource inventory, savings history, budget | Cost tracking, forecasts, alerts and savings | Same database | Until you delete them (cost history is not shortened by incident retention) |
+| User accounts: username, role, scrypt password hash, session hashes | Sign-in and permissions | Same database | Until an admin removes the user |
+| Audit log: who did what and when | Tamper-evident record | `audit.jsonl` next to the database | Until you delete it |
+| App log (errors, no secrets) | Troubleshooting | `logs/` in the data folder, rotated (about 8 MB max) | Rotated automatically |
+| Backups you start | Recovery | A file on the machine, or **your** S3 bucket (encrypted) | You decide |
 
-Nemukaba reads your cloud with read-only access and does not change, stop or delete anything. It does not read the
-contents of your databases, storage buckets or application data.
+## 2. Services you connect
+NEMUKABA reads from (and only from) the services you connect with credentials you create: AWS, Azure, Google Cloud,
+DigitalOcean, Kubernetes, GitLab. It sends to the services you turn on: Slack, Microsoft Teams, your email server,
+Amazon Bedrock or Anthropic. Each of those handles data under your agreement with it.
 
-## What Nemukaba keeps
-Incident cards, the evidence behind them, past incidents (so it can learn from your history), the user names, hashed
-passwords and roles of the people you add, and a tamper-evident audit log. All of it is stored where you choose: a file
-on your PC or server, or your own PostgreSQL database, plus optional encrypted backups to your own Amazon S3 bucket.
-You decide how long to keep it, and uninstalling Nemukaba and deleting its storage removes it.
+## 3. Support email
+If you email koolhippollc@gmail.com, we use your message only to help you and improve NEMUKABA. We keep support emails
+for **up to 2 years**, or delete them sooner if you ask. Please do not send secrets or raw logs; if you must share a log,
+remove secrets first.
 
-## When data leaves your environment
-Only when you turn on a feature that needs it, and only to the place you choose:
-- **Alerts** to the Slack, Microsoft Teams or email addresses you set up. Text is masked first.
-- **Optional AI explanations,** off by default. If you turn them on, masked evidence is sent to Claude on Amazon Bedrock
-  in your AWS account or to the Anthropic API under your own account, and that provider's terms apply.
-- **Draft fixes** create a merge request in your own GitLab, only when a person clicks "Draft fix".
-- **Backups** go to your own S3 bucket.
+## 4. Your rights
+You control all data in your environment and can export or delete it any time (Settings > Back up, or the database
+itself). For the support emails we hold, you can ask us to see, correct or delete them; we answer within 45 days. This
+applies wherever you are, including under the Alabama Personal Data Protection Act (from May 1, 2027), other US state
+laws and the EU/UK GDPR.
 
-None of these send data to KoolHippo LLC.
+## 5. Children
+NEMUKABA is business software and is not meant for children under 13.
 
-## What KoolHippo LLC receives
-- **Subscription details from AWS Marketplace,** which AWS shares with every seller: your AWS account ID, the product and
-  plan you chose, and usage for billing. AWS handles payment; we never see card details.
-- **Support emails.** If you contact us, we keep your name, email address and message for up to two years after your
-  last message, or delete them sooner if you ask. Please don't send us logs with secrets, access keys or tokens.
+## 6. Security and breaches
+See the [Nemukaba Security page](/nemukaba/security). If we ever learn of a breach affecting personal information we hold (support emails), we will tell you
+and the authorities as the law requires (for Alabama, within 45 days).
 
-## How we use it
-Only to provide Nemukaba, bill through AWS Marketplace, and answer support requests. We don't use your data to train
-AI models.
-
-## Sharing
-We share the small amount of data we hold only with AWS for Marketplace billing, with the provider of our email service,
-or when the law requires it. If KoolHippo LLC is ever sold or merged, this policy still applies to that data.
-
-## Your choices and rights
-You can ask to see, correct, export or delete the data we hold by emailing koolhippollc@gmail.com. Depending on where you
-live (for example the EU, the UK or California), you may have more rights under local law; we honor them.
-
-## Children
-Nemukaba is a business tool for engineering and IT teams and is not meant for children.
-
-## Changes
-If we change this policy, we will update the date above and, for big changes, tell subscribers by email before they apply.
-
-## Contact
-KoolHippo LLC, Alabama, USA · koolhippollc@gmail.com
+## 7. Changes
+We will update the date above and note changes in the release notes. Contact: koolhippollc@gmail.com

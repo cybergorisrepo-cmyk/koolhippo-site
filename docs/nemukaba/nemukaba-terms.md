@@ -1,39 +1,98 @@
-# Nemukaba Terms of Use
+# Nemukaba Terms of Use (End User License Agreement)
 
-**Effective:** December 15, 2026 · **Product:** Nemukaba, offered through AWS Marketplace ·
-**Publisher:** KoolHippo LLC, Alabama, USA · **Contact:** koolhippollc@gmail.com
+**Last updated:** 2026-12-15 (draft, pending one-time Alabama lawyer review before the first paid sale)
+**Publisher:** KoolHippo LLC, an Alabama limited liability company, USA ("KoolHippo", "we", "us") · koolhippollc@gmail.com
 
-Nemukaba is not released yet. We will update these terms and their date before launch if anything below changes.
+This agreement ("EULA") is between KoolHippo LLC and the company or organization that installs, buys or uses
+NEMUKABA ("Customer", "you"). It covers the NEMUKABA software, container images, desktop apps, templates and updates
+(the "Software"). The person accepting it confirms they may bind the Customer. If you don't agree, don't install or use
+the Software. NEMUKABA is for business use, not for consumers.
 
-1. **Who these terms are with.** These terms are between KoolHippo LLC ("we") and the business or organization that
-   subscribes to Nemukaba ("you"). If you subscribe through AWS Marketplace, the AWS Marketplace terms and any contract
-   you accept there also apply. If they conflict with these terms, the contract you accepted on AWS Marketplace wins.
-2. **What Nemukaba is.** A tool that explains cloud alarms by putting the related deploys, AWS CloudTrail activity, logs,
-   security warnings and cost data next to each alarm, and that shows spending and ways to save. It runs in your own
-   environment. Its explanations, suggested fixes and savings estimates help your team decide. They are not a guarantee of
-   the cause of an incident or of the savings, and your team stays responsible for decisions about your systems.
-3. **Setup and connections.** One-click setup creates the resources Nemukaba needs in your AWS account only after you
-   review and approve them, and you can remove them at any time. AWS bills you directly for any AWS usage those resources
-   create, separately from your Nemukaba subscription. You choose which accounts, clusters, GitLab projects and alert
-   destinations to connect, and you must have the right to connect them. GitLab connects with a token you create.
-   Read-only by default. Allow merge requests only if you want drafted fixes, and a person always approves them.
-4. **Your data.** You own your data. It stays in your own environment and is never sent to KoolHippo, as described in the
-   Nemukaba Privacy Policy. Optional features you turn on, such as AI explanations or alerts, send data only to the
-   providers and places you choose, under their own terms. Keep your credentials safe.
-5. **Fair use.** Don't use Nemukaba to break the law, to access accounts you aren't allowed to, to attack or overload the
-   service, or to reverse engineer or resell it, except where the law allows.
-6. **Billing.** Prices, plans and any free trial are shown on the Nemukaba AWS Marketplace listing. AWS bills you and
-   handles payment. Refunds follow the AWS Marketplace refund rules and the terms of your plan.
-7. **Ending your subscription.** You can cancel through AWS Marketplace at any time. We may suspend access if these terms
-   are seriously broken. After your subscription ends, you can remove Nemukaba and its data from your AWS account at any time.
-8. **Changes and availability.** We work to keep Nemukaba running, but it may sometimes be unavailable for maintenance or
-   reasons outside our control. We may improve or change features; we will tell subscribers before any big change.
-9. **As is.** To the extent the law allows, Nemukaba is provided "as is" without warranties of any kind. Neither side is
-   liable for indirect or consequential losses, and our total liability is limited to what you paid us for Nemukaba in
-   the 12 months before the claim.
-10. **Trademarks.** Nemukaba, KoolHippo and the hippo characters are trademarks of KoolHippo LLC. AWS, Amazon CloudWatch,
-    AWS CloudTrail and Amazon Bedrock are trademarks of Amazon.com, Inc. or its affiliates. GitLab, Kubernetes, Microsoft
-    Azure, Google Cloud, Slack and other product names are trademarks of their owners. KoolHippo LLC is not affiliated
-    with or endorsed by these companies.
-11. **Law.** These terms are governed by the laws of the State of Alabama and applicable US federal law.
-12. **Contact.** Questions about these terms: koolhippollc@gmail.com.
+**Marketplaces.** If you buy through AWS Marketplace, Microsoft Marketplace or Google Cloud Marketplace, the marketplace
+handles billing and its own buyer terms apply to the purchase. If we list the Software under a marketplace's standard
+contract (for example the Standard Contract for AWS Marketplace) or sign a private offer, that contract wins where it
+differs from this EULA.
+
+## 1. License
+We give you a non-exclusive, non-transferable license, for the term you paid for (or for free for the Free edition), to
+install and use the Software in environments you control, for your internal business operations, within the limits of
+your plan (for example number of connected cloud accounts). We keep all other rights. The Software is licensed, not sold.
+
+## 2. Restrictions
+You may not: resell, sublicense, rent or offer the Software as a hosted service to others; remove notices; reverse-
+engineer or get around license checks (except where the law or an open-source license allows); use it to attack,
+probe or monitor systems you are not authorized to access; or use it in breach of law, export rules or the terms of your
+cloud provider.
+
+## 3. Your data and your cloud
+- **Your data stays yours.** The Software runs in your environment. KoolHippo does not receive your logs, alerts,
+  audit events, costs or settings, and the Software sends no telemetry to us.
+- **You choose the access.** You create the read-only roles and tokens the Software uses and can remove them at any time.
+  You are responsible for giving it only the access you intend, and for the security of the machines where it runs.
+- **Third-party services you turn on** (Slack, Microsoft Teams, email, Amazon Bedrock, Anthropic, GitLab and others)
+  receive data under your agreements with them, not ours.
+
+## 4. AI and suggestions: a person decides
+NEMUKABA ranks likely causes and suggests fixes using built-in rules and, if you turn it on, AI models. **Suggestions can
+be wrong or incomplete.** They are information to help your team, not instructions or professional advice. The Software
+does not change your cloud on its own: fixes are drafts (for example a draft merge request) that your people must
+review, test and approve. **You are responsible for any action you take**, including merging, rolling back, deleting
+resources or acting on cost-saving tips. Savings figures are estimates from public list prices.
+
+## 5. Fees, renewals and refunds
+Prices are those shown in the marketplace listing, private offer or order. Subscriptions renew as the marketplace or
+order states and can be cancelled there. Taxes are handled by the marketplace or added as the law requires. Refunds follow
+the marketplace's policy or your order.
+
+## 6. Support and updates
+We provide support by email (koolhippollc@gmail.com) on business days, best effort unless your order says otherwise. We may
+release updates and security fixes; please install them.
+
+## 7. Confidentiality and feedback
+Non-public information each side shares stays confidential. If you send ideas or feedback, we may use them to improve the
+Software without owing you anything; we will not name you without permission.
+
+## 8. Third-party and open-source components
+The Software includes components under their own licenses, listed in `THIRD_PARTY_NOTICES.md`. Those licenses apply to
+those components, and nothing here limits your rights under them.
+
+## 9. Trademarks
+"NEMUKABA", "KoolHippo", the hippo mascot and the icons are trademarks of KoolHippo LLC. Amazon Web Services, AWS, Amazon
+Bedrock, Microsoft Azure, Microsoft Teams, Google Cloud, Kubernetes, GitLab, Slack and other names are trademarks of their
+owners. NEMUKABA works with these products and is **not affiliated with, sponsored or endorsed by** their owners.
+
+## 10. Warranty disclaimer
+EXCEPT AS A SIGNED ORDER EXPRESSLY STATES, THE SOFTWARE IS PROVIDED **"AS IS" AND "AS AVAILABLE," WITHOUT WARRANTIES OF ANY
+KIND**, EXPRESS OR IMPLIED, INCLUDING THE IMPLIED WARRANTIES OF **MERCHANTABILITY**, FITNESS FOR A PARTICULAR PURPOSE,
+ACCURACY AND NON-INFRINGEMENT. WE DO NOT PROMISE THAT IT WILL FIND EVERY PROBLEM OR SECURITY ISSUE, THAT ITS SUGGESTIONS ARE
+CORRECT, OR THAT IT WILL BE ERROR-FREE OR UNINTERRUPTED.
+
+## 11. Limitation of liability
+TO THE FULLEST EXTENT THE LAW ALLOWS: (a) NEITHER PARTY IS LIABLE FOR INDIRECT, INCIDENTAL, SPECIAL, CONSEQUENTIAL OR
+PUNITIVE DAMAGES, OR FOR LOST PROFITS, REVENUE, DATA, DOWNTIME OR CLOUD CHARGES, EVEN IF TOLD THEY WERE POSSIBLE; AND
+(b) KOOLHIPPO'S TOTAL LIABILITY FOR ALL CLAIMS ABOUT THE SOFTWARE IS LIMITED TO THE FEES YOU PAID FOR IT IN THE 12 MONTHS
+BEFORE THE CLAIM (OR US $100 FOR THE FREE EDITION). These limits do not apply to liability that cannot be limited by law,
+such as for fraud or wilful misconduct.
+
+## 12. Indemnity
+You will defend us against third-party claims arising from your data, your use of the Software in breach of this EULA, or
+actions you take based on its suggestions. We will defend you against third-party claims that the unmodified Software, as we
+provide it, infringes a US copyright or trademark, and may fix, replace or refund it; this is your only remedy for such
+claims.
+
+## 13. Term and ending
+This EULA lasts while you use the Software and, for paid plans, for the paid term. It ends if you break it and do not fix the
+breach within 30 days of notice. When it ends, stop using the paid features; your data stays in your environment and you can
+export it at any time. Sections 3, 4, 7 to 12 and 14 survive.
+
+## 14. Law, disputes, export
+Alabama law and US federal law govern this EULA, without regard to conflict-of-law rules. Please contact us first; most
+problems can be fixed fast. Courts in Alabama have jurisdiction, unless a marketplace contract or order says otherwise. You
+will follow US export control and sanctions laws and will not use the Software in an embargoed country or for a restricted
+party. If part of this EULA can't be enforced, the rest still applies. This EULA, plus any order or marketplace contract, is
+the whole agreement about the Software. US Government users get only the rights in this EULA (commercial computer software,
+FAR 12.212 / DFARS 227.7202).
+
+## 15. Changes
+We may update this EULA for future versions and will show the change before it applies to you. Questions:
+**koolhippollc@gmail.com**.
