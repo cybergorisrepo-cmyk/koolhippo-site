@@ -110,6 +110,7 @@ def page(fname, title, desc, body, extra_ld=None, nav_current=None, canon_path=N
     <div class="foot-cols">
       <div><h2 class="foot-h">Apps</h2><div class="foot-apps">{foot_apps}</div></div>
       <div><h2 class="foot-h">Company</h2><a href="/about.html">About KoolHippo</a><a href="/open-source.html">Open source</a><a href="/contact.html">Contact &amp; support</a><a href="/contact.html#accessibility">Accessibility</a></div>
+      <div><h2 class="foot-h">For business</h2><a href="/cloud-security">Cloud &amp; Security</a></div>
       <div><h2 class="foot-h">Legal</h2><a href="/privacy.html">Privacy Policy</a><a href="/terms.html">Terms of Use</a></div>
       <div class="foot-follow"><h2 class="foot-h">Follow us</h2><div class="foot-social"><a href="https://www.youtube.com/@koolhippo" rel="me noopener">YouTube</a><a href="https://www.instagram.com/koolhippo.studio/" rel="me noopener">Instagram</a><a href="https://www.facebook.com/profile.php?id=61597189094221" rel="me noopener">Facebook</a><a href="https://x.com/koolhippostudio" rel="me noopener">X</a><a href="https://www.tiktok.com/@koolhippo.studio" rel="me noopener">TikTok</a><a href="https://www.threads.com/@koolhippo.studio" rel="me noopener">Threads</a><a href="https://discord.gg/2upfzVVbz" rel="me noopener">Discord</a></div></div>
     </div>
@@ -675,7 +676,7 @@ def nemukaba_pages():
       <h1>Nemukaba</h1>
       <p class="tagline">The sleepy hippo that keeps watch, so your team can sleep. Cloud alarms, explained.</p>
       <p class="tags"><span class="pill soon">Coming soon</span><span class="pill">Coming to AWS Marketplace</span><span class="pill">For DevOps, SRE and IT teams</span></p>
-      <p class="note">Part of <a href="/pro-tools">KoolHippo Pro Tools</a>.</p>
+      <p class="note">Part of <a href="/cloud-security">KoolHippo Cloud &amp; Security</a>.</p>
     </div>
   </header>
   <div class="app-body">
@@ -720,66 +721,81 @@ def nemukaba_pages():
 </section>""", extra_ld=[ld_app, faq_ld(NEMU_FAQ)], nav_current="")
     return made
 
-# ---------- KoolHippo Pro Tools: business and government software (separate from the games and apps) ----------
-# Not in APPS, the nav, the footer, the home page, the apps list or llms.txt. Rules (owner, 2026-12-15): never claim
-# "certified", "FedRAMP", "compliant" or "approved by any agency", never name specific agencies; say "helps meet".
-PRO_DIR = pathlib.Path(__file__).parent.parent / "docs" / "pro-tools"
-PRO_TOOLS = [
-    dict(id="nemukaba", name="Nemukaba", line="AI ops helper for cloud teams",
+# ---------- Cloud & Security: business tools for AWS cloud and security teams ----------
+# A separate hub, kept apart from the Steam and Android games and apps: not in APPS, the nav, the home page, the apps
+# list or llms.txt; its only site-wide entry point is the "For business" footer link. Rules (owner, 2026-12-15): never
+# claim "certified", "FedRAMP", "compliant", "SOC 2", "audited" or "approved by any agency"; never name agencies or
+# competitors; say "helps meet" and "coming to AWS Marketplace". Clearwarden stays off the site until its legal review.
+CLOUD_DIR = pathlib.Path(__file__).parent.parent / "docs" / "cloud-security"
+CLOUD_TOOLS = [
+    dict(id="nemukaba", name="Nemukaba", line="AI ops helper for AWS cloud teams",
          icon='<img src="/img/nemukaba/nemukaba-icon-256.webp" srcset="/img/nemukaba/nemukaba-icon-512.webp 2x" width="88" height="88" alt="" loading="lazy" decoding="async">',
-         intro="When something breaks, Nemukaba gathers the alarms, logs, recent deploys and cloud changes, and explains in plain English what happened, why, and how to fix it.",
-         feats=["Works with AWS, Azure, Google Cloud, Kubernetes and GitLab",
+         intro="When an alarm fires, Nemukaba gathers the alarms, logs, recent deploys and cloud changes, and explains in plain English what happened, why, and how to fix it, in about a minute.",
+         feats=["Built for AWS: Amazon CloudWatch alarms, AWS CloudTrail and cost data, plus Kubernetes and GitLab",
                 "Security Watch flags risky changes like open ports, new admin rights and logging turned off",
                 "Every answer shows its evidence, and a person approves every fix",
-                "Engineer and IT manager views, with cost tracking, savings tips and printable reports",
+                "Cost tracking, spike alerts and ways to save on your AWS bill",
                 "Read-only access by default, with a tamper-evident audit log"],
          price="Free plan and a 14-day free trial. Planned pricing: Team $149/month, Business $499/month.",
-         links=[("/nemukaba", "About Nemukaba"), ("/nemukaba/trust", "Security and trust")]),
+         links=[("/nemukaba", "About Nemukaba"), ("/nemukaba/security", "Nemukaba security")]),
+]
+CLOUD_POINTS = [
+    ("Runs in your own environment", "Your AWS account, your servers or your own computers. Your data stays in your environment. It is never sent to KoolHippo."),
+    ("Read-only by default", "Our tools connect through IAM roles you create, never with your access keys, and ask for more only when you turn a feature on."),
+    ("A person decides", "Tools explain and suggest. Fixes are drafts a person approves, and nothing in your cloud changes on its own."),
+    ("Shows the evidence", "Every finding links to the CloudTrail event, deploy, log line or cost record behind it."),
 ]
 
 
-def pro_tools_pages():
+def cloud_security_pages():
     import md
-    title, body = md.convert((PRO_DIR / "pro-tools-security.md").read_text(encoding="utf-8"))
-    page("pro-tools-security.html", "KoolHippo Pro Tools Security",
-         "How KoolHippo Pro Tools, including Nemukaba, keep your data in your own environment.",
+    title, body = md.convert((CLOUD_DIR / "cloud-security-trust.md").read_text(encoding="utf-8"))
+    page("cloud-security-trust.html", "Cloud & Security Trust",
+         "How KoolHippo cloud and security tools, including Nemukaba, keep your data in your own environment.",
          f"""<section class="wrap narrow legal">
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> <span aria-hidden="true">/</span> <a href="/pro-tools">Pro Tools</a> <span aria-hidden="true">/</span> <span aria-current="page">Security</span></nav>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> <span aria-hidden="true">/</span> <a href="/cloud-security">Cloud &amp; Security</a> <span aria-hidden="true">/</span> <span aria-current="page">Trust</span></nav>
   <div class="legal-head"><img src="/img/apps/koolhippo-v3-256.webp" width="56" height="56" alt=""><h1>{title}</h1></div>
 {body}
-  <p class="meta">See also: <a href="/pro-tools">KoolHippo Pro Tools</a> &middot; <a href="/nemukaba/trust">Nemukaba Security and Trust</a> &middot; Questions: <a href="mailto:{CONTACT}">{CONTACT}</a></p>
-</section>""", nav_current="", canon_path="/pro-tools/security")
+  <p class="meta">See also: <a href="/cloud-security">Cloud &amp; Security</a> &middot; <a href="/nemukaba/security">Nemukaba security</a> &middot; Questions: <a href="mailto:{CONTACT}">{CONTACT}</a></p>
+</section>""", nav_current="", canon_path="/cloud-security/trust")
     cards = ""
-    for t in PRO_TOOLS:
+    for t in CLOUD_TOOLS:
         feats = "".join(f"<li>{f}</li>" for f in t["feats"])
         links = "".join(f'<a class="btn{" ghost" if i else ""}" href="{u}">{l}</a>' for i, (u, l) in enumerate(t["links"]))
-        head = f'<div class="app-hero">{t["icon"]}<div>'
         cards += f"""  <section class="card" id="{t['id']}" aria-labelledby="{t['id']}-h">
-    {head}<h2 id="{t['id']}-h">{t['name']}</h2><p class="tagline">{t['line']}</p>
-      <p class="tags"><span class="pill soon">Coming soon</span></p></div></div>
+    <div class="app-hero">{t['icon']}<div><h2 id="{t['id']}-h">{t['name']}</h2><p class="tagline">{t['line']}</p>
+      <p class="tags"><span class="pill soon">Coming soon</span><span class="pill">Coming to AWS Marketplace</span></p></div></div>
     <p>{t['intro']}</p>
     <ul class="ticks">{feats}</ul>
     <p><strong>Price:</strong> {t['price']}</p>
     <p class="cta">{links}</p>
   </section>
 """
-    desc = "KoolHippo Pro Tools: secure software that runs in your own environment. Nemukaba helps cloud teams understand alarms, security changes and costs. Your data never comes to us."
-    page("pro-tools.html", "KoolHippo Pro Tools", desc, f"""<section class="wrap app-page">
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> <span aria-hidden="true">/</span> <span aria-current="page">Pro Tools</span></nav>
+    points = "".join(f"<li><strong>{h}.</strong> {t}</li>" for h, t in CLOUD_POINTS)
+    desc = "KoolHippo Cloud & Security: tools for AWS cloud and security teams that run in your own environment. Nemukaba explains AWS alarms, security changes and costs. Your data is never sent to KoolHippo."
+    page("cloud-security.html", "Cloud & Security for AWS teams", desc, f"""<section class="wrap app-page">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> <span aria-hidden="true">/</span> <span aria-current="page">Cloud &amp; Security</span></nav>
   <header class="app-hero">
     <img src="/img/apps/koolhippo-v3-512.webp" width="128" height="128" alt="" fetchpriority="high">
     <div>
-      <h1>KoolHippo Pro Tools</h1>
-      <p class="tagline">Secure software that runs in your own environment. Your data never comes to us.</p>
+      <h1>Cloud &amp; Security</h1>
+      <p class="tagline">Tools for AWS cloud and security teams. They run in your own environment, and your data is never sent to KoolHippo.</p>
+      <p class="tags"><span class="pill">For businesses</span><span class="pill">AWS</span><span class="pill">Security</span></p>
     </div>
   </header>
-{cards}  <section class="support card" id="security" aria-labelledby="sec-h">
-    <h2 id="sec-h">Security</h2>
-    <p>Every Pro Tool runs where you install it, uses the least access it needs, and lets a person make the final call. Nothing you process is sent to KoolHippo.</p>
-    <p class="cta"><a class="btn" href="/pro-tools/security">Pro Tools security</a><a class="btn ghost" href="mailto:{CONTACT}?subject=Pro%20Tools%20security%20packet">Ask for the security packet</a></p>
+  <div class="app-body">
+    <p>This is the business side of KoolHippo LLC: software for the people who keep AWS running and secure. It is separate from our games and creative apps, which you can find on the <a href="/apps.html">Apps page</a>.</p>
+    <h2>How we build cloud and security tools</h2>
+    <ul class="ticks">{points}</ul>
+  </div>
+  <h2 class="more-h">Products</h2>
+{cards}  <section class="support card" id="trust" aria-labelledby="trust-h">
+    <h2 id="trust-h">Trust and security</h2>
+    <p>Buying for a team? See how our tools handle access, data and AI, or ask for our security packet with architecture, data flow and permission details.</p>
+    <p class="cta"><a class="btn" href="/cloud-security/trust">How we keep you safe</a><a class="btn ghost" href="mailto:{CONTACT}?subject=Cloud%20%26%20Security%20packet">Ask for the security packet</a></p>
   </section>
   <p class="note">KoolHippo LLC &middot; Huntsville, Alabama &middot; <a href="mailto:{CONTACT}">{CONTACT}</a></p>
-  <p class="note">Pro Tools are in development and not on sale yet. Features and prices may change before release. Pro Tools help you meet your own security requirements; your organization decides whether they fit its rules. Nemukaba is a trademark of KoolHippo LLC. AWS is a trademark of Amazon.com, Inc. or its affiliates; Azure, Google Cloud, Kubernetes and GitLab are trademarks of their owners. KoolHippo LLC is not affiliated with or endorsed by these companies.</p>
+  <p class="note">These tools are in development and not on sale yet. Features and prices may change before release. They help you meet your own security requirements; your organization decides whether they fit its rules. Nemukaba is a trademark of KoolHippo LLC. AWS, Amazon CloudWatch and AWS CloudTrail are trademarks of Amazon.com, Inc. or its affiliates; Kubernetes and GitLab are trademarks of their owners. KoolHippo LLC is not affiliated with or endorsed by these companies.</p>
 </section>""", nav_current="")
 
 
@@ -994,7 +1010,7 @@ def build():
     open_source_page()
     legal_made = legal_pages()
     nemu_made = nemukaba_pages()
-    pro_tools_pages()
+    cloud_security_pages()
 
     SUPPORT_ROWS = "".join(
         f'<li>{icon(a["id"], 40)}<a class="support-name" href="/{a["id"]}.html#support">{a["name"]}</a>'

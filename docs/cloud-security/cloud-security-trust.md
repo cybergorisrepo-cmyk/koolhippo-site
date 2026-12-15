@@ -1,13 +1,13 @@
-# KoolHippo Pro Tools Security
+# Cloud & Security: How We Keep You Safe
 
-**Updated:** December 15, 2026 · **Products:** Nemukaba and future KoolHippo Pro Tools ·
+**Updated:** December 15, 2026 · **Products:** Nemukaba and future KoolHippo cloud and security tools ·
 **Publisher:** KoolHippo LLC, Huntsville, Alabama · **Security contact:** koolhippollc@gmail.com
 
-KoolHippo Pro Tools are not released yet. This page describes how they are designed, and we will update it before launch.
+Our cloud and security tools are not released yet. This page describes how they are designed, and we will update it before launch.
 
 ## Our promise: your data never comes to us
-- Every Pro Tool runs in your own environment: your own cloud account, your own servers, or your own computers.
-- Your logs, alerts, costs and other data are never sent to KoolHippo LLC. There is no telemetry and no tracking.
+- Every cloud and security tool runs in your own environment: your own cloud account, your own servers, or your own computers.
+- Your data stays in your environment. It is never sent to KoolHippo. There is no telemetry and no tracking.
 - Anything that leaves your environment goes only where you send it, after you turn that feature on.
 
 ## Built the same way, every product
@@ -22,7 +22,7 @@ An AI ops helper for cloud teams, offered through AWS Marketplace.
 - Connects to your cloud with read-only access by default, through roles you create, never with your access keys.
 - Optional AI is off by default; secrets and personal data are masked before any AI call.
 - A tamper-evident, hash-chained audit log records every sign-in, AI answer, fix draft and report.
-- Full details: [Nemukaba Security and Trust](/nemukaba/trust).
+- Full details: [Nemukaba Security](/nemukaba/security).
 
 ## Your rules come first
 We describe how our tools help you meet your security requirements. Each organization decides whether a

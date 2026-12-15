@@ -183,15 +183,15 @@
   to = "/nemukaba-security.html"
   status = 200
   force = true
-# KoolHippo Pro Tools shared security page.
+# Cloud & Security trust page.
 [[redirects]]
-  from = "/pro-tools/security"
-  to = "/pro-tools-security.html"
+  from = "/cloud-security/trust"
+  to = "/cloud-security-trust.html"
   status = 200
   force = true
 [[redirects]]
-  from = "/pro-tools/security/"
-  to = "/pro-tools-security.html"
+  from = "/cloud-security/trust/"
+  to = "/cloud-security-trust.html"
   status = 200
   force = true
 [[redirects]]
