@@ -625,8 +625,8 @@ NEMU_FEATS = [
     ("Views for engineers and managers", "Engineers get full evidence, timelines and logs. IT managers get impact, cost, trends and printable reports, without raw logs."),
 ]
 NEMU_SHOTS = [
-    ("incident", "A Nemukaba incident card: the likely cause is a deploy 11 minutes before the alarm, 97 percent sure, with a suggested fix and a Security Watch panel"),
-    ("costs", "The Nemukaba cost screen with total spend, cost spikes and a Ways to save list of idle and oversized resources with monthly savings"),
+    ("incident", "A Nemukaba incident card: the likely cause is a deploy 12 minutes before the alarm, 97 percent sure, with a suggested fix, a Draft fix button and a Security Watch panel"),
+    ("costs", "The Nemukaba cost screen showing savings so far and a Ways to save list of idle and oversized resources with monthly savings"),
     ("security", "Nemukaba Security Watch listing risky changes such as root account use, audit logging turned off and SSH opened to the internet"),
     ("learning", "The Nemukaba Learning page showing recurring problems and how services connect to kinds of cause"),
 ]
@@ -659,7 +659,7 @@ def nemukaba_pages():
 </section>""", nav_current="", canon_path=f"/nemukaba/{kind}")
         made.append(f"nemukaba/{kind}")
     feats = "".join(f"<li><strong>{h}.</strong> {t}</li>" for h, t in NEMU_FEATS)
-    shots = "".join(f'  <figure class="shot"><img src="/img/nemukaba/nemukaba-{n}-v1.webp" width="1280" height="800" loading="lazy" decoding="async" alt="{alt}"></figure>\n'
+    shots = "".join(f'  <figure class="shot"><img src="/img/nemukaba/nemukaba-{n}-v2.webp" width="1280" height="800" loading="lazy" decoding="async" alt="{alt}"></figure>\n'
                     for n, alt in NEMU_SHOTS)
     desc = "Nemukaba by KoolHippo LLC explains cloud alarms with the deploys, AWS CloudTrail changes, logs and costs around them, and finds ways to save. Runs in your own environment. Coming soon to AWS Marketplace."
     # TODO: add a Nemukaba share card (og=) and swap in final screenshots before launch.
