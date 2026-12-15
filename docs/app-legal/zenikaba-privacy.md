@@ -3,7 +3,7 @@
 **Effective date:** December 12, 2026
 **App:** Zenikaba (Android)
 **Publisher and data controller:** KoolHippo LLC, an Alabama limited liability company
-**Contact:** koolhippollc@gmail.com
+**Contact:** support@koolhippo.com
 
 ## The short version
 
@@ -83,7 +83,7 @@ App lock for extra privacy. Backup and CSV files you export are not encrypted; k
 
 Because your records stay on your phone, you can see, correct, export (CSV/backup) and delete
 them yourself at any time in the app. For ad data, use the choices in section 2 or Google's tools.
-You can also contact us at koolhippollc@gmail.com with any privacy request, including requests
+You can also contact us at support@koolhippo.com with any privacy request, including requests
 under state privacy laws (for example California, or Alabama's privacy law from May 1, 2027).
 We respond within 45 days.
 
@@ -94,4 +94,4 @@ show a notice in the app.
 
 ## 9. Contact
 
-KoolHippo LLC · koolhippollc@gmail.com
+KoolHippo LLC · support@koolhippo.com

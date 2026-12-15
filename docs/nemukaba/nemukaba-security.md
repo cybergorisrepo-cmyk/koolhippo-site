@@ -1,7 +1,7 @@
 # Nemukaba Security
 
 **Updated:** December 15, 2026 · **Product:** Nemukaba, offered through AWS Marketplace ·
-**Publisher:** KoolHippo LLC, Alabama, USA · **Security contact:** koolhippollc@gmail.com
+**Publisher:** KoolHippo LLC, Alabama, USA · **Security contact:** security@koolhippo.com
 
 Nemukaba is not released yet. This page describes how it is designed, and we will update it before launch.
 
@@ -36,6 +36,6 @@ Nemukaba is not released yet. This page describes how it is designed, and we wil
 - Database connections use TLS.
 
 ## Reporting a vulnerability
-Please email **koolhippollc@gmail.com** with "Nemukaba Security" in the subject line. Don't post security problems in
+Please email **security@koolhippo.com** with "Nemukaba Security" in the subject line. Don't post security problems in
 public. We aim to reply within a few business days and will tell you when a fix is ready. Please never send passwords,
 access keys or tokens by email. A security packet for buyers is available on request.

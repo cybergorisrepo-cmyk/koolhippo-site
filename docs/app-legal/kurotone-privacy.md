@@ -1,7 +1,7 @@
 # Kurotone Privacy Policy
 
 **Effective:** December 9, 2026 · **Publisher:** KoolHippo LLC, Alabama, USA ·
-**Contact:** koolhippollc@gmail.com · **Applies to:** Kurotone for Android (package `com.cybergoris.kurotone`)
+**Contact:** support@koolhippo.com · **Applies to:** Kurotone for Android (package `com.cybergoris.kurotone`)
 
 Kurotone is made and published by KoolHippo LLC ("we", "us"). This policy explains what the app does with your information. The short version is that **Kurotone does not collect, store on any server, share, or sell any personal data.**
 
@@ -46,4 +46,4 @@ If this policy changes, the new version will be posted at this same address with
 
 ## Contact
 
-Questions: KoolHippo LLC, koolhippollc@gmail.com
+Questions: KoolHippo LLC, support@koolhippo.com

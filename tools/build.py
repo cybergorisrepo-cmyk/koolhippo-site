@@ -3,7 +3,7 @@
 import sys, pathlib
 
 OUT = pathlib.Path(sys.argv[1])
-CONTACT = "koolhippollc@gmail.com"
+CONTACT = "support@koolhippo.com"
 DISCORD = "https://discord.gg/2upfzVVbz"  # permanent invite; koolhippo.com/discord redirects here (netlify.toml)
 UPDATED = "December 11, 2026"
 TERMS_UPDATED = "December 12, 2026"
@@ -516,7 +516,7 @@ SITE_FAQ = [
     ("Can I get KoolHippo apps yet?", "Not yet. All of our apps are in development. Store links for Steam and Google Play will appear on each app's page when it launches."),
     ("Do KoolHippo apps collect my data?", "Our apps are designed to keep your files and records on your device, and we do not sell personal data. Our PC apps have no ads. Our free Android apps show a small ad from Google AdMob, which may collect device information to show ads, and each one has its own privacy policy that explains it."),
     ("Do KoolHippo apps use AI?", "Some apps may offer optional AI features, such as Kirikaba's editing assistant. They are off unless you turn them on, and we disclose AI use on each store page."),
-    ("How do I contact KoolHippo?", "Email koolhippollc@gmail.com. We answer support, business and press questions ourselves."),
+    ("How do I contact KoolHippo?", "Email support@koolhippo.com. We answer support, business and press questions ourselves."),
     ("Does KoolHippo have a Discord server?", 'Yes! Join the KoolHippo Discord at <a href="/discord">koolhippo.com/discord</a> to chat with us, see early previews and share ideas for each app. It is free to join.'),
 ]
 
@@ -971,13 +971,19 @@ def build():
          """<section class="wrap narrow">
   <h1>About KoolHippo LLC</h1>
   <p class="lead">KoolHippo LLC is a small, independent software company organized in the State of Alabama and founded by Wesly Goris.</p>
-  <p>We make focused tools for creative people: apps for drawing, animating and playing that feel good to use and
-  don't get in the way. Our designs borrow from the cute, playful style of Japanese apps and games, which is why our
-  products have names like Kurotone and Kiramote.</p>
+  <p>We make cute, simple software that feels good to use and doesn't get in the way. Our designs borrow from the
+  playful style of Japanese apps and games, which is why our products have names like Kurotone and Kiramote.</p>
+  <h2>What we make</h2>
+  <ul class="ticks">
+    <li><strong>PC apps on Steam</strong> for creative people: drawing, emotes, music, video editing and a cozy desktop pet. See <a href="/apps.html">Apps</a>.</li>
+    <li><strong>Free Android apps on Google Play</strong> for everyday life: a coffee finder, an alarm clock, an expense tracker and a water reminder.</li>
+    <li><strong>Games on Roblox</strong>, made with the same cute, friendly style.</li>
+    <li><strong>Nemukaba</strong>, a cloud operations helper for businesses that explains AWS alarms. It is coming to AWS Marketplace, with Microsoft Azure and Google Cloud support planned. See <a href="/nemukaba">Nemukaba</a>.</li>
+  </ul>
   <h2>How we work</h2>
   <ul class="ticks">
     <li>We build and test our own software, and we keep our apps small and fast.</li>
-    <li>We plan to publish our apps under the KoolHippo LLC name on official stores such as Steam.</li>
+    <li>We plan to publish our apps under the KoolHippo LLC name on official stores such as Steam, Google Play, Roblox and AWS Marketplace.</li>
     <li>We follow each store's rules, including clear disclosure when any content was made with the help of AI tools.</li>
     <li>We answer support requests ourselves.</li>
     <li>We support the open-source community by sharing some of our software for free, with public source code. See <a href="/open-source.html">Open source</a>.</li>

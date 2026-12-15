@@ -1,6 +1,6 @@
 # Kohikaba Privacy Policy
 
-_Last updated: December 12, 2026. Publisher: KoolHippo LLC, Alabama, USA. Contact: koolhippollc@gmail.com_
+_Last updated: December 12, 2026. Publisher: KoolHippo LLC, Alabama, USA. Contact: support@koolhippo.com_
 
 Kohikaba helps you find coffee places. We built it to collect as little as possible.
 

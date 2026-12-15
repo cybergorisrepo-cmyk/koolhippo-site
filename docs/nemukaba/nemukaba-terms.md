@@ -1,7 +1,7 @@
 # Nemukaba Terms of Use (End User License Agreement)
 
 **Last updated:** 2026-12-15 (draft, pending one-time Alabama lawyer review before the first paid sale)
-**Publisher:** KoolHippo LLC, an Alabama limited liability company, USA ("KoolHippo", "we", "us") · koolhippollc@gmail.com
+**Publisher:** KoolHippo LLC, an Alabama limited liability company, USA ("KoolHippo", "we", "us") · support@koolhippo.com
 
 This agreement ("EULA") is between KoolHippo LLC and the company or organization that installs, buys or uses
 NEMUKABA ("Customer", "you"). It covers the NEMUKABA software, container images, desktop apps, templates and updates
@@ -45,7 +45,7 @@ order states and can be cancelled there. Taxes are handled by the marketplace or
 the marketplace's policy or your order.
 
 ## 6. Support and updates
-We provide support by email (koolhippollc@gmail.com) on business days, best effort unless your order says otherwise. We may
+We provide support by email (support@koolhippo.com) on business days, best effort unless your order says otherwise. We may
 release updates and security fixes; please install them.
 
 ## 7. Confidentiality and feedback
@@ -95,4 +95,4 @@ FAR 12.212 / DFARS 227.7202).
 
 ## 15. Changes
 We may update this EULA for future versions and will show the change before it applies to you. Questions:
-**koolhippollc@gmail.com**.
+**support@koolhippo.com**.
