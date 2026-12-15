@@ -625,21 +625,21 @@ NEMU_FEATS = [
     ("Views for engineers and managers", "Engineers get full evidence, timelines and logs. IT managers get impact, cost, trends and printable reports, without raw logs."),
 ]
 NEMU_SHOTS = [
-    ("incident", "A Nemukaba incident card: the likely cause is a deploy 12 minutes before the alarm, 97 percent sure, with a suggested fix, a Draft fix button and a Security Watch panel"),
-    ("costs", "The Nemukaba cost screen showing savings so far and a Ways to save list of idle and oversized resources with monthly savings"),
-    ("security", "Nemukaba Security Watch listing risky changes such as root account use, audit logging turned off and SSH opened to the internet"),
-    ("learning", "The Nemukaba Learning page showing recurring problems and how services connect to kinds of cause"),
+    ("incident", 1280, 800, "A Nemukaba incident card: the most likely cause is a Kubernetes rollout 11 minutes before the alarm, 97 percent sure, with a suggested fix and a Security Watch panel"),
+    ("not-sure", 1280, 889, "Nemukaba saying Not sure yet when the evidence is weak, with a list of what to check next"),
+    ("security", 1280, 800, "Nemukaba Security Watch listing risky changes found in CloudTrail"),
+    ("costs", 1280, 800, "The Nemukaba manager cost view showing where cloud money goes"),
 ]
 NEMU_FAQ = [
     ("What is Nemukaba?", "Nemukaba is a tool for engineering and IT teams that explains cloud alarms. It puts the related deploys, AWS CloudTrail changes, logs, security warnings and cost data next to each alarm, so your team can see what most likely went wrong and how to fix it."),
-    ("Where can I get Nemukaba?", "Nemukaba will be available through AWS Marketplace, so it is billed through your AWS account. It is not released yet."),
-    ("Where does Nemukaba run?", "In your own environment: your own AWS account, your own server with Docker or Kubernetes, or a Windows or Linux PC. Your data stays in your own environment and is never sent to KoolHippo. Alerts go only where you send them."),
-    ("What can it connect to?", "AWS first, with Amazon CloudWatch alarms and AWS CloudTrail. It also works with Kubernetes (EKS, AKS, GKE and others), GitLab, and alerts from tools such as Prometheus Alertmanager, Grafana and Datadog. Microsoft Azure, Google Cloud and DigitalOcean are in preview."),
+    ("Where can I get Nemukaba?", "Nemukaba is coming to AWS Marketplace. It is not released yet, and we are not taking orders."),
+    ("Where does Nemukaba run?", "In your own environment: your own AWS account, your own server with Docker or Kubernetes, or a Windows or Linux PC. Your data stays in your environment. It is never sent to KoolHippo. Alerts go only where you send them."),
+    ("What can it connect to?", "AWS first, with Amazon CloudWatch alarms and AWS CloudTrail. It also works with Kubernetes (EKS, AKS, GKE and others), GitLab, and alerts from tools such as Prometheus Alertmanager and Grafana. Microsoft Azure and Google Cloud are in preview, and it also reads DigitalOcean and Oracle Cloud costs. It runs on Docker, Linux and Windows."),
     ("What access does Nemukaba need?", "Read-only access to your cloud, through an AWS IAM role, so it never needs your access keys. GitLab connects with a token you create. Read-only by default. Allow merge requests only if you want drafted fixes, and a person always approves them."),
-    ("How much does Nemukaba cost?", "There is a Free plan for 1 cloud account and 3 people. Team is $149 a month and Business is $499 a month. Prices may change before release."),
+    ("How much does Nemukaba cost?", "Planned pricing: a Free plan for 1 cloud account and 3 people, Team at $149 a month and Business at $499 a month. We are not taking payments yet, and prices may change before launch."),
     ("Is there a free trial?", "Yes. Every install can start one 14-day Business trial, with no card and no sign-up. When it ends, Nemukaba goes back to the Free plan and keeps all your data."),
-    ("Does Nemukaba use AI?", "Only if you turn it on. AI is off by default, and the built-in rules engine explains alarms without it. If you turn it on, it uses Claude on Amazon Bedrock or the Anthropic API, and secrets and personal data are masked before anything is sent."),
-    ("Does Nemukaba sell or share my data?", "No. KoolHippo never receives your logs, alerts or costs, and Nemukaba has no ads, trackers or telemetry. See the Nemukaba Privacy Policy for details."),
+    ("Does Nemukaba use AI?", "Only if you turn it on. AI is off by default, and the built-in rules engine explains alarms without it. If you turn on AI, incident details go to the AI service you choose (Amazon Bedrock or Anthropic) under your own account, with secrets and personal data masked first."),
+    ("Does Nemukaba sell or share my data?", "No. Your data stays in your environment. It is never sent to KoolHippo. Nemukaba has no ads, trackers or telemetry. See the Nemukaba Privacy Policy for details."),
     ("How do I get help?", f"Email {CONTACT}. A real person at KoolHippo LLC answers, usually within two business days."),
 ]
 
@@ -659,8 +659,10 @@ def nemukaba_pages():
 </section>""", nav_current="", canon_path=f"/nemukaba/{kind}")
         made.append(f"nemukaba/{kind}")
     feats = "".join(f"<li><strong>{h}.</strong> {t}</li>" for h, t in NEMU_FEATS)
-    shots = "".join(f'  <figure class="shot"><img src="/img/nemukaba/nemukaba-{n}-v2.webp" width="1280" height="800" loading="lazy" decoding="async" alt="{alt}"></figure>\n'
-                    for n, alt in NEMU_SHOTS)
+    shots = "".join(f'  <figure class="shot"><img src="/img/nemukaba/nemukaba-{n}-v3.webp" width="{w}" height="{h}" loading="lazy" decoding="async" alt="{alt}"></figure>\n'
+                    for n, w, h, alt in NEMU_SHOTS)
+    shots += ('  <div class="phones"><figure class="phone"><img src="/img/nemukaba/nemukaba-phone-v3.webp" width="540" height="919" loading="lazy" decoding="async" '
+              'alt="The Nemukaba manager view on a phone"></figure></div>\n')
     desc = "Nemukaba by KoolHippo LLC explains cloud alarms with the deploys, AWS CloudTrail changes, logs and costs around them, and finds ways to save. Runs in your own environment. Coming soon to AWS Marketplace."
     # TODO: add a Nemukaba share card (og=) and swap in final screenshots before launch.
     ld_app = {"@type": "SoftwareApplication", "name": "Nemukaba", "applicationCategory": "DeveloperApplication",
@@ -672,30 +674,38 @@ def nemukaba_pages():
     <div>
       <h1>Nemukaba</h1>
       <p class="tagline">The sleepy hippo that keeps watch, so your team can sleep. Cloud alarms, explained.</p>
-      <p class="tags"><span class="pill soon">Coming soon</span><span class="pill">AWS Marketplace</span><span class="pill">For DevOps, SRE and IT teams</span></p>
+      <p class="tags"><span class="pill soon">Coming soon</span><span class="pill">Coming to AWS Marketplace</span><span class="pill">For DevOps, SRE and IT teams</span></p>
       <p class="note">Part of <a href="/pro-tools">KoolHippo Pro Tools</a>.</p>
     </div>
   </header>
   <div class="app-body">
     <p>An alarm at 3 a.m. tells you something is wrong, but not why. Nemukaba connects each alarm to what changed around it: the deploys that just shipped, the AWS CloudTrail activity in your account, the logs and the cost. Your on-call team gets one clear explanation with the evidence attached, instead of digging through five consoles.</p>
-    <p>Nemukaba runs in your own environment. Your data stays there and is never sent to KoolHippo. Alerts go only where you send them.</p>
+    <p><strong>Know why it broke in about a minute, not an hour.</strong> Nemukaba starts investigating as soon as an alarm fires. When the evidence is weak, it honestly says \u201cNot sure yet\u201d and lists what to check next, instead of guessing.</p>
+    <p>Your data stays in your environment. It is never sent to KoolHippo. Read-only access: Nemukaba never changes your cloud, and fixes are drafts a person approves.</p>
     <p><strong>Made for:</strong> DevOps, SRE, platform and security engineers, and the IT managers who need the big picture.</p>
     <h2>What Nemukaba does</h2>
     <ul class="ticks">{feats}</ul>
     <h2>How it works</h2>
     <ol>
-      <li>Subscribe to Nemukaba on AWS Marketplace.</li>
+      <li>Install Nemukaba in your own environment: Docker, Linux, Windows or your AWS account. It is coming to AWS Marketplace.</li>
       <li>Run the one-click setup in your own AWS account. It shows what it will create and waits for your approval. It connects with a read-only role, so it never needs your access keys.</li>
       <li>Connect GitLab and your alert tools, and choose where alerts go: Slack, Microsoft Teams or email.</li>
       <li>When an alarm fires, open its Nemukaba card to see the likely cause, the evidence and a suggested fix. Check the cost screen for spikes and ways to save.</li>
     </ol>
-    <h2>Plans</h2>
+    <h2>Proof, not promises</h2>
+    <ul class="ticks">
+      <li>Flagged 39 out of 39 public CloudTrail attack recordings in our backtest, using the open splunk/attack_data dataset.</li>
+      <li>Solves 12 out of 12 built-in practice incidents, including one where the right answer is \u201cnot sure yet.\u201d</li>
+      <li>155 automated tests on SQLite, PostgreSQL and Oracle, plus fuzz testing with thousands of random inputs and abuse tests on every page.</li>
+      <li>Release images are signed with Sigstore and ship with a software bill of materials (SBOM).</li>
+    </ul>
+    <h2>Planned pricing</h2>
     <ul class="ticks">
       <li><strong>Free.</strong> 1 cloud account, 3 people, 30 days of history. Explanations from the built-in rules.</li>
       <li><strong>Team, $149 a month.</strong> 5 cloud accounts, 15 people, 1 year of history, AI explanations.</li>
       <li><strong>Business, $499 a month.</strong> Unlimited cloud accounts and people, 2 years of history, AI explanations and single sign-on.</li>
     </ul>
-    <p><strong>14-day free trial</strong> of Business, with no card and no sign-up. Plan limits only stop adding more; they never delete your data or stop your alarms.</p>
+    <p><strong>14-day free trial</strong> of Business: one click, no card, no sign-up. Afterwards it goes back to Free and keeps your data. Enterprise plans will come later. Not on sale yet: prices may change before launch.</p>
   </div>
 {shots}  <p class="shot-note">Screens from Nemukaba in development, using its built-in practice data. They may change before release.</p>
   {faq_html(NEMU_FAQ, 'faq-h')}
@@ -706,7 +716,7 @@ def nemukaba_pages():
     <ul class="ticks"><li>Found a security problem? Email us with "Nemukaba Security" in the subject. See <a href="/nemukaba/security">how Nemukaba keeps your account safe</a>.</li><li>Tell us the Nemukaba version, where it runs (AWS, Docker, Kubernetes or PC), the alarm name and what you expected to see.</li><li>Please never send passwords, access keys or tokens by email.</li></ul>
     <p class="support-links"><a href="/nemukaba/privacy">Nemukaba Privacy Policy</a><a href="/nemukaba/terms">Nemukaba Terms of Use</a><a href="/nemukaba/security">Nemukaba Security</a><a href="/contact.html#accessibility">Accessibility</a></p>
   </section>
-  <p class="note">Nemukaba is in development and not on sale yet. Features may change before release. Nemukaba is a trademark of KoolHippo LLC. AWS, Amazon Web Services, Amazon CloudWatch, AWS CloudTrail and Amazon Bedrock are trademarks of Amazon.com, Inc. or its affiliates. GitLab, Kubernetes, Microsoft Azure, Microsoft Teams, Google Cloud, DigitalOcean, Slack, Grafana, Datadog, Prometheus, Claude and Anthropic are trademarks of their owners. KoolHippo LLC is not affiliated with or endorsed by these companies.</p>
+  <p class="note">Nemukaba is made by KoolHippo LLC. It is in development and not on sale yet. Features may change before release. Nemukaba is a trademark of KoolHippo LLC. AWS, Amazon Web Services, Amazon CloudWatch, AWS CloudTrail and Amazon Bedrock are trademarks of Amazon.com, Inc. or its affiliates. GitLab, Kubernetes, Microsoft Azure, Microsoft Teams, Google Cloud, DigitalOcean, Slack, Grafana, Prometheus, Oracle, Claude and Anthropic are trademarks of their owners. KoolHippo LLC is not affiliated with or endorsed by these companies.</p>
 </section>""", extra_ld=[ld_app, faq_ld(NEMU_FAQ)], nav_current="")
     return made
 
@@ -723,7 +733,7 @@ PRO_TOOLS = [
                 "Every answer shows its evidence, and a person approves every fix",
                 "Engineer and IT manager views, with cost tracking, savings tips and printable reports",
                 "Read-only access by default, with a tamper-evident audit log"],
-         price="Free plan and a 14-day free trial. Team $149/month, Business $499/month.",
+         price="Free plan and a 14-day free trial. Planned pricing: Team $149/month, Business $499/month.",
          links=[("/nemukaba", "About Nemukaba"), ("/nemukaba/trust", "Security and trust")]),
 ]
 
