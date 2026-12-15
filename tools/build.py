@@ -3,7 +3,7 @@
 import sys, pathlib
 
 OUT = pathlib.Path(sys.argv[1])
-CONTACT = "koolhippollc@gmail.com"
+CONTACT = "support@koolhippo.com"
 DISCORD = "https://discord.gg/2upfzVVbz"  # permanent invite; koolhippo.com/discord redirects here (netlify.toml)
 UPDATED = "December 11, 2026"
 TERMS_UPDATED = "December 12, 2026"
@@ -516,7 +516,7 @@ SITE_FAQ = [
     ("Can I get KoolHippo apps yet?", "Not yet. All of our apps are in development. Store links for Steam and Google Play will appear on each app's page when it launches."),
     ("Do KoolHippo apps collect my data?", "Our apps are designed to keep your files and records on your device, and we do not sell personal data. Our PC apps have no ads. Our free Android apps show a small ad from Google AdMob, which may collect device information to show ads, and each one has its own privacy policy that explains it."),
     ("Do KoolHippo apps use AI?", "Some apps may offer optional AI features, such as Kirikaba's editing assistant. They are off unless you turn them on, and we disclose AI use on each store page."),
-    ("How do I contact KoolHippo?", "Email koolhippollc@gmail.com. We answer support, business and press questions ourselves."),
+    ("How do I contact KoolHippo?", "Email support@koolhippo.com. We answer support, business and press questions ourselves."),
     ("Does KoolHippo have a Discord server?", 'Yes! Join the KoolHippo Discord at <a href="/discord">koolhippo.com/discord</a> to chat with us, see early previews and share ideas for each app. It is free to join.'),
 ]
 

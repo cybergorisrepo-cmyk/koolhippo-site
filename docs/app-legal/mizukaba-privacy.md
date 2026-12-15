@@ -1,7 +1,7 @@
 # Mizukaba Privacy Policy
 
 **Effective:** December 12, 2026 · **App:** Mizukaba (Android) · **Publisher:** KoolHippo LLC, Alabama, USA ·
-**Contact:** koolhippollc@gmail.com
+**Contact:** support@koolhippo.com
 
 Mizukaba is a friendly water-drinking reminder. We built it so your drinking history stays with you.
 

@@ -18,4 +18,4 @@ These terms are between you and **KoolHippo LLC** (Alabama, USA), publisher of M
    amount you paid for the app in the last 12 months.
 7. **Law.** These terms are governed by the laws of the State of Alabama and applicable US federal law,
    except where your local consumer law gives you rights that can't be waived.
-8. **Contact.** koolhippollc@gmail.com
+8. **Contact.** support@koolhippo.com

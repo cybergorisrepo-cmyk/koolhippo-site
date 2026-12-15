@@ -2,7 +2,7 @@
 
 **Effective date:** December 12, 2026
 **Provider:** KoolHippo LLC, an Alabama limited liability company ("KoolHippo", "we")
-**Contact:** koolhippollc@gmail.com
+**Contact:** support@koolhippo.com
 
 By installing or using Zenikaba you agree to these terms. If you don't agree, please don't use the app.
 
@@ -66,4 +66,4 @@ the laws of where you live.
 
 ## 10. Contact
 
-KoolHippo LLC · koolhippollc@gmail.com
+KoolHippo LLC · support@koolhippo.com

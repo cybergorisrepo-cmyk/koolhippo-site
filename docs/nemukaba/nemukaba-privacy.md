@@ -1,6 +1,6 @@
 # Nemukaba Privacy Policy
 
-**Last updated:** 2026-12-15 · **Publisher:** KoolHippo LLC, Alabama, USA · koolhippollc@gmail.com
+**Last updated:** 2026-12-15 · **Publisher:** KoolHippo LLC, Alabama, USA · support@koolhippo.com
 
 Nemukaba is not released yet. We will update this policy and its date before launch if anything changes.
 
@@ -31,7 +31,7 @@ DigitalOcean, Kubernetes, GitLab. It sends to the services you turn on: Slack, M
 Amazon Bedrock or Anthropic. Each of those handles data under your agreement with it.
 
 ## 3. Support email
-If you email koolhippollc@gmail.com, we use your message only to help you and improve NEMUKABA. We keep support emails
+If you email support@koolhippo.com, we use your message only to help you and improve NEMUKABA. We keep support emails
 for **up to 2 years**, or delete them sooner if you ask. Please do not send secrets or raw logs; if you must share a log,
 remove secrets first.
 
@@ -49,4 +49,4 @@ See the [Nemukaba Security page](/nemukaba/security). If we ever learn of a brea
 and the authorities as the law requires (for Alabama, within 45 days).
 
 ## 7. Changes
-We will update the date above and note changes in the release notes. Contact: koolhippollc@gmail.com
+We will update the date above and note changes in the release notes. Contact: support@koolhippo.com

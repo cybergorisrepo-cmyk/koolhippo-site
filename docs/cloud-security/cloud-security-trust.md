@@ -1,7 +1,7 @@
 # Cloud & Security: How We Keep You Safe
 
 **Updated:** December 15, 2026 · **Products:** Nemukaba and future KoolHippo cloud and security tools ·
-**Publisher:** KoolHippo LLC, Huntsville, Alabama · **Security contact:** koolhippollc@gmail.com
+**Publisher:** KoolHippo LLC, Huntsville, Alabama · **Security contact:** security@koolhippo.com
 
 Our cloud and security tools are not released yet. This page describes how they are designed, and we will update it before launch.
 
@@ -29,9 +29,9 @@ We describe how our tools help you meet your security requirements. Each organiz
 tool fits its own rules and policies, and how to use it.
 
 ## Security information for buyers
-We can share a security packet with architecture, data flow and permission details. Email koolhippollc@gmail.com.
+We can share a security packet with architecture, data flow and permission details. Email support@koolhippo.com.
 
 ## Reporting a vulnerability
-Please email **koolhippollc@gmail.com** with "Security" and the product name in the subject line. Don't post security
+Please email **security@koolhippo.com** with "Security" and the product name in the subject line. Don't post security
 problems in public. We aim to reply within a few business days and will tell you when a fix is ready. Please never send
 passwords, access keys or tokens by email.
