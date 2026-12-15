@@ -736,7 +736,7 @@ def nemukaba_pages():
 # A separate hub, kept apart from the Steam and Android games and apps: not in APPS, the nav, the home page, the apps
 # list or llms.txt; its only site-wide entry point is the "For business" footer link. Rules (owner, 2026-12-15): never
 # claim "certified", "FedRAMP", "compliant", "SOC 2", "audited" or "approved by any agency"; never name agencies or
-# competitors; say "helps meet" and "coming to AWS Marketplace". Clearwarden stays off the site until its legal review.
+# competitors; say "helps meet" and "coming to AWS Marketplace". Other tools stay off the site until their legal review.
 CLOUD_DIR = pathlib.Path(__file__).parent.parent / "docs" / "cloud-security"
 CLOUD_TOOLS = [
     dict(id="nemukaba", name="Nemukaba", line="AI ops helper for AWS cloud teams",
