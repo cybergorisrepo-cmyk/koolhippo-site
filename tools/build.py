@@ -656,7 +656,7 @@ NEMU_FAQ = [
     ("Where does Nemukaba run?", "In your own environment: your own AWS account, your own server with Docker or Kubernetes, or a Windows or Linux PC. Your data stays in your environment. It is never sent to KoolHippo. Alerts go only where you send them."),
     ("What can it connect to?", "AWS first, with Amazon CloudWatch alarms and AWS CloudTrail. It also works with Kubernetes (EKS, AKS, GKE and others), GitLab, and alerts from tools such as Prometheus Alertmanager and Grafana. Microsoft Azure and Google Cloud are in preview, and it also reads DigitalOcean and Oracle Cloud costs. It runs on Docker, Linux and Windows."),
     ("What access does Nemukaba need?", "Read-only access to your cloud, through an AWS IAM role, so it never needs your access keys. GitLab connects with a token you create. Read-only by default. Allow merge requests only if you want drafted fixes, and a person always approves them."),
-    ("How much does Nemukaba cost?", "Planned pricing: a Free plan for 1 cloud account and 3 people, Team at $149 a month and Business at $499 a month. We are not taking payments yet, and prices may change before launch."),
+    ("How much does Nemukaba cost?", "We will share pricing at launch. There will be monthly plans for small teams and larger companies, and a 14-day free trial. Email us if you want to know more before then."),
     ("Is there a free trial?", "Yes. Every install can start one 14-day Business trial, with no card and no sign-up. When it ends, Nemukaba goes back to the Free plan and keeps all your data."),
     ("Does Nemukaba use AI?", "Only if you turn it on. AI is off by default, and the built-in rules engine explains alarms without it. If you turn on AI, incident details go to the AI service you choose (Amazon Bedrock or Anthropic) under your own account, with secrets and personal data masked first."),
     ("Does Nemukaba sell or share my data?", "No. Your data stays in your environment. It is never sent to KoolHippo. Nemukaba has no ads, trackers or telemetry. See the Nemukaba Privacy Policy for details."),
@@ -719,13 +719,8 @@ def nemukaba_pages():
       <li>155 automated tests on SQLite, PostgreSQL and Oracle, plus fuzz testing with thousands of random inputs and abuse tests on every page.</li>
       <li>Release images are signed with Sigstore and ship with a software bill of materials (SBOM).</li>
     </ul>
-    <h2>Planned pricing</h2>
-    <ul class="ticks">
-      <li><strong>Free.</strong> 1 cloud account, 3 people, 30 days of history. Explanations from the built-in rules.</li>
-      <li><strong>Team, $149 a month.</strong> 5 cloud accounts, 15 people, 1 year of history, AI explanations.</li>
-      <li><strong>Business, $499 a month.</strong> Unlimited cloud accounts and people, 2 years of history, AI explanations and single sign-on.</li>
-    </ul>
-    <p><strong>14-day free trial</strong> of Business: one click, no card, no sign-up. Afterwards it goes back to Free and keeps your data. Enterprise plans will come later. Not on sale yet: prices may change before launch.</p>
+    <h2>Pricing</h2>
+    <p>Pricing will be announced at launch, with monthly plans for small teams and larger companies. Every install will be able to start a <strong>14-day free trial</strong>: one click, no card, no sign-up. Not on sale yet.</p>
   </div>
 {shots}  <p class="shot-note">Screens from Nemukaba in development, using its built-in practice data. They may change before release.</p>
   {faq_html(NEMU_FAQ, 'faq-h')}
@@ -755,7 +750,7 @@ CLOUD_TOOLS = [
                 "Every answer shows its evidence, and a person approves every fix",
                 "Cost tracking, spike alerts and ways to save on your AWS bill",
                 "Read-only access by default, with a tamper-evident audit log"],
-         price="Free plan and a 14-day free trial. Planned pricing: Team $149/month, Business $499/month.",
+         price="14-day free trial. Pricing will be announced at launch.",
          links=[("/nemukaba", "About Nemukaba"), ("/nemukaba/security", "Nemukaba security")]),
 ]
 CLOUD_POINTS = [
