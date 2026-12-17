@@ -634,35 +634,41 @@ def legal_pages():
 # Kept apart from the games and apps on purpose: it is not in APPS, the nav, the footer, the home page,
 # the apps list or llms.txt. Its own legal pages come from docs/nemukaba/*.md.
 NEMU_DIR = pathlib.Path(__file__).parent.parent / "docs" / "nemukaba"
-NEMU_FEATS = [
-    ("Every alarm, explained", "When an alarm fires, Nemukaba ranks the likely causes with the evidence behind each one, for example \u201cDeploy 14, 11 minutes before the alarm, 97% sure,\u201d plus a suggested fix. Built-in rules work offline, with no AI needed."),
-    ("Deploys and changes side by side", "GitLab deploys and merge requests, Kubernetes rollouts, AWS CloudTrail changes and logs from around the alarm, on one timeline."),
-    ("Security Watch", "Every incident answers \u201cwas this a bad deploy, or an attack?\u201d It flags risky changes such as root account use, audit logging turned off, ports opened to the internet and new access keys."),
-    ("Cost tracking with ways to save", "Daily spending by service and cost spikes linked to incidents. The same screen lists ways to save, such as idle or oversized resources, with the estimated monthly savings and how sure it is."),
-    ("Learns from your own history", "Similar past incidents and how they were fixed come up first, so repeat problems get solved faster. All of it runs on your own data."),
-    ("Draft fixes, a person approves", "Optionally, Nemukaba can draft a revert merge request in GitLab. It never merges or pushes, and a person always reviews and approves the change."),
-    ("Alerts where your team works", "Send the likely cause and fix to Slack, Microsoft Teams or email. Secrets and personal data are masked before anything is sent."),
-    ("Views for engineers and managers", "Engineers get full evidence, timelines and logs. IT managers get impact, cost, trends and printable reports, without raw logs."),
+NEMU_PITCH = ("Nemukaba helps engineers investigate incidents across multiple clouds from one interface, "
+              "with AI-assisted explanations supported by operational evidence.")
+NEMU_HIGHLIGHTS = [
+    ("Evidence first", "Every suggested cause links to the deploy, cloud change, log line or cost record behind it."),
+    ("Everything on one timeline", "Deploys, Kubernetes rollouts, cloud changes and logs from around the alarm, side by side."),
+    ("A person decides", "Nemukaba suggests fixes and can draft them for review. It never changes your cloud on its own."),
+]
+NEMU_TRUST = [
+    ("Runs where you run it", "Your own cloud account, your own server with Docker or Kubernetes, or a Linux or Windows PC. Your data stays in your environment. It is never sent to KoolHippo."),
+    ("Read-only by default", "Connects to AWS with a read-only IAM role you create, so it never needs your access keys. GitLab uses a token you create, read-only unless you allow drafted fixes."),
+    ("AI only if you want it", "AI is off by default. If you turn it on, incident details go to the AI service you choose, under your own account, with secrets and personal data masked first."),
+]
+NEMU_STEPS = [
+    ("Install", "Run Nemukaba in your own environment: Docker, Kubernetes, Linux or Windows."),
+    ("Connect", "Add a read-only cloud role, GitLab and your alert tools. Choose where alerts go."),
+    ("Investigate", "When an alarm fires, open its card to see the likely causes, the evidence and a suggested next step."),
 ]
 NEMU_SHOTS = [
-    ("incident", 1280, 800, "A Nemukaba incident card: the most likely cause is a Kubernetes rollout 11 minutes before the alarm, 97 percent sure, with a suggested fix and a Security Watch panel"),
+    ("incident", 1280, 800, "A Nemukaba incident card ranking likely causes, with the evidence for each, a suggested fix and a Security Watch panel"),
     ("not-sure", 1280, 889, "Nemukaba saying Not sure yet when the evidence is weak, with a list of what to check next"),
-    ("security", 1280, 800, "Nemukaba Security Watch listing risky changes found in CloudTrail"),
-    ("costs", 1280, 800, "The Nemukaba manager cost view showing where cloud money goes"),
+    ("security", 1280, 800, "Nemukaba Security Watch listing risky cloud changes"),
+    ("costs", 1280, 800, "The Nemukaba cost view showing spend, a month-end estimate and a cost spike linked to changes"),
 ]
 NEMU_FAQ = [
-    ("What is Nemukaba?", "Nemukaba is a tool for engineering and IT teams that explains cloud alarms. It puts the related deploys, AWS CloudTrail changes, logs, security warnings and cost data next to each alarm, so your team can see what most likely went wrong and how to fix it."),
-    ("Where can I get Nemukaba?", "Nemukaba is coming to AWS Marketplace. It is not released yet, and we are not taking orders."),
-    ("Where does Nemukaba run?", "In your own environment: your own AWS account, your own server with Docker or Kubernetes, or a Windows or Linux PC. Your data stays in your environment. It is never sent to KoolHippo. Alerts go only where you send them."),
-    ("What can it connect to?", "AWS first, with Amazon CloudWatch alarms and AWS CloudTrail. It also works with Kubernetes (EKS, AKS, GKE and others), GitLab, and alerts from tools such as Prometheus Alertmanager and Grafana. Microsoft Azure and Google Cloud are in preview, and it also reads DigitalOcean and Oracle Cloud costs. It runs on Docker, Linux and Windows."),
-    ("What access does Nemukaba need?", "Read-only access to your cloud, through an AWS IAM role, so it never needs your access keys. GitLab connects with a token you create. Read-only by default. Allow merge requests only if you want drafted fixes, and a person always approves them."),
-    ("How much does Nemukaba cost?", "Planned pricing: a Free plan for 1 cloud account and 3 people, Team at $149 a month and Business at $499 a month. We are not taking payments yet, and prices may change before launch."),
-    ("Is there a free trial?", "Yes. Every install can start one 14-day Business trial, with no card and no sign-up. When it ends, Nemukaba goes back to the Free plan and keeps all your data."),
-    ("Does Nemukaba use AI?", "Only if you turn it on. AI is off by default, and the built-in rules engine explains alarms without it. If you turn on AI, incident details go to the AI service you choose (Amazon Bedrock or Anthropic) under your own account, with secrets and personal data masked first."),
+    ("What is Nemukaba?", "Nemukaba is incident investigation software for DevOps, SRE and platform teams. When a cloud alarm fires, it brings together the related deploys, cloud changes, logs, security warnings and cost data, and suggests the most likely causes with the evidence behind each one."),
+    ("Is Nemukaba available now?", "Not yet. Nemukaba is in development and not on sale. We are inviting a small number of U.S. teams to try it early. Email us if your team would like to be one of them."),
+    ("How much will it cost?", "Pricing will be announced at launch."),
+    ("Where does Nemukaba run?", "In your own environment: your own cloud account, your own server with Docker or Kubernetes, or a Linux or Windows PC. Your data stays in your environment. It is never sent to KoolHippo. Alerts go only where you send them."),
+    ("What does it work with?", "AWS first, including Amazon CloudWatch alarms and AWS CloudTrail. It also works with Kubernetes, GitLab, and alerts from tools such as Prometheus Alertmanager and Grafana. Microsoft Azure and Google Cloud support is in preview."),
+    ("Does it replace our monitoring tools?", "No. Nemukaba works alongside the monitoring you already have. It helps your team investigate the alarms those tools raise."),
+    ("What access does Nemukaba need?", "Read-only access to your cloud, through an IAM role you create, so it never needs your access keys. GitLab connects with a token you create. Read-only by default. Allow merge requests only if you want drafted fixes, and a person always approves them."),
+    ("Does Nemukaba use AI?", "Only if you turn it on. AI is off by default, and the built-in rules suggest likely causes without it. If you turn on AI, incident details go to the AI service you choose under your own account, with secrets and personal data masked first. AI suggestions can be wrong, so your team reviews them."),
     ("Does Nemukaba sell or share my data?", "No. Your data stays in your environment. It is never sent to KoolHippo. Nemukaba has no ads, trackers or telemetry. See the Nemukaba Privacy Policy for details."),
     ("How do I get help?", f"Email {CONTACT}. A real person at KoolHippo LLC answers, usually within two business days."),
 ]
-
 
 def nemukaba_pages():
     import md
@@ -670,7 +676,7 @@ def nemukaba_pages():
     kinds = (("privacy", "Privacy Policy"), ("terms", "Terms of Use"), ("security", "Security"))
     for kind, label in kinds:
         title, body = md.convert((NEMU_DIR / f"nemukaba-{kind}.md").read_text(encoding="utf-8"))
-        page(f"nemukaba-{kind}.html", f"Nemukaba {label}", f"{"How Nemukaba keeps your AWS account and data safe" if kind == "security" else label + " for Nemukaba"}, a KoolHippo LLC tool offered through AWS Marketplace.",
+        page(f"nemukaba-{kind}.html", f"Nemukaba {label}", f"{"How Nemukaba keeps your AWS account and data safe" if kind == "security" else label + " for Nemukaba"}, incident investigation software by KoolHippo LLC.",
              f"""<section class="wrap narrow legal">
   <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> <span aria-hidden="true">/</span> <a href="/nemukaba">Nemukaba</a> <span aria-hidden="true">/</span> <span aria-current="page">{label}</span></nav>
   <div class="legal-head"><img src="/img/nemukaba/nemukaba-icon-256.webp" width="56" height="56" alt=""><h1>{title}</h1></div>
@@ -678,66 +684,129 @@ def nemukaba_pages():
   <p class="meta">See also: {" &middot; ".join(f'<a href="/nemukaba/{k}">Nemukaba {l}</a>' for k, l in kinds if k != kind)} &middot; Questions: <a href="mailto:{CONTACT}">{CONTACT}</a></p>
 </section>""", nav_current="", canon_path=f"/nemukaba/{kind}")
         made.append(f"nemukaba/{kind}")
-    feats = "".join(f"<li><strong>{h}.</strong> {t}</li>" for h, t in NEMU_FEATS)
-    shots = "".join(f'  <figure class="shot"><img src="/img/nemukaba/nemukaba-{n}-v3.webp" width="{w}" height="{h}" loading="lazy" decoding="async" alt="{alt}"></figure>\n'
-                    for n, w, h, alt in NEMU_SHOTS)
-    shots += ('  <div class="phones"><figure class="phone"><img src="/img/nemukaba/nemukaba-phone-v3.webp" width="540" height="919" loading="lazy" decoding="async" '
-              'alt="The Nemukaba manager view on a phone"></figure></div>\n')
-    desc = "Nemukaba by KoolHippo LLC explains cloud alarms with the deploys, AWS CloudTrail changes, logs and costs around them, and finds ways to save. Runs in your own environment. Coming soon to AWS Marketplace."
-    # TODO: add a Nemukaba share card (og=) and swap in final screenshots before launch.
+    icon_img = ('<img class="nemu-icon" src="/img/nemukaba/nemukaba-icon-256.webp" srcset="/img/nemukaba/nemukaba-icon-512.webp 2x" '
+                'width="128" height="128" alt="" fetchpriority="high">')
+    shot = lambda n, w, h, alt, lazy=True: (f'<figure class="shot"><img src="/img/nemukaba/nemukaba-{n}-v3.webp" width="{w}" height="{h}"'
+                                            f'{" loading=\"lazy\"" if lazy else ""} decoding="async" alt="{alt}"></figure>')
+    highlights = "".join(f'<li><h3>{h}</h3><p>{t}</p></li>' for h, t in NEMU_HIGHLIGHTS)
+    trust = "".join(f'<li><h3>{h}</h3><p>{t}</p></li>' for h, t in NEMU_TRUST)
+    steps = "".join(f'<li><h3>{h}</h3><p>{t}</p></li>' for h, t in NEMU_STEPS)
+    pilot = f"mailto:{CONTACT}?subject=Nemukaba%20early%20access"
+    desc = ("Nemukaba by KoolHippo LLC helps engineers investigate cloud incidents from one place. It suggests likely causes "
+            "with the evidence behind them. Runs in your own environment. In development.")
     ld_app = {"@type": "SoftwareApplication", "name": "Nemukaba", "applicationCategory": "DeveloperApplication",
-              "operatingSystem": "Web, Windows, Linux", "url": SITE + "/nemukaba", "description": desc, "publisher": {"@id": SITE + "/#org"}}
-    page("nemukaba.html", "Nemukaba: AWS alarms, explained", desc, f"""<section class="wrap app-page nemukaba">
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> <span aria-hidden="true">/</span> <span aria-current="page">Nemukaba</span></nav>
-  <header class="app-hero">
-    <img src="/img/nemukaba/nemukaba-icon-256.webp" srcset="/img/nemukaba/nemukaba-icon-512.webp 2x" width="128" height="128" alt="" fetchpriority="high">
-    <div>
-      <h1>Nemukaba</h1>
-      <p class="tagline">The sleepy hippo that keeps watch, so your team can sleep. Cloud alarms, explained.</p>
-      <p class="tags"><span class="pill soon">Coming soon</span><span class="pill">Coming to AWS Marketplace</span><span class="pill">For DevOps, SRE and IT teams</span></p>
-      <p class="note">Part of <a href="/cloud-security">KoolHippo Cloud &amp; Security</a>.</p>
-    </div>
-  </header>
-  <div class="app-body">
-    <p>An alarm at 3 a.m. tells you something is wrong, but not why. Nemukaba connects each alarm to what changed around it: the deploys that just shipped, the AWS CloudTrail activity in your account, the logs and the cost. Your on-call team gets one clear explanation with the evidence attached, instead of digging through five consoles.</p>
-    <p><strong>Know why it broke in about a minute, not an hour.</strong> Nemukaba starts investigating as soon as an alarm fires. When the evidence is weak, it honestly says \u201cNot sure yet\u201d and lists what to check next, instead of guessing.</p>
-    <p>Your data stays in your environment. It is never sent to KoolHippo. Read-only access: Nemukaba never changes your cloud, and fixes are drafts a person approves.</p>
-    <p><strong>Made for:</strong> DevOps, SRE, platform and security engineers, and the IT managers who need the big picture.</p>
-    <h2>What Nemukaba does</h2>
-    <ul class="ticks">{feats}</ul>
-    <h2>How it works</h2>
-    <ol>
-      <li>Install Nemukaba in your own environment: Docker, Linux, Windows or your AWS account. It is coming to AWS Marketplace.</li>
-      <li>Run the one-click setup in your own AWS account. It shows what it will create and waits for your approval. It connects with a read-only role, so it never needs your access keys.</li>
-      <li>Connect GitLab and your alert tools, and choose where alerts go: Slack, Microsoft Teams or email.</li>
-      <li>When an alarm fires, open its Nemukaba card to see the likely cause, the evidence and a suggested fix. Check the cost screen for spikes and ways to save.</li>
-    </ol>
-    <h2>Proof, not promises</h2>
-    <ul class="ticks">
-      <li>Flagged 39 out of 39 public CloudTrail attack recordings in our backtest, using the open splunk/attack_data dataset.</li>
-      <li>Solves 12 out of 12 built-in practice incidents, including one where the right answer is \u201cnot sure yet.\u201d</li>
-      <li>155 automated tests on SQLite, PostgreSQL and Oracle, plus fuzz testing with thousands of random inputs and abuse tests on every page.</li>
-      <li>Release images are signed with Sigstore and ship with a software bill of materials (SBOM).</li>
-    </ul>
-    <h2>Planned pricing</h2>
-    <ul class="ticks">
-      <li><strong>Free.</strong> 1 cloud account, 3 people, 30 days of history. Explanations from the built-in rules.</li>
-      <li><strong>Team, $149 a month.</strong> 5 cloud accounts, 15 people, 1 year of history, AI explanations.</li>
-      <li><strong>Business, $499 a month.</strong> Unlimited cloud accounts and people, 2 years of history, AI explanations and single sign-on.</li>
-    </ul>
-    <p><strong>14-day free trial</strong> of Business: one click, no card, no sign-up. Afterwards it goes back to Free and keeps your data. Enterprise plans will come later. Not on sale yet: prices may change before launch.</p>
+              "operatingSystem": "Linux, Windows, Docker, Kubernetes", "url": SITE + "/nemukaba", "description": desc,
+              "image": SITE + "/img/nemukaba/nemukaba-icon-512.webp", "publisher": {"@id": SITE + "/#org"}}
+    page("nemukaba.html", "Nemukaba: cloud incidents, explained", desc, f"""<section class="nemu-hero">
+  <div class="wrap center">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> <span aria-hidden="true">/</span> <a href="/cloud-security">Cloud &amp; Security</a> <span aria-hidden="true">/</span> <span aria-current="page">Nemukaba</span></nav>
+    {icon_img}
+    <h1>Nemukaba</h1>
+    <p class="nemu-headline">Know why it broke.</p>
+    <p class="lead">{NEMU_PITCH}</p>
+    <p class="cta"><a class="btn light" href="{pilot}">Request early access</a><a class="btn ghost" href="#how">See how it works</a></p>
+    <p class="nemu-status">In development. Not on sale yet.</p>
+    {shot(*NEMU_SHOTS[0], lazy=False)}
   </div>
-{shots}  <p class="shot-note">Screens from Nemukaba in development, using its built-in practice data. They may change before release.</p>
+</section>
+
+<section class="tile white" aria-labelledby="why-h">
+  <div class="wrap center">
+    <p class="eyebrow">Why Nemukaba</p>
+    <h2 id="why-h" class="tile-title small">One alarm. Every clue.</h2>
+    <p class="tile-sub">An alarm tells you something is wrong, but not why. Nemukaba puts the recent deploys, cloud changes, logs and costs next to it, so your on-call engineer starts with answers to check, not five consoles.</p>
+    <ul class="nemu-grid">{highlights}</ul>
+  </div>
+</section>
+
+<section class="tile light" aria-labelledby="inv-h">
+  <div class="wrap wide split nemu-split">
+    <div class="split-text">
+      <p class="eyebrow">Investigation</p>
+      <h2 id="inv-h" class="tile-title small">Honest about what it knows.</h2>
+      <p class="tile-sub">Nemukaba ranks the likely causes and shows how strong the evidence is for each one. When the evidence is weak, it says &ldquo;Not sure yet&rdquo; and lists what to check next.</p>
+      <p class="caption">Built-in rules work without AI. AI explanations are off until you turn them on.</p>
+    </div>
+    {shot(*NEMU_SHOTS[1])}
+  </div>
+</section>
+
+<section class="tile dark" aria-labelledby="sec-h">
+  <div class="wrap wide split nemu-split flip">
+    <div class="split-text">
+      <p class="eyebrow">Security Watch</p>
+      <h2 id="sec-h" class="tile-title small">Bad deploy, or something else?</h2>
+      <p class="tile-sub">Every incident checks the cloud changes around it and flags common risky ones, like root account use, audit logging turned off, ports opened to the internet and new access keys.</p>
+      <p class="caption">Security Watch adds context to your investigation. It is not a replacement for dedicated security products or audits.</p>
+    </div>
+    {shot(*NEMU_SHOTS[2])}
+  </div>
+</section>
+
+<section class="tile light" aria-labelledby="cost-h">
+  <div class="wrap wide split nemu-split">
+    <div class="split-text">
+      <p class="eyebrow">Cost</p>
+      <h2 id="cost-h" class="tile-title small">Spot the spike. See the change.</h2>
+      <p class="tile-sub">Daily spend by service, month-end estimates and cost spikes linked to the changes made around them. The same screen suggests ways to save that your team can review.</p>
+      <p class="caption">Suggestions are estimates. Your team decides what to change.</p>
+    </div>
+    {shot(*NEMU_SHOTS[3])}
+  </div>
+</section>
+
+<section class="tile white" aria-labelledby="mgr-h">
+  <div class="wrap wide split nemu-split flip">
+    <div class="split-text">
+      <p class="eyebrow">For engineers and managers</p>
+      <h2 id="mgr-h" class="tile-title small">The right view for each role.</h2>
+      <p class="tile-sub">Engineers get the full evidence, timeline and logs. IT managers get impact, cost, trends and printable reports, without raw logs.</p>
+      <p class="caption">Role-based access is enforced on the server, with a tamper-evident audit log.</p>
+    </div>
+    <div class="phones"><figure class="phone"><img src="/img/nemukaba/nemukaba-phone-v3.webp" width="540" height="919" loading="lazy" decoding="async" alt="The Nemukaba manager overview on a phone"></figure></div>
+  </div>
+</section>
+
+<section class="tile dark" id="privacy" aria-labelledby="trust-h">
+  <div class="wrap center">
+    <p class="eyebrow">Privacy and control</p>
+    <h2 id="trust-h" class="tile-title small">Your cloud. Your data. Your call.</h2>
+    <ul class="nemu-grid">{trust}</ul>
+    <p class="links nemu-links"><a href="/nemukaba/security">How Nemukaba keeps you safe</a><a href="/nemukaba/privacy">Privacy Policy</a></p>
+  </div>
+</section>
+
+<section class="tile white" id="how" aria-labelledby="how-h">
+  <div class="wrap center">
+    <p class="eyebrow">How it works</p>
+    <h2 id="how-h" class="tile-title small">Set up in your own environment.</h2>
+    <ol class="nemu-grid nemu-steps">{steps}</ol>
+    <p class="nemu-works"><strong>Works with</strong> AWS, Kubernetes, GitLab, Docker, Linux and Windows. Alerts to Slack, Microsoft Teams or email. Microsoft Azure and Google Cloud support is in preview.</p>
+  </div>
+</section>
+
+<section class="nemu-cta" aria-labelledby="cta-h">
+  <div class="wrap center">
+    {icon_img.replace(' fetchpriority="high"', ' loading="lazy"')}
+    <h2 id="cta-h">Be one of the first teams.</h2>
+    <p class="lead">We are inviting a small number of U.S. DevOps, SRE and platform teams to try Nemukaba early and tell us what works.</p>
+    <p class="cta"><a class="btn light" href="{pilot}">Request early access</a></p>
+  </div>
+</section>
+
+<section class="wrap narrow">
   {faq_html(NEMU_FAQ, 'faq-h')}
   <section class="support card" id="support" aria-labelledby="support-h">
     <h2 id="support-h">Help and support</h2>
-    <p>Questions before you subscribe, or something not working? Email us and a real person at KoolHippo LLC will answer, usually within two business days.</p>
+    <p>Questions, or something not working? Email us and a real person at KoolHippo LLC will answer, usually within two business days.</p>
     <p><a class="btn" href="mailto:{CONTACT}?subject=Nemukaba%20support">Email Nemukaba support</a></p>
-    <ul class="ticks"><li>Found a security problem? Email us with "Nemukaba Security" in the subject. See <a href="/nemukaba/security">how Nemukaba keeps your account safe</a>.</li><li>Tell us the Nemukaba version, where it runs (AWS, Docker, Kubernetes or PC), the alarm name and what you expected to see.</li><li>Please never send passwords, access keys or tokens by email.</li></ul>
+    <ul class="ticks"><li>Found a security problem? Email <a href="mailto:security@koolhippo.com">security@koolhippo.com</a>. See <a href="/nemukaba/security">how Nemukaba keeps you safe</a>.</li><li>Please never send passwords, access keys or tokens by email.</li></ul>
     <p class="support-links"><a href="/nemukaba/privacy">Nemukaba Privacy Policy</a><a href="/nemukaba/terms">Nemukaba Terms of Use</a><a href="/nemukaba/security">Nemukaba Security</a><a href="/contact.html#accessibility">Accessibility</a></p>
   </section>
-  <p class="note">Nemukaba is made by KoolHippo LLC. It is in development and not on sale yet. Features may change before release. Nemukaba is a trademark of KoolHippo LLC. AWS, Amazon Web Services, Amazon CloudWatch, AWS CloudTrail and Amazon Bedrock are trademarks of Amazon.com, Inc. or its affiliates. GitLab, Kubernetes, Microsoft Azure, Microsoft Teams, Google Cloud, DigitalOcean, Slack, Grafana, Prometheus, Oracle, Claude and Anthropic are trademarks of their owners. KoolHippo LLC is not affiliated with or endorsed by these companies.</p>
-</section>""", extra_ld=[ld_app, faq_ld(NEMU_FAQ)], nav_current="")
+  <p class="shot-note">Screens from Nemukaba in development, using its built-in practice data. They may change before release.</p>
+  <p class="note">Nemukaba is made by KoolHippo LLC, Madison, AL. It is in development and not on sale yet. Features may change before release. Nemukaba is a trademark of KoolHippo LLC. AWS and Amazon Web Services are trademarks of Amazon.com, Inc. or its affiliates. Kubernetes, GitLab, Docker, Linux, Windows, Microsoft Azure, Microsoft Teams, Google Cloud and Slack are trademarks of their respective owners. KoolHippo LLC is not affiliated with, endorsed by or sponsored by these companies.</p>
+</section>""", extra_ld=[ld_app, faq_ld(NEMU_FAQ)], nav_current="cloud-security.html",
+         og="og-nemukaba-v1.jpg", og_alt="Nemukaba by KoolHippo LLC: know why it broke. Cloud incident investigation, in development.")
     return made
 
 # ---------- Cloud & Security: business tools for AWS cloud and security teams ----------
@@ -747,15 +816,14 @@ def nemukaba_pages():
 # competitors; say "helps meet" and "coming to AWS Marketplace". Other tools stay off the site until their legal review.
 CLOUD_DIR = pathlib.Path(__file__).parent.parent / "docs" / "cloud-security"
 CLOUD_TOOLS = [
-    dict(id="nemukaba", name="Nemukaba", line="AI ops helper for AWS cloud teams",
+    dict(id="nemukaba", name="Nemukaba", line="Incident investigation for cloud teams",
          icon='<img src="/img/nemukaba/nemukaba-icon-256.webp" srcset="/img/nemukaba/nemukaba-icon-512.webp 2x" width="88" height="88" alt="" loading="lazy" decoding="async">',
-         intro="When an alarm fires, Nemukaba gathers the alarms, logs, recent deploys and cloud changes, and explains in plain English what happened, why, and how to fix it, in about a minute.",
+         intro="When an alarm fires, Nemukaba gathers the alarms, logs, recent deploys and cloud changes, and suggests in plain English what most likely happened and what to check next, with the evidence behind it.",
          feats=["Built for AWS: Amazon CloudWatch alarms, AWS CloudTrail and cost data, plus Kubernetes and GitLab",
                 "Security Watch flags risky changes like open ports, new admin rights and logging turned off",
-                "Every answer shows its evidence, and a person approves every fix",
-                "Cost tracking, spike alerts and ways to save on your AWS bill",
+                "Every suggestion shows its evidence, and a person approves every fix",
+                "Cost tracking, spike alerts and suggested ways to save",
                 "Read-only access by default, with a tamper-evident audit log"],
-         price="Free plan and a 14-day free trial. Planned pricing: Team $149/month, Business $499/month.",
          links=[("/nemukaba", "About Nemukaba"), ("/nemukaba/security", "Nemukaba security")]),
 ]
 CLOUD_POINTS = [
@@ -783,10 +851,9 @@ def cloud_security_pages():
         links = "".join(f'<a class="btn{" ghost" if i else ""}" href="{u}">{l}</a>' for i, (u, l) in enumerate(t["links"]))
         cards += f"""  <section class="card" id="{t['id']}" aria-labelledby="{t['id']}-h">
     <div class="app-hero">{t['icon']}<div><h2 id="{t['id']}-h">{t['name']}</h2><p class="tagline">{t['line']}</p>
-      <p class="tags"><span class="pill soon">Coming soon</span><span class="pill">Coming to AWS Marketplace</span></p></div></div>
+      <p class="tags"><span class="pill soon">Coming soon</span><span class="pill">In development</span></p></div></div>
     <p>{t['intro']}</p>
     <ul class="ticks">{feats}</ul>
-    <p><strong>Price:</strong> {t['price']}</p>
     <p class="cta">{links}</p>
   </section>
 """
@@ -813,8 +880,8 @@ def cloud_security_pages():
     <p>Buying for a team? See how our tools handle access, data and AI, or ask for our security packet with architecture, data flow and permission details.</p>
     <p class="cta"><a class="btn" href="/cloud-security/trust">How we keep you safe</a><a class="btn ghost" href="mailto:{CONTACT}?subject=Cloud%20%26%20Security%20packet">Ask for the security packet</a></p>
   </section>
-  <p class="note">KoolHippo LLC &middot; Huntsville, Alabama &middot; <a href="mailto:{CONTACT}">{CONTACT}</a></p>
-  <p class="note">These tools are in development and not on sale yet. Features and prices may change before release. They help you meet your own security requirements; your organization decides whether they fit its rules. Nemukaba is a trademark of KoolHippo LLC. AWS, Amazon CloudWatch and AWS CloudTrail are trademarks of Amazon.com, Inc. or its affiliates; Kubernetes and GitLab are trademarks of their owners. KoolHippo LLC is not affiliated with or endorsed by these companies.</p>
+  <p class="note">KoolHippo LLC &middot; Madison, AL &middot; <a href="mailto:{CONTACT}">{CONTACT}</a></p>
+  <p class="note">These tools are in development and not on sale yet. Features may change before release. They help you meet your own security requirements; your organization decides whether they fit its rules. Nemukaba is a trademark of KoolHippo LLC. AWS, Amazon CloudWatch and AWS CloudTrail are trademarks of Amazon.com, Inc. or its affiliates; Kubernetes and GitLab are trademarks of their owners. KoolHippo LLC is not affiliated with or endorsed by these companies.</p>
 </section>""", nav_current="cloud-security.html")
 
 

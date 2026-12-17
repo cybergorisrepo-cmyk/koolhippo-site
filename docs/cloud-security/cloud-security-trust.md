@@ -1,7 +1,7 @@
 # Cloud & Security: How We Keep You Safe
 
 **Updated:** December 15, 2026 · **Products:** Nemukaba and future KoolHippo cloud and security tools ·
-**Publisher:** KoolHippo LLC, Huntsville, Alabama · **Security contact:** security@koolhippo.com
+**Publisher:** KoolHippo LLC, Madison, AL · **Security contact:** security@koolhippo.com
 
 Our cloud and security tools are not released yet. This page describes how they are designed, and we will update it before launch.
 
@@ -18,7 +18,7 @@ Our cloud and security tools are not released yet. This page describes how they 
 - **Secrets stay hidden.** Sensitive text is masked before it is shown in an alert or sent to any optional service.
 
 ## Nemukaba
-An AI ops helper for cloud teams, offered through AWS Marketplace.
+Incident investigation software for cloud teams. In development and not on sale yet.
 - Connects to your cloud with read-only access by default, through roles you create, never with your access keys.
 - Optional AI is off by default; secrets and personal data are masked before any AI call.
 - A tamper-evident, hash-chained audit log records every sign-in, AI answer, fix draft and report.
