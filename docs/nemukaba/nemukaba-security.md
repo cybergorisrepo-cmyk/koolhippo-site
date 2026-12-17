@@ -1,6 +1,6 @@
 # Nemukaba Security
 
-**Updated:** December 15, 2026 · **Product:** Nemukaba, offered through AWS Marketplace ·
+**Updated:** December 15, 2026 · **Product:** Nemukaba (in development) ·
 **Publisher:** KoolHippo LLC, Alabama, USA · **Security contact:** security@koolhippo.com
 
 Nemukaba is not released yet. This page describes how it is designed, and we will update it before launch.

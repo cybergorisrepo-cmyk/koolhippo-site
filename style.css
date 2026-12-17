@@ -437,3 +437,44 @@ main section.wrap{padding-top:3rem;padding-bottom:3rem}
 .oss-more img{display:block;width:100%;height:auto}
 .oss-more figcaption{color:var(--muted);font-size:.9rem;font-weight:600;margin-top:.6rem}
 @media (hover:none){.oss-more a:hover{transform:none}}
+
+/* ---------- Nemukaba product page (business): calm, product-first, lots of space ---------- */
+.nemu-hero{background:radial-gradient(70rem 34rem at 50% 0%,#2c2f6e 0%,#181a3d 55%,#0f0e17 100%);color:#f5f4fa;padding:2rem 0 0;overflow:hidden}
+.nemu-hero .crumbs{text-align:left;margin:0 0 2.5rem}
+.nemu-hero .crumbs,.nemu-hero .crumbs a{color:#aaa6be}
+.nemu-hero .crumbs [aria-current]{color:#f5f4fa}
+.nemu-icon{display:block;width:7rem;height:7rem;margin:0 auto 1.25rem;filter:drop-shadow(0 1rem 2rem rgba(0,0,0,.45))}
+.nemu-hero h1{margin:0;font-size:clamp(2.8rem,7vw,5.2rem)}
+.nemu-headline{font-size:clamp(1.6rem,3.6vw,2.6rem);font-weight:700;letter-spacing:-.03em;line-height:1.15;margin:.2em 0 .6em;background:linear-gradient(90deg,#c4baff,#ffb3d1);-webkit-background-clip:text;background-clip:text;color:transparent}
+.nemu-hero .lead{color:#cfcce6;max-width:44rem}
+.nemu-status{color:#aaa6be;font-size:.92rem;margin:1rem 0 3.5rem}
+.nemu-hero .shot{margin-bottom:-6rem}
+.nemu-hero .shot img{box-shadow:0 2rem 6rem rgba(0,0,0,.55)}
+.nemu-hero + .tile{padding-top:10rem}
+.btn.light{background:#fff;color:var(--ink)}
+.nemu-hero .btn.ghost,.nemu-cta .btn.ghost{color:#f5f4fa;border-color:rgba(255,255,255,.3)}
+.nemu-grid{list-style:none;padding:0;margin:3rem 0 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(16rem,1fr));gap:1.25rem;text-align:left}
+.nemu-grid li{background:#fbfaff;border:1px solid var(--line);border-radius:var(--radius);padding:1.75rem 1.6rem}
+.nemu-grid h3{font-size:1.3rem;letter-spacing:-.02em;margin:0 0 .4rem}
+.nemu-grid p{margin:0;color:var(--muted)}
+.tile.dark .nemu-grid li{background:rgba(255,255,255,.05);border-color:rgba(255,255,255,.1)}
+.tile.dark .nemu-grid p{color:#bdb9d3}
+.nemu-steps{counter-reset:step}
+.nemu-steps li{counter-increment:step}
+.nemu-steps li::before{content:counter(step);display:inline-grid;place-items:center;width:2.2rem;height:2.2rem;border-radius:50%;background:var(--ink);color:#fff;font-weight:700;margin-bottom:.9rem}
+.nemu-links{margin:2.25rem 0 0}
+.nemu-works{color:var(--muted);max-width:44rem;margin:2.5rem auto 0}
+.nemu-works strong{color:var(--ink)}
+.tile .phones{margin:0}
+.nemu-cta{background:radial-gradient(60rem 26rem at 50% 100%,#2c2f6e 0%,#181a3d 60%,#0f0e17 100%);color:#f5f4fa;padding:5rem 0}
+.nemu-cta .nemu-icon{width:5rem;height:5rem}
+.nemu-cta h2{margin:0 0 .4em;font-size:clamp(2rem,4.6vw,3.4rem)}
+.nemu-cta .lead{color:#cfcce6}
+@media (max-width:40em){
+  .nemu-hero .shot{margin-bottom:-3rem}
+  .nemu-hero + .tile{padding-top:6rem}
+  .nemu-icon{width:5.5rem;height:5.5rem}
+}
+.nemu-split .shot{width:100%}
+.nemu-split .tile-sub{font-size:clamp(1.1rem,1.8vw,1.35rem)}
+@media (min-width:64em){.nemu-split{grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:3.5rem}.nemu-split.flip{grid-template-columns:minmax(0,7fr) minmax(0,4fr)}}
