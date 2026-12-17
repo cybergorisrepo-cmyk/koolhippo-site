@@ -477,7 +477,17 @@ main section.wrap{padding-top:3rem;padding-bottom:3rem}
 }
 .nemu-split .shot{width:100%}
 .nemu-split .tile-sub{font-size:clamp(1.1rem,1.8vw,1.35rem)}
-@media (min-width:64em){.nemu-split{grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:3.5rem}.nemu-split.flip{grid-template-columns:minmax(0,7fr) minmax(0,4fr)}}
+@media (min-width:64em){.nemu-split{grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:3.5rem}.nemu-split.flip{grid-template-columns:minmax(0,7fr) minmax(0,5fr)}}
+/* Nemukaba: line the side-by-side sections up with the rest of the page */
+.wrap.wide.nemu-split{--wrap:80rem}
+/* big monitors and TVs: screenshots grow with the text (up to 1.5x their size) */
+@media (min-width:100em){.nemu-hero .shot{max-width:min(100%,80rem,1920px)}}
+/* phones: Nemukaba close-ups sit inside the margins as rounded cards */
+@media (max-width:40em){
+  .nemu-hero .shot,.nemu-split .shot{margin-left:0;margin-right:0}
+  .nemu-hero .shot img,.nemu-split .shot img{border-radius:1rem;border:1px solid rgba(29,27,46,.08);box-shadow:0 1rem 2.5rem rgba(29,27,46,.16)!important}
+  .tile.dark .nemu-split .shot img,.nemu-hero .shot img{border-color:rgba(255,255,255,.12);box-shadow:0 1rem 2.5rem rgba(0,0,0,.45)!important}
+}
 /* Nemukaba illustrative estimate */
 .roi{display:grid;gap:1.25rem;margin:3rem 0 0;text-align:left;align-items:start}
 @media (min-width:56em){.roi{grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:1.75rem}.roi-out{position:sticky;top:6rem}}

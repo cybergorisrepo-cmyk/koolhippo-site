@@ -658,6 +658,7 @@ NEMU_SHOTS = [
     ("security", 1280, 800, "Nemukaba Security Watch listing risky cloud changes"),
     ("costs", 1280, 800, "The Nemukaba cost view showing spend, a month-end estimate and a cost spike linked to changes"),
 ]
+NEMU_PHONE_CROPS = {"incident": (604, 472), "not-sure": (604, 258), "security": (612, 542), "costs": (514, 350)}
 # Illustrative time estimate on /nemukaba (js/nemukaba-estimate-v1.js does the same math live).
 # Example numbers only, clearly labeled; no prices, no promised savings.
 NEMU_ROI = [  # key, label, default, step, max, hint
@@ -704,8 +705,12 @@ def nemukaba_pages():
         made.append(f"nemukaba/{kind}")
     icon_img = ('<img class="nemu-icon" src="/img/nemukaba/nemukaba-icon-256.webp" srcset="/img/nemukaba/nemukaba-icon-512.webp 2x" '
                 'width="128" height="128" alt="" fetchpriority="high">')
-    shot = lambda n, w, h, alt, lazy=True: (f'<figure class="shot"><img src="/img/nemukaba/nemukaba-{n}-v3.webp" width="{w}" height="{h}"'
-                                            f'{" loading=\"lazy\"" if lazy else ""} decoding="async" alt="{alt}"></figure>')
+    # Phones get a close-up crop of the same screen, so the text stays readable at 320-430px wide.
+    def shot(n, w, h, alt, lazy=True):
+        pw, ph = NEMU_PHONE_CROPS[n]
+        return (f'<figure class="shot"><picture><source media="(max-width:40em)" srcset="/img/nemukaba/nemukaba-{n}-phone-v1.webp" '
+                f'width="{pw}" height="{ph}"><img src="/img/nemukaba/nemukaba-{n}-v3.webp" width="{w}" height="{h}"'
+                f'{" loading=\"lazy\"" if lazy else ""} decoding="async" alt="{alt}"></picture></figure>')
     highlights = "".join(f'<li><h3>{h}</h3><p>{t}</p></li>' for h, t in NEMU_HIGHLIGHTS)
     trust = "".join(f'<li><h3>{h}</h3><p>{t}</p></li>' for h, t in NEMU_TRUST)
     steps = "".join(f'<li><h3>{h}</h3><p>{t}</p></li>' for h, t in NEMU_STEPS)
@@ -945,7 +950,7 @@ def build():
     <p class="icon-row-note">{len(APPS)} apps on the way. All in development.</p>
   </div>
   <figure class="showcase"><img src="/img/showcase-v1-1320.webp" srcset="/img/showcase-v1-1320.webp 1320w, /img/showcase-v1.webp 2640w"
-    sizes="(min-width:75em) 72rem, 100vw" width="1320" height="720" decoding="async"
+    sizes="(min-width:100em) 60vw, (min-width:75em) 72rem, 100vw" width="1320" height="720" decoding="async"
     alt="A peek at KoolHippo apps in development: Okikaba's alarm screen, Kurotone manga styles, the Mochikaba hippo, the Kiramote emote editor, and Zenikaba and Mizukaba on phones">
     <figcaption>Real screens from our apps in development.</figcaption></figure>
 </section>
