@@ -1,0 +1,27 @@
+# Checks every page on phones, tablets, laptops, big monitors, ultrawides and 4K TVs in the
+# Chrome/Edge, Firefox and Safari engines on every pull request, so a layout or image problem
+# is caught before it goes live. See tools/device_check.py for the list of screens and checks.
+name: Every device check
+on:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  devices:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        engine: [chromium, firefox, webkit]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install playwright==1.66.0 && python -m playwright install --with-deps ${{ matrix.engine }}
+      - run: |
+          python -m http.server 8811 >/dev/null 2>&1 &
+          sleep 1
+          python tools/device_check.py http://127.0.0.1:8811 ${{ matrix.engine }}
