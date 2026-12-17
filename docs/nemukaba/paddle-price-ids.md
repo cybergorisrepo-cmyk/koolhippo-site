@@ -14,7 +14,13 @@ Not served by the website (`/docs/*` returns 404). The `/nemukaba` page uses pla
 Placeholder names: `PADDLE_PRICE_BUSINESS_MONTHLY`, `PADDLE_PRICE_BUSINESS_YEARLY`, `PADDLE_PRICE_ENTERPRISE_MONTHLY`,
 `PADDLE_PRICE_ENTERPRISE_YEARLY`, `PADDLE_PRICE_ENTERPRISE_PLUS_MONTHLY`, `PADDLE_PRICE_ENTERPRISE_PLUS_YEARLY`.
 
-## Live
+## Live (KoolHippo LLC, created 2026-12-17)
 
-Not created yet. Live IDs differ from sandbox and come after the AWS Marketplace listing is done.
-Paddle.js also needs a client-side token and CSP hosts before checkout can be wired.
+| Plan | Product | Monthly | Yearly |
+|---|---|---|---|
+| Business ($699 / $8,388) | pro_01ma0x46hycd8gqqqxq61aa337 | pri_01ma0x5pp9m7jnyrs6ys3dhxq9 | pri_01ma0x639esvb7pjgdhkbjsnpn |
+| Enterprise ($1,499 / $17,988) | pro_01ma0x4ks04nkjwjwv9hz3wndn | pri_01ma0x6wg87c0k7rnw0za6xa8s | pri_01ma0x78sm2q5wx3h112vhccmm |
+| Enterprise Plus ($2,499 / $29,988) | pro_01ma0x4zj3sy6mgczw09mhye53 | pri_01ma0x8376dxc5t0cfxxdkpq90 | pri_01ma0x8g7qcq40zwbbctzf9t3t |
+
+Buy buttons stay disabled until the owner says go. Paddle.js also needs a client-side token and CSP hosts before
+checkout can be wired.
