@@ -10,8 +10,8 @@ TERMS_UPDATED = "December 12, 2026"
 PRIVACY_UPDATED = "December 12, 2026"
 
 # KoolHippo v3 family icon (same art as /mnt/project-files/koolhippo-icons-v3/koolhippo).
-LOGO = '<img class="logo" src="/img/apps/koolhippo-v3-256.webp" width="40" height="40" alt="">'
-HERO_ART = '<img src="/img/apps/koolhippo-v3-512.webp" width="152" height="152" alt="" fetchpriority="high">'
+LOGO = '<img class="logo" src="/img/apps/koolhippo-v3-256.png" width="40" height="40" alt="">'
+HERO_ART = '<img src="/img/apps/koolhippo-v3-512.png" width="152" height="152" alt="" fetchpriority="high">'
 BRAND_SVG = pathlib.Path(__file__).parent / "brand" / "koolhippo-small.svg"
 
 
@@ -149,7 +149,7 @@ OSS = [
                "Wi-Fi signs, menus, review cards and batch printing",
                "Checks a code scans before you print it"],
      "download": GH + "masukaba/releases/latest/download/Masukaba-Windows.exe", "help": "https://cybergorisrepo-cmyk.github.io/masukaba/#g-win",
-     "shot": ("/img/oss/masukaba-make-v1.webp", 1180, 780, "Masukaba making a QR code for a menu web address, with a Scans perfectly check")},
+     "shot": ("/img/oss/masukaba-make-v1.jpg", 1180, 780, "Masukaba making a QR code for a menu web address, with a Scans perfectly check")},
     {"id": "pasukaba", "name": "Pasukaba", "jp": "パスカバ", "line": "Passport and ID photos at home. Free, forever.",
      "short": "A passport and ID photo maker for families and travelers. It sizes the head for each document, checks the photo, and makes print sheets for home or any photo counter.",
      "license": "Apache-2.0", "license_name": "Apache License 2.0", "license_url": "https://www.apache.org/licenses/LICENSE-2.0",
@@ -159,7 +159,7 @@ OSS = [
                "U.S., Canada, UK, EU, Australia, Japan and more",
                "Never edits your face, as agencies require"],
      "download": GH + "pasukaba/releases/latest/download/Pasukaba-Windows.exe", "help": GH + "pasukaba#download-windows",
-     "shot": ("/img/oss/pasukaba-sheet-v1.webp", 1000, 640, "A print sheet made by Pasukaba: six 2 by 2 inch photos of our hippo mascot on 5 by 7 inch paper, with a ruler to check the print size")},
+     "shot": ("/img/oss/pasukaba-sheet-v1.jpg", 1000, 640, "A print sheet made by Pasukaba: six 2 by 2 inch photos of our hippo mascot on 5 by 7 inch paper, with a ruler to check the print size")},
     {"id": "cryptolab", "name": "CryptoLab", "jp": None, "line": "Learn cryptography by building it, then breaking it.",
      "short": "An open workbench for students, developers and defenders: hands-on labs from number theory to post-quantum standards, each showing how an idea is attacked and which vetted standard to use instead.",
      "license": "GPL-3.0-or-later", "license_name": "GNU GPL 3.0 or later", "license_url": "https://www.gnu.org/licenses/gpl-3.0.html",
@@ -170,15 +170,15 @@ OSS = [
                "For learning only, never for protecting real data"],
      "download": GH + "cryptolab/releases/latest/download/CryptoLab-Setup.exe", "help": GH + "cryptolab/blob/main/docs/INSTALL.md#opening-it-the-first-time",
      "icon_v": "v2",
-     "shot": ("/img/oss/cryptolab-hippo-coins-v2.webp", 1280, 820, "CryptoLab's Hippo Coins lab: a practice blockchain with pretend wallets, minting, sending and mining, at level 3 of 5"),
-     "more": [("/img/oss/cryptolab-welcome-v2.webp", 1280, 820, "Welcome", "CryptoLab's welcome screen with three ways to start: new to crypto, design and attack, or defend systems"),
-              ("/img/oss/cryptolab-cipher-v2.webp", 1280, 820, "Cipher Sandbox", "CryptoLab's Cipher Sandbox testing a toy cipher with avalanche and randomness charts"),
-              ("/img/oss/cryptolab-ec-v2.webp", 1280, 820, "Elliptic curves", "CryptoLab's Elliptic Curve Explorer adding two points on a curve, step by step")]},
+     "shot": ("/img/oss/cryptolab-hippo-coins-v2.jpg", 1280, 820, "CryptoLab's Hippo Coins lab: a practice blockchain with pretend wallets, minting, sending and mining, at level 3 of 5"),
+     "more": [("/img/oss/cryptolab-welcome-v2.jpg", 1280, 820, "Welcome", "CryptoLab's welcome screen with three ways to start: new to crypto, design and attack, or defend systems"),
+              ("/img/oss/cryptolab-cipher-v2.jpg", 1280, 820, "Cipher Sandbox", "CryptoLab's Cipher Sandbox testing a toy cipher with avalanche and randomness charts"),
+              ("/img/oss/cryptolab-ec-v2.jpg", 1280, 820, "Elliptic curves", "CryptoLab's Elliptic Curve Explorer adding two points on a curve, step by step")]},
 ]
 
 
 def oss_icon(o, size, alt=""):
-    return (f'<img class="oss-icon" src="/img/oss/{o["id"]}-icon-{o.get("icon_v", "v1")}-{128 if size <= 64 else 256}.webp" '
+    return (f'<img class="oss-icon" src="/img/oss/{o["id"]}-icon-{o.get("icon_v", "v1")}-{128 if size <= 64 else 256}.png" '
             f'width="{size}" height="{size}" alt="{alt}" loading="lazy" decoding="async">')
 
 
@@ -186,7 +186,7 @@ def oss_ld():
     return [{"@type": "SoftwareSourceCode", "@id": f"{SITE}/open-source#{o['id']}", "name": o["name"],
              "description": o["short"], "codeRepository": GH + o["id"], "license": o["license_url"],
              "programmingLanguage": o["lang"], "url": f"{SITE}/open-source#{o['id']}",
-             "image": f"{SITE}/img/oss/{o['id']}-icon-{o.get('icon_v', 'v1')}-256.webp",
+             "image": f"{SITE}/img/oss/{o['id']}-icon-{o.get('icon_v', 'v1')}-256.png",
              "author": {"@id": SITE + "/#org"}, "copyrightHolder": {"@id": SITE + "/#org"}} for o in OSS]
 
 
@@ -366,7 +366,7 @@ def jp(a):
 
 def icon(app_id, size, alt="", cls=""):
     c = f' class="{cls}"' if cls else ""
-    return (f'<img{c} src="/img/apps/{app_id}-v3-256.webp" srcset="/img/apps/{app_id}-v3-512.webp 2x" '
+    return (f'<img{c} src="/img/apps/{app_id}-v3-256.png" srcset="/img/apps/{app_id}-v3-512.png 2x" '
             f'width="{size}" height="{size}" alt="{alt}" loading="lazy" decoding="async">')
 
 
@@ -405,7 +405,7 @@ def software_ld():
     return [{"@type": "SoftwareApplication", "@id": f"{SITE}/{a['id']}#app", "name": a["name"],
              **({"alternateName": a["jp"]} if a.get("jp") else {}), "description": a["short"], "applicationCategory": a["cat"],
              "operatingSystem": a["os"], "url": f"{SITE}/{a['id']}",
-             "image": f"{SITE}/img/apps/{a['id']}-v3-512.webp",
+             "image": f"{SITE}/img/apps/{a['id']}-v3-512.png",
              "publisher": {"@id": SITE + "/#org"}, "author": {"@id": SITE + "/#org"}} for a in APPS]
 
 
@@ -417,15 +417,15 @@ LONG = {
         about=["Kurotone is a manga and anime art studio for people who love black-and-white comic art. Open a sketch, a photo or your own reference, and Kurotone turns it into clean line art, screentone shading, cel shading or dramatic speed and focus lines in one click.",
                "It is also a place to get better at drawing. Kurotone is planned to include timed gesture drawing sessions with your own reference folders, side-by-side practice with a guide, and an accuracy score, so you can see your progress over time."],
         who="Manga and comic artists, anime fans, art students and anyone who wants to practice drawing.",
-        shots=[("/img/kurotone-styles.webp", 956, 672, "Four Kurotone styles applied to the same still life: screentone, cel shading, focus lines and clean anime lines", "shot-styles"),
-               ("/img/kurotone-gesture-v2.webp", 1280, 504, "Kurotone gesture drawing session with a timer, a reference picture and a drawing canvas", "")]),
+        shots=[("/img/kurotone-styles.jpg", 956, 672, "Four Kurotone styles applied to the same still life: screentone, cel shading, focus lines and clean anime lines", "shot-styles"),
+               ("/img/kurotone-gesture-v2.jpg", 1280, 504, "Kurotone gesture drawing session with a timer, a reference picture and a drawing canvas", "")]),
     "kiramote": dict(
         title="Kiramote: emote maker for streamers and artists",
         desc="Kiramote by KoolHippo LLC is an emote maker for streamers and artists: remove backgrounds, add sticker outlines, animate emotes and export every chat size. Works offline. Coming soon to Steam.",
         about=["Kiramote helps streamers and artists turn their own art into chat emotes and badges that sparkle. Clean up the background, touch up edges, add a sticker outline or shadow, and preview the result on dark and light chat themes before you export.",
                "Animated emotes are made with ready-made presets or a simple keyframe editor. Kiramote is designed to export every size popular streaming and chat platforms ask for, checked against their file limits, and to work offline so your art stays on your computer."],
         who="Streamers, VTubers, community managers and artists who make emotes for others.",
-        shots=[("/img/kiramote-editor.webp", 1280, 800, "Kiramote editor cleaning up a cute cat emote with live dark and light chat previews", "")]),
+        shots=[("/img/kiramote-editor.jpg", 1280, 800, "Kiramote editor cleaning up a cute cat emote with live dark and light chat previews", "")]),
     "pochipad": dict(
         title="Pochipad: control your Windows PC with a gamepad",
         desc="Pochipad by KoolHippo LLC lets you use a game controller as a mouse and keyboard on Windows, plus borderless window, ultrawide centering and cursor lock tools for games. Coming soon to Steam.",
@@ -439,8 +439,8 @@ LONG = {
         about=["Mochikaba is a tiny hippo who lives on your desktop and keeps you company while you work or play. Feed it watermelon, play the Melon Catch mini-game, grow a melon garden and dress it up in outfits.",
                "More animal friends join as you play. Nothing is sold in random draws and nothing is locked behind payments. A gentle focus timer helps you work in short sessions, and Mochikaba is designed to stay light on your PC and hide during full-screen games."],
         who="Anyone who wants a cute, calm companion on their desktop, and people who like focus timers.",
-        shots=[("/img/shots/mochikaba-moods-v1.webp", 800, 380, "The Mochikaba hippo in seven moods and outfits: idle, a bow, a sleepy beanie, a crown while eating watermelon, a flower, sitting and cheering", ""),
-               ("/img/shots/mochikaba-friends-v1.webp", 1140, 720, "Twenty-one Mochikaba animal friends, including a hippo, cat, dog, bunny, chick, capybara, axolotl, red panda, penguin and panda", "")],
+        shots=[("/img/shots/mochikaba-moods-v1.jpg", 800, 380, "The Mochikaba hippo in seven moods and outfits: idle, a bow, a sleepy beanie, a crown while eating watermelon, a flower, sitting and cheering", ""),
+               ("/img/shots/mochikaba-friends-v1.jpg", 1140, 720, "Twenty-one Mochikaba animal friends, including a hippo, cat, dog, bunny, chick, capybara, axolotl, red panda, penguin and panda", "")],
         shot_note="Work-in-progress art from the game in development. It will change before release."),
     "tsumikaba": dict(
         title="Tsumikaba: cute build helper for Minecraft builds",
@@ -448,8 +448,8 @@ LONG = {
         about=["Tsumikaba is a friendly build buddy for anyone who builds with blocks. Pick one of our original starter builds, open a build file, or choose a picture, and Tsumikaba tells you exactly what you need, where to find it, how to craft it and how to build it, layer by layer.",
                "Turn the 3D view to see every side, tick off each layer as you go and rank up from New Builder to Master Builder. Tsumikaba has no ads, no accounts and no tracking: your files and pictures stay on your computer, and it only shares when you choose to."],
         who="Builders of every age, families building together, and parents looking for a calm, ad-free helper.",
-        shots=[("/img/shots/tsumikaba-materials-v1.webp", 1280, 720, "Tsumikaba build plan for the Hippo Cottage starter build, with a 3D view and the list of blocks it is made of", ""),
-               ("/img/shots/tsumikaba-craft-v1.webp", 1280, 720, "Tsumikaba showing where to find Spruce Stairs and how to craft them", "")],
+        shots=[("/img/shots/tsumikaba-materials-v1.jpg", 1280, 720, "Tsumikaba build plan for the Hippo Cottage starter build, with a 3D view and the list of blocks it is made of", ""),
+               ("/img/shots/tsumikaba-craft-v1.jpg", 1280, 720, "Tsumikaba showing where to find Spruce Stairs and how to craft them", "")],
         shot_note="Screens from the app in development, showing our own original starter builds. They may change before release.",
         notice="Tsumikaba is an independent app made by KoolHippo LLC. NOT AN OFFICIAL MINECRAFT PRODUCT. NOT APPROVED BY OR ASSOCIATED WITH MOJANG OR MICROSOFT. Minecraft is a trademark of Mojang Synergies AB. Tsumikaba uses no game art; its toy-brick lists are not affiliated with any toy company.",
         faq_extra=[("Is Tsumikaba made by Mojang or Microsoft?", "No. Tsumikaba is an independent app made by KoolHippo LLC. It is not an official Minecraft product and is not approved by or associated with Mojang or Microsoft."),
@@ -460,8 +460,8 @@ LONG = {
         about=["Otonikki plays the music files already on your computer, with no account and no streaming subscription. It keeps track of what you listen to, so you can see your top songs, artists and listening hours, and make a yearly recap card to share.",
                "The song diary lets you write down the moments behind the music, decorated with cute stickers and buddy characters. Your listening history stays on your device."],
         who="People with their own music collections who want stats and memories without streaming.",
-        shots=[("/img/shots/otonikki-now-v1.webp", 1280, 800, "Otonikki Now Playing screen with album art, an up-next queue and playback controls", ""),
-               ("/img/shots/otonikki-stats-v1.webp", 1280, 800, "Otonikki listening stats with minutes listened, top songs and a weekly chart", "")],
+        shots=[("/img/shots/otonikki-now-v1.jpg", 1280, 800, "Otonikki Now Playing screen with album art, an up-next queue and playback controls", ""),
+               ("/img/shots/otonikki-stats-v1.jpg", 1280, 800, "Otonikki listening stats with minutes listened, top songs and a weekly chart", "")],
         shot_note="Screens from the app in development. They may change before release."),
     "kirikaba": dict(
         title="Kirikaba: easy video editor with optional AI help",
@@ -483,25 +483,25 @@ LONG = {
         about=["Okikaba is an alarm clock with one job done well: waking you up on time. It is built to ring from deep sleep, after your phone restarts, and when the clock changes for time zones or daylight saving time. A “Will my alarm ring?” check finds settings that could block your alarm and fixes them in one tap.",
                "A sleepy lavender hippo keeps mornings gentle, and wake-up missions like quick math or “Boop the hippo” make sure you are really up. Ads never appear while your alarm rings or for 30 minutes after you wake, and a one-time purchase removes them. Okikaba is planned in eight languages."],
         who="Heavy sleepers, early risers and anyone who has ever missed an alarm.",
-        shots=[], phones=[("/img/shots/okikaba-list-v1.webp", "Okikaba alarm list with the sleepy hippo and the next alarm at 7:00 AM"),
-                          ("/img/shots/okikaba-ringing-v1.webp", "Okikaba ringing screen with the hippo, a Snooze 9 min button and Dismiss")]),
+        shots=[], phones=[("/img/shots/okikaba-list-v1.jpg", "Okikaba alarm list with the sleepy hippo and the next alarm at 7:00 AM"),
+                          ("/img/shots/okikaba-ringing-v1.jpg", "Okikaba ringing screen with the hippo, a Snooze 9 min button and Dismiss")]),
     "zenikaba": dict(
         title="Zenikaba: cute, private expense tracker for Android",
         desc="Zenikaba by KoolHippo LLC is a free, cute expense tracker for Android. Log spending in seconds, see where your money goes, and keep your records on your phone with no account or bank login. Coming soon to Google Play.",
         about=["Zenikaba makes tracking money feel friendly. Log spending and income in a few taps, set a monthly goal, and a tiny hippo shows how the month is going. Insights show spending by category and the last six months at a glance.",
                "Your records stay on your phone. There is no account, no sign-in and no bank connection. Add an app lock if you like, and save a backup file or a CSV export whenever you want. Zenikaba is planned in eight languages, with light and dark looks."],
         who="Anyone who wants a simple, private way to see where their money goes, without linking a bank.",
-        shots=[], phones=[("/img/shots/zenikaba-home-v1.webp", "Zenikaba home screen showing money spent this month, a spending goal ring and recent expenses"),
-                          ("/img/shots/zenikaba-insights-v1.webp", "Zenikaba insights screen with a spending by category chart"),
-                          ("/img/shots/zenikaba-dark-v1.webp", "Zenikaba home screen in dark mode")]),
+        shots=[], phones=[("/img/shots/zenikaba-home-v1.jpg", "Zenikaba home screen showing money spent this month, a spending goal ring and recent expenses"),
+                          ("/img/shots/zenikaba-insights-v1.jpg", "Zenikaba insights screen with a spending by category chart"),
+                          ("/img/shots/zenikaba-dark-v1.jpg", "Zenikaba home screen in dark mode")]),
     "mizukaba": dict(
         title="Mizukaba: cute water reminder app for Android",
         desc="Mizukaba by KoolHippo LLC is a free, cute water-drinking reminder for Android. Kaba the hippo's pool fills up as you drink, with gentle reminders, streaks and a 30-day calendar. Coming soon to Google Play.",
         about=["Mizukaba helps you drink enough water, with a little help from Kaba the hippo. Kaba sits in a pool that fills up every time you log a drink, and changes mood with your pace, from sleepy and thirsty to happily splashing.",
                "Gentle reminders arrive only while you are awake and step back after you drink. Streaks, a weekly chart and a 30-day calendar show your progress, and your drink history stays on your phone. Mizukaba is a wellness reminder, not a medical device, and gives no medical advice."],
         who="Anyone who forgets to drink water during a busy day.",
-        shots=[], phones=[("/img/shots/mizukaba-today-v1.webp", "Mizukaba today screen with Kaba the hippo floating in a pool and one-tap cup buttons"),
-                          ("/img/shots/mizukaba-history-v1.webp", "Mizukaba history screen with streaks, a weekly chart and a 30-day calendar")]),
+        shots=[], phones=[("/img/shots/mizukaba-today-v1.jpg", "Mizukaba today screen with Kaba the hippo floating in a pool and one-tap cup buttons"),
+                          ("/img/shots/mizukaba-history-v1.jpg", "Mizukaba history screen with streaks, a weekly chart and a 30-day calendar")]),
 }
 
 APP_FAQ = [
@@ -680,18 +680,18 @@ def nemukaba_pages():
         page(f"nemukaba-{kind}.html", f"Nemukaba {label}", f"{"How Nemukaba keeps your AWS account and data safe" if kind == "security" else label + " for Nemukaba"}, incident investigation software by KoolHippo LLC.",
              f"""<section class="wrap narrow legal">
   <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> <span aria-hidden="true">/</span> <a href="/nemukaba">Nemukaba</a> <span aria-hidden="true">/</span> <span aria-current="page">{label}</span></nav>
-  <div class="legal-head"><img src="/img/nemukaba/nemukaba-icon-256.webp" width="56" height="56" alt=""><h1>{title}</h1></div>
+  <div class="legal-head"><img src="/img/nemukaba/nemukaba-icon-256.png" width="56" height="56" alt=""><h1>{title}</h1></div>
 {body}
   <p class="meta">See also: {" &middot; ".join(f'<a href="/nemukaba/{k}">Nemukaba {l}</a>' for k, l in kinds if k != kind)} &middot; Questions: <a href="mailto:{CONTACT}">{CONTACT}</a></p>
 </section>""", nav_current="", canon_path=f"/nemukaba/{kind}")
         made.append(f"nemukaba/{kind}")
-    icon_img = ('<img class="nemu-icon" src="/img/nemukaba/nemukaba-icon-256.webp" srcset="/img/nemukaba/nemukaba-icon-512.webp 2x" '
+    icon_img = ('<img class="nemu-icon" src="/img/nemukaba/nemukaba-icon-256.png" srcset="/img/nemukaba/nemukaba-icon-512.png 2x" '
                 'width="128" height="128" alt="" fetchpriority="high">')
     # Phones get a close-up crop of the same screen, so the text stays readable at 320-430px wide.
     def shot(n, w, h, alt, lazy=True):
         pw, ph = NEMU_PHONE_CROPS[n]
-        return (f'<figure class="shot"><picture><source media="(max-width:40em)" srcset="/img/nemukaba/nemukaba-{n}-phone-v1.webp" '
-                f'width="{pw}" height="{ph}"><img src="/img/nemukaba/nemukaba-{n}-v3.webp" width="{w}" height="{h}"'
+        return (f'<figure class="shot"><picture><source media="(max-width:40em)" srcset="/img/nemukaba/nemukaba-{n}-phone-v1.jpg" '
+                f'width="{pw}" height="{ph}"><img src="/img/nemukaba/nemukaba-{n}-v3.jpg" width="{w}" height="{h}"'
                 f'{" loading=\"lazy\"" if lazy else ""} decoding="async" alt="{alt}"></picture></figure>')
     highlights = "".join(f'<li><h3>{h}</h3><p>{t}</p></li>' for h, t in NEMU_HIGHLIGHTS)
     trust = "".join(f'<li><h3>{h}</h3><p>{t}</p></li>' for h, t in NEMU_TRUST)
@@ -701,7 +701,7 @@ def nemukaba_pages():
             "with the evidence behind them. Runs in your own environment. In development.")
     ld_app = {"@type": "SoftwareApplication", "name": "Nemukaba", "applicationCategory": "DeveloperApplication",
               "operatingSystem": "Linux, Windows, Docker, Kubernetes", "url": SITE + "/nemukaba", "description": desc,
-              "image": SITE + "/img/nemukaba/nemukaba-icon-512.webp", "publisher": {"@id": SITE + "/#org"}}
+              "image": SITE + "/img/nemukaba/nemukaba-icon-512.png", "publisher": {"@id": SITE + "/#org"}}
     page("nemukaba.html", "Nemukaba: cloud incidents, explained", desc, f"""<section class="nemu-hero">
   <div class="wrap center">
     <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> <span aria-hidden="true">/</span> <a href="/cloud-security">Cloud &amp; Security</a> <span aria-hidden="true">/</span> <span aria-current="page">Nemukaba</span></nav>
@@ -768,7 +768,7 @@ def nemukaba_pages():
       <p class="tile-sub">Engineers get the full evidence, timeline and logs. IT managers get impact, cost, trends and printable reports, without raw logs.</p>
       <p class="caption">Role-based access is enforced on the server, with a tamper-evident audit log.</p>
     </div>
-    <div class="phones"><figure class="phone"><img src="/img/nemukaba/nemukaba-phone-v3.webp" width="540" height="919" loading="lazy" decoding="async" alt="The Nemukaba manager overview on a phone"></figure></div>
+    <div class="phones"><figure class="phone"><img src="/img/nemukaba/nemukaba-phone-v3.jpg" width="540" height="919" loading="lazy" decoding="async" alt="The Nemukaba manager overview on a phone"></figure></div>
   </div>
 </section>
 
@@ -822,7 +822,7 @@ def nemukaba_pages():
 CLOUD_DIR = pathlib.Path(__file__).parent.parent / "docs" / "cloud-security"
 CLOUD_TOOLS = [
     dict(id="nemukaba", name="Nemukaba", line="Incident investigation for cloud teams",
-         icon='<img src="/img/nemukaba/nemukaba-icon-256.webp" srcset="/img/nemukaba/nemukaba-icon-512.webp 2x" width="88" height="88" alt="" loading="lazy" decoding="async">',
+         icon='<img src="/img/nemukaba/nemukaba-icon-256.png" srcset="/img/nemukaba/nemukaba-icon-512.png 2x" width="88" height="88" alt="" loading="lazy" decoding="async">',
          intro="When an alarm fires, Nemukaba gathers the alarms, logs, recent deploys and cloud changes, and suggests in plain English what most likely happened and what to check next, with the evidence behind it.",
          feats=["Built for AWS: Amazon CloudWatch alarms, AWS CloudTrail and cost data, plus Kubernetes and GitLab",
                 "Security Watch flags risky changes like open ports, new admin rights and logging turned off",
@@ -846,7 +846,7 @@ def cloud_security_pages():
          "How KoolHippo cloud and security tools, including Nemukaba, keep your data in your own environment.",
          f"""<section class="wrap narrow legal">
   <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> <span aria-hidden="true">/</span> <a href="/cloud-security">Cloud &amp; Security</a> <span aria-hidden="true">/</span> <span aria-current="page">Trust</span></nav>
-  <div class="legal-head"><img src="/img/apps/koolhippo-v3-256.webp" width="56" height="56" alt=""><h1>{title}</h1></div>
+  <div class="legal-head"><img src="/img/apps/koolhippo-v3-256.png" width="56" height="56" alt=""><h1>{title}</h1></div>
 {body}
   <p class="meta">See also: <a href="/cloud-security">Cloud &amp; Security</a> &middot; <a href="/nemukaba/security">Nemukaba security</a> &middot; Questions: <a href="mailto:{CONTACT}">{CONTACT}</a></p>
 </section>""", nav_current="cloud-security.html", canon_path="/cloud-security/trust")
@@ -867,7 +867,7 @@ def cloud_security_pages():
     page("cloud-security.html", "Cloud & Security for AWS teams", desc, f"""<section class="wrap app-page">
   <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> <span aria-hidden="true">/</span> <span aria-current="page">Cloud &amp; Security</span></nav>
   <header class="app-hero">
-    <img src="/img/apps/koolhippo-v3-512.webp" width="128" height="128" alt="" fetchpriority="high">
+    <img src="/img/apps/koolhippo-v3-512.png" width="128" height="128" alt="" fetchpriority="high">
     <div>
       <h1>Cloud &amp; Security</h1>
       <p class="tagline">Tools for AWS cloud and security teams. They run in your own environment, and your data is never sent to KoolHippo.</p>
@@ -909,7 +909,7 @@ def build():
     <nav aria-label="Our apps"><ul class="icon-row">{icon_row}</ul></nav>
     <p class="icon-row-note">{len(APPS)} apps on the way. All in development.</p>
   </div>
-  <figure class="showcase"><img src="/img/showcase-v1-1320.webp" srcset="/img/showcase-v1-1320.webp 1320w, /img/showcase-v1.webp 2640w"
+  <figure class="showcase"><img src="/img/showcase-v1-1320.png" srcset="/img/showcase-v1-1320.png 1320w, /img/showcase-v1.png 2640w"
     sizes="(min-width:100em) 60vw, (min-width:75em) 72rem, 100vw" width="1320" height="720" decoding="async"
     alt="A peek at KoolHippo apps in development: Okikaba's alarm screen, Kurotone manga styles, the Mochikaba hippo, the Kiramote emote editor, and Zenikaba and Mizukaba on phones">
     <figcaption>Real screens from our apps in development.</figcaption></figure>
@@ -938,7 +938,7 @@ def build():
       <p class="links"><a href="/kurotone.html">Learn more<span class="sr"> about Kurotone</span></a><span class="soon-tag">Coming soon</span></p>
       <p class="caption">16 one-click styles planned, from clean anime lines to screentone and speed lines.</p>
     </div>
-    <figure class="shot shot-styles"><img src="/img/kurotone-styles.webp" width="956" height="672" loading="lazy" decoding="async"
+    <figure class="shot shot-styles"><img src="/img/kurotone-styles.jpg" width="956" height="672" loading="lazy" decoding="async"
       alt="Four Kurotone styles applied to the same still life: screentone, cel shading, focus lines and clean anime lines"></figure>
   </div>
 </section>
@@ -947,7 +947,7 @@ def build():
   <div class="wrap center">
     <h2 class="tile-title small">Practice that sticks.</h2>
     <p class="tile-sub">Timed gesture drawing, side-by-side practice and an accuracy score, planned for Kurotone.</p>
-    <figure class="shot"><img src="/img/kurotone-gesture-v2.webp" width="1280" height="504" loading="lazy" decoding="async"
+    <figure class="shot"><img src="/img/kurotone-gesture-v2.jpg" width="1280" height="504" loading="lazy" decoding="async"
       alt="Kurotone gesture drawing session with a timer, a reference picture and a drawing canvas"></figure>
   </div>
 </section>
@@ -962,8 +962,8 @@ def build():
       <p class="links"><a href="/kiramote.html">Learn more<span class="sr"> about Kiramote</span></a><span class="soon-tag">Coming soon</span></p>
       <p class="caption">Clean up, animate and export emotes from your own artwork. Designed to work offline, without uploading your art.</p>
     </div>
-    <figure class="shot"><picture><source media="(max-width:900px)" srcset="/img/kiramote-editor-phone.webp" width="880" height="686">
-      <img src="/img/kiramote-editor.webp" width="1280" height="800" loading="lazy" decoding="async"
+    <figure class="shot"><picture><source media="(max-width:900px)" srcset="/img/kiramote-editor-phone.jpg" width="880" height="686">
+      <img src="/img/kiramote-editor.jpg" width="1280" height="800" loading="lazy" decoding="async"
       alt="Kiramote editor cleaning up a cute cat emote with live dark and light chat previews"></picture></figure>
   </div>
 </section>
