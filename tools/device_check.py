@@ -73,8 +73,20 @@ with sync_playwright() as pw:
             types = []
             page.on("response", lambda r: types.append((r.headers.get("content-type", "").split(";")[0], r.url)) if "/img/" in r.url else None)
             for p in PAGES:
-                page.goto(f"{BASE}/{p}", wait_until="load")
-                problems = page.evaluate(JS)
+                problems = None
+                for attempt in (1, 2):  # one retry: a slow test server is not a site problem
+                    try:
+                        page.goto(f"{BASE}/{p}", wait_until="domcontentloaded", timeout=60000)
+                        try:
+                            page.wait_for_load_state("load", timeout=15000)
+                        except Exception:
+                            pass  # lazy images may still be loading; the scroll check below waits for them
+                        problems = page.evaluate(JS)
+                        break
+                    except Exception as e:
+                        err = str(e).splitlines()[0]
+                if problems is None:
+                    problems = ["page did not open: " + err]
                 problems += [f"image format {t} not allowed: {u}" for t, u in types if t and t not in OK_TYPES]
                 types.clear()
                 if problems:
