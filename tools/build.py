@@ -731,21 +731,21 @@ def nemukaba_pages():
         <p class="price"><strong>$699</strong> a month</p>
         <p class="note">or $8,388 a year</p>
         <ul class="ticks"><li>Unlimited cloud accounts and people</li><li>2 years of history</li><li>Single sign-on</li><li>AI explanations with an included monthly allowance</li></ul>
-        <p><a class="btn" href="#buy" data-paddle-price="PADDLE_PRICE_BUSINESS_MONTHLY" aria-disabled="true">Buy Business</a></p>
+        <p><a class="btn" href="#buy" data-paddle-price="PADDLE_PRICE_BUSINESS_MONTHLY" data-paddle-price-yearly="PADDLE_PRICE_BUSINESS_YEARLY" aria-disabled="true">Buy Business</a></p>
       </article>
       <article class="plan card">
         <h3>Enterprise</h3>
         <p class="price"><strong>$1,499</strong> a month</p>
         <p class="note">or $17,988 a year</p>
         <ul class="ticks"><li>Everything in Business</li><li>Priority support</li><li>Help connecting your tools</li><li>A larger AI allowance</li></ul>
-        <p><a class="btn" href="#buy" data-paddle-price="PADDLE_PRICE_ENTERPRISE_MONTHLY" aria-disabled="true">Buy Enterprise</a></p>
+        <p><a class="btn" href="#buy" data-paddle-price="PADDLE_PRICE_ENTERPRISE_MONTHLY" data-paddle-price-yearly="PADDLE_PRICE_ENTERPRISE_YEARLY" aria-disabled="true">Buy Enterprise</a></p>
       </article>
       <article class="plan card">
         <h3>Enterprise Plus</h3>
         <p class="price"><strong>$2,499</strong> a month</p>
         <p class="note">or $29,988 a year</p>
         <ul class="ticks"><li>Everything in Enterprise</li><li>Faster support response times</li><li>Onboarding help for your team</li><li>The largest AI allowance</li></ul>
-        <p><a class="btn" href="#buy" data-paddle-price="PADDLE_PRICE_ENTERPRISE_PLUS_MONTHLY" aria-disabled="true">Buy Enterprise Plus</a></p>
+        <p><a class="btn" href="#buy" data-paddle-price="PADDLE_PRICE_ENTERPRISE_PLUS_MONTHLY" data-paddle-price-yearly="PADDLE_PRICE_ENTERPRISE_PLUS_YEARLY" aria-disabled="true">Buy Enterprise Plus</a></p>
       </article>
       <article class="plan card">
         <h3>Large Enterprise</h3>
