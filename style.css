@@ -499,6 +499,6 @@ main section.wrap{padding-top:3rem;padding-bottom:3rem}
 .plan .note{margin:0 0 1rem}
 .plan ul{flex:1}
 .plan.featured{border-color:var(--purple);box-shadow:0 .6rem 1.4rem rgba(29,27,46,.10)}
-.btn[aria-disabled="true"]{opacity:.55;pointer-events:none}
+.btn[aria-disabled="true"]{background:#ebe9f3;color:#4a4760;border-color:#ebe9f3;pointer-events:none;cursor:default}
 .buy{text-align:left}
 .buy .btn{margin:.5rem 0 0}
