@@ -46,7 +46,15 @@ ORG = {"@type": "Organization", "@id": SITE + "/#org", "name": "KoolHippo LLC",
                   "https://www.tiktok.com/@koolhippo.studio", "https://www.threads.com/@koolhippo.studio"],
        "logo": SITE + "/apple-touch-icon.png", "email": CONTACT,
        "founder": {"@type": "Person", "name": "Wesly Goris"},
-       "address": {"@type": "PostalAddress", "addressRegion": "AL", "addressCountry": "US"},
+       # Same legal identity as the Alabama Secretary of State record, D-U-N-S, SAM.gov, AWS and Steam,
+       # so business verifiers (Apple, Microsoft, AWS, D&B) can match this site to the company.
+       "legalName": "KoolHippo LLC", "foundingDate": "2026-12-09",
+       "identifier": {"@type": "PropertyValue", "propertyID": "Alabama Secretary of State Entity ID",
+                      "value": "001-290-406"},
+       "address": {"@type": "PostalAddress", "addressLocality": "Madison", "addressRegion": "AL",
+                   "postalCode": "35758", "addressCountry": "US"},
+       "contactPoint": {"@type": "ContactPoint", "contactType": "customer support", "email": CONTACT,
+                        "availableLanguage": "en"},
        "description": "Independent Alabama software company making cute, simple apps for artists, creators and players."}
 
 
@@ -993,6 +1001,9 @@ def build():
     <dt>Legal name</dt><dd>KoolHippo LLC</dd>
     <dt>Type</dt><dd>Limited liability company</dd>
     <dt>State</dt><dd>Alabama, United States</dd>
+    <dt>Formed</dt><dd>December 9, 2026</dd>
+    <dt>Alabama entity ID</dt><dd>001-290-406</dd>
+    <dt>Location</dt><dd>Madison, Alabama 35758</dd>
     <dt>Founder &amp; owner</dt><dd>Wesly Goris</dd>
     <dt>Website</dt><dd>koolhippo.com</dd>
   </dl>
