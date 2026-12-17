@@ -660,7 +660,7 @@ NEMU_SHOTS = [
 NEMU_FAQ = [
     ("What is Nemukaba?", "Nemukaba is incident investigation software for DevOps, SRE and platform teams. When a cloud alarm fires, it brings together the related deploys, cloud changes, logs, security warnings and cost data, and suggests the most likely causes with the evidence behind each one."),
     ("Is Nemukaba available now?", "Not yet. Nemukaba is in development and not on sale. We are inviting a small number of U.S. teams to try it early. Email us if your team would like to be one of them."),
-    ("How much will it cost?", "Business is $699 a month, Enterprise is $1,499 a month and Enterprise Plus is $2,499 a month, or pay yearly. Large Enterprise plans are custom. AI use beyond your plan's allowance, paid support and custom integrations are extra. Buy on koolhippo.com through Paddle or on AWS Marketplace."),
+    ("How much will it cost?", "Business is $699 a month, Enterprise is $1,499 a month and Enterprise Plus is $2,499 a month, or pay yearly. Large Enterprise plans are custom. AI use beyond your plan's allowance, paid support and custom integrations are extra. Buy on koolhippo.com, with checkout by Paddle."),
     ("Can I get a refund?", "Yes. Orders on koolhippo.com have a 30-day money-back guarantee. See the Nemukaba Refund Policy. AWS Marketplace orders follow AWS Marketplace's refund process."),
     ("Where does Nemukaba run?", "In your own environment: your own cloud account, your own server with Docker or Kubernetes, or a Linux or Windows PC. Your data stays in your environment. It is never sent to KoolHippo. Alerts go only where you send them."),
     ("What does it work with?", "AWS first, including Amazon CloudWatch alarms and AWS CloudTrail. It also works with Kubernetes, GitLab, and alerts from tools such as Prometheus Alertmanager and Grafana. Microsoft Azure and Google Cloud support is in preview."),
@@ -706,7 +706,7 @@ def nemukaba_pages():
     <p class="nemu-headline">Know why it broke.</p>
     <p class="lead">{NEMU_PITCH}</p>
     <p class="cta"><a class="btn light" href="{pilot}">Request early access</a><a class="btn ghost" href="#how">See how it works</a></p>
-    <p class="nemu-status">In development. Not on sale yet.</p>
+    <p class="nemu-status">Launching soon.</p>
     {shot(*NEMU_SHOTS[0], lazy=False)}
   </div>
 </section>
@@ -825,10 +825,10 @@ def nemukaba_pages():
     <div class="buy card" id="buy">
       <h3>Add-ons</h3>
       <ul class="ticks"><li><strong>Extra AI usage</strong> beyond your plan's included allowance, billed by use. AI is off unless you turn it on.</li><li><strong>Paid support</strong> and <strong>custom integrations</strong>, quoted separately.</li></ul>
-      <h3>Two ways to buy</h3>
+      <h3>How to buy</h3>
       <ul class="ticks">
         <li><strong>Buy on koolhippo.com.</strong> Secure checkout by Paddle, our reseller and Merchant of Record, which handles payment, sales tax and invoices. Your license key arrives by email.</li>
-        <li><strong>Buy on AWS Marketplace.</strong> Subscribe with your AWS account and pay on your AWS bill. <a class="btn ghost" href="#AWS_MARKETPLACE_LISTING_URL" aria-disabled="true">Available on AWS Marketplace</a></li>
+        <li>An AWS Marketplace listing is planned.</li>
       </ul>
       <p class="note">30-day money-back guarantee on koolhippo.com orders. See the <a href="/nemukaba/refunds">Nemukaba Refund Policy</a> and <a href="/nemukaba/terms">Terms of Use</a>. Questions? Email <a href="mailto:{CONTACT}?subject=Nemukaba%20pricing">{CONTACT}</a>.</p>
     </div>
