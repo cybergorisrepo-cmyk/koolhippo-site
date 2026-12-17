@@ -222,7 +222,9 @@ main section.wrap{padding-top:3rem;padding-bottom:3rem}
 /* ---------- motion: scroll reveal (pure CSS, only where supported) ---------- */
 @supports (animation-timeline: view()){
   @media (prefers-reduced-motion:no-preference) and (min-width:40.01em){
-    .reveal > .wrap,.app-grid > li,.next{animation:rise linear both;animation-timeline:view();animation-range:entry 0% cover 25%}
+    .reveal > .wrap,.app-grid > li,.next{animation:rise linear both;animation-timeline:view();animation-range:entry 0% entry 50%}
+    /* finishes as soon as the item is fully on screen. The old "cover 25%" end could never be reached near the bottom of
+       the page on wide, short screens (ultrawide office monitors, 125-150% Windows zoom), so those items stayed faded. */
     @keyframes rise{from{opacity:0;transform:translateY(3rem) scale(.98)}to{opacity:1;transform:none}}
   }
 }
