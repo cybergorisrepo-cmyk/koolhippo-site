@@ -46,7 +46,15 @@ ORG = {"@type": "Organization", "@id": SITE + "/#org", "name": "KoolHippo LLC",
                   "https://www.tiktok.com/@koolhippo.studio", "https://www.threads.com/@koolhippo.studio"],
        "logo": SITE + "/apple-touch-icon.png", "email": CONTACT,
        "founder": {"@type": "Person", "name": "Wesly Goris"},
-       "address": {"@type": "PostalAddress", "addressRegion": "AL", "addressCountry": "US"},
+       # Same legal identity as the Alabama Secretary of State record, D-U-N-S, SAM.gov, AWS and Steam,
+       # so business verifiers (Apple, Microsoft, AWS, D&B) can match this site to the company.
+       "legalName": "KoolHippo LLC", "foundingDate": "2026-12-09",
+       "identifier": {"@type": "PropertyValue", "propertyID": "Alabama Secretary of State Entity ID",
+                      "value": "001-290-406"},
+       "address": {"@type": "PostalAddress", "addressLocality": "Madison", "addressRegion": "AL",
+                   "postalCode": "35758", "addressCountry": "US"},
+       "contactPoint": {"@type": "ContactPoint", "contactType": "customer support", "email": CONTACT,
+                        "availableLanguage": "en"},
        "description": "Independent Alabama software company making cute, simple apps for artists, creators and players."}
 
 
@@ -648,7 +656,7 @@ NEMU_FAQ = [
     ("Where does Nemukaba run?", "In your own environment: your own AWS account, your own server with Docker or Kubernetes, or a Windows or Linux PC. Your data stays in your environment. It is never sent to KoolHippo. Alerts go only where you send them."),
     ("What can it connect to?", "AWS first, with Amazon CloudWatch alarms and AWS CloudTrail. It also works with Kubernetes (EKS, AKS, GKE and others), GitLab, and alerts from tools such as Prometheus Alertmanager and Grafana. Microsoft Azure and Google Cloud are in preview, and it also reads DigitalOcean and Oracle Cloud costs. It runs on Docker, Linux and Windows."),
     ("What access does Nemukaba need?", "Read-only access to your cloud, through an AWS IAM role, so it never needs your access keys. GitLab connects with a token you create. Read-only by default. Allow merge requests only if you want drafted fixes, and a person always approves them."),
-    ("How much does Nemukaba cost?", "A Free plan for 1 cloud account and 3 people, Team at $149 a month and Business at $499 a month. Buy on koolhippo.com through Paddle or on AWS Marketplace."),
+    ("How much does Nemukaba cost?", "Professional is $249 a month, Business is $699 a month, and Enterprise starts at $1,499 a month. AI explanations, paid support and custom integrations are add-ons. Buy on koolhippo.com through Paddle or on AWS Marketplace."),
     ("Can I get a refund?", "Yes. Orders on koolhippo.com have a 30-day money-back guarantee. See the Nemukaba Refund Policy. AWS Marketplace orders follow AWS Marketplace's refund process."),
     ("Is there a free trial?", "Yes. Every install can start one 14-day Business trial, with no card and no sign-up. When it ends, Nemukaba goes back to the Free plan and keeps all your data."),
     ("Does Nemukaba use AI?", "Only if you turn it on. AI is off by default, and the built-in rules engine explains alarms without it. If you turn on AI, incident details go to the AI service you choose (Amazon Bedrock or Anthropic) under your own account, with secrets and personal data masked first."),
@@ -715,33 +723,39 @@ def nemukaba_pages():
   </div>
   <section class="pricing" id="pricing" aria-labelledby="pricing-h">
     <h2 id="pricing-h">Plans and pricing</h2>
-    <p class="lead">Prices in US dollars. Pay monthly, cancel any time. Every install can start a 14-day free Business trial: one click, no card, no sign-up.</p>
+    <p class="lead">Pay monthly, cancel any time. Every install can start a 14-day free Business trial: one click, no card, no sign-up.</p>
     <!-- DRAFT (not public): checkout buttons are placeholders until Paddle and AWS Marketplace are live. Paddle price IDs: TODO. -->
     <div class="plans">
-      <article class="plan card">
-        <h3>Free</h3>
-        <p class="price"><strong>$0</strong></p>
-        <ul class="ticks"><li>1 cloud account</li><li>3 people</li><li>30 days of history</li><li>Explanations from the built-in rules</li></ul>
-        <p><a class="btn ghost" href="#how-to-get">Get Nemukaba</a></p>
-      </article>
       <article class="plan card featured">
-        <h3>Team</h3>
-        <p class="price"><strong>$149</strong> a month</p>
-        <ul class="ticks"><li>5 cloud accounts</li><li>15 people</li><li>1 year of history</li><li>AI explanations</li></ul>
-        <p><a class="btn" href="#buy" data-paddle-price="PADDLE_PRICE_TEAM_MONTHLY" aria-disabled="true">Buy Team</a></p>
+        <h3>Professional</h3>
+        <p class="price"><strong>$249</strong> a month</p>
+        <ul class="ticks"><li>5 cloud accounts</li><li>15 people</li><li>1 year of history</li><li>Alarm explanations, Security Watch and cost tracking</li></ul>
+        <p><a class="btn" href="#buy" data-paddle-price="PADDLE_PRICE_PROFESSIONAL_MONTHLY" aria-disabled="true">Buy Professional</a></p>
       </article>
       <article class="plan card">
         <h3>Business</h3>
-        <p class="price"><strong>$499</strong> a month</p>
-        <ul class="ticks"><li>Unlimited cloud accounts</li><li>Unlimited people</li><li>2 years of history</li><li>AI explanations and single sign-on</li></ul>
+        <p class="price"><strong>$699</strong> a month</p>
+        <ul class="ticks"><li>Unlimited cloud accounts</li><li>Unlimited people</li><li>2 years of history</li><li>Single sign-on</li></ul>
         <p><a class="btn" href="#buy" data-paddle-price="PADDLE_PRICE_BUSINESS_MONTHLY" aria-disabled="true">Buy Business</a></p>
       </article>
+      <article class="plan card">
+        <h3>Enterprise</h3>
+        <p class="price">From <strong>$1,499</strong> a month</p>
+        <ul class="ticks"><li>Everything in Business</li><li>Custom terms and invoicing</li><li>Priority support options</li><li>Help with custom integrations</li></ul>
+        <p><a class="btn ghost" href="mailto:{CONTACT}?subject=Nemukaba%20Enterprise">Contact us</a></p>
+      </article>
     </div>
-    <p>Need more? Enterprise plans are coming later. Email <a href="mailto:{CONTACT}?subject=Nemukaba%20Enterprise">{CONTACT}</a>.</p>
+    <h3>Add-ons</h3>
+    <ul class="ticks">
+      <li><strong>AI explanations</strong>, billed by use. Off unless you turn it on.</li>
+      <li><strong>Paid support</strong> plans with faster replies.</li>
+      <li><strong>Custom integrations</strong> for tools we don't connect to yet.</li>
+    </ul>
+    <p>Prices in US dollars. Add-on prices are shown at checkout or in your quote. Questions? Email <a href="mailto:{CONTACT}?subject=Nemukaba%20pricing">{CONTACT}</a>.</p>
     <div class="buy card" id="buy">
       <h3 id="how-to-get">Two ways to buy</h3>
       <ul class="ticks">
-        <li><strong>Buy on koolhippo.com.</strong> Secure checkout by Paddle, our reseller and Merchant of Record, which handles payment, sales tax and invoices. Your license key arrives by email.</li>
+        <li><strong>Buy Professional or Business on koolhippo.com.</strong> Secure checkout by Paddle, our reseller and Merchant of Record, which handles payment, sales tax and invoices. Your license key arrives by email.</li>
         <li><strong>Buy on AWS Marketplace.</strong> Subscribe with your AWS account and pay on your AWS bill. <a class="btn ghost" href="#AWS_MARKETPLACE_LISTING_URL" aria-disabled="true">Available on AWS Marketplace</a></li>
       </ul>
       <p class="note">30-day money-back guarantee on koolhippo.com orders. See the <a href="/nemukaba/refunds">Nemukaba Refund Policy</a> and <a href="/nemukaba/terms">Terms of Use</a>.</p>
@@ -775,7 +789,7 @@ CLOUD_TOOLS = [
                 "Every answer shows its evidence, and a person approves every fix",
                 "Cost tracking, spike alerts and ways to save on your AWS bill",
                 "Read-only access by default, with a tamper-evident audit log"],
-         price="Free plan and a 14-day free trial. Planned pricing: Team $149/month, Business $499/month.",
+         price="14-day free trial. Professional $249/month, Business $699/month, Enterprise from $1,499/month.",
          links=[("/nemukaba", "About Nemukaba"), ("/nemukaba/security", "Nemukaba security")]),
 ]
 CLOUD_POINTS = [
@@ -1021,6 +1035,9 @@ def build():
     <dt>Legal name</dt><dd>KoolHippo LLC</dd>
     <dt>Type</dt><dd>Limited liability company</dd>
     <dt>State</dt><dd>Alabama, United States</dd>
+    <dt>Formed</dt><dd>December 9, 2026</dd>
+    <dt>Alabama entity ID</dt><dd>001-290-406</dd>
+    <dt>Location</dt><dd>Madison, Alabama 35758</dd>
     <dt>Founder &amp; owner</dt><dd>Wesly Goris</dd>
     <dt>Website</dt><dd>koolhippo.com</dd>
   </dl>
