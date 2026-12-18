@@ -125,7 +125,7 @@ def page(fname, title, desc, body, extra_ld=None, nav_current=None, canon_path=N
     <div class="foot-cols">
       <div><h2 class="foot-h">Apps</h2><div class="foot-apps">{foot_apps}</div></div>
       <div><h2 class="foot-h">Company</h2><a href="/about.html">About KoolHippo</a><a href="/open-source.html">Open source</a><a href="/contact.html">Contact &amp; support</a><a href="/contact.html#accessibility">Accessibility</a></div>
-      <div><h2 class="foot-h">For business</h2><a href="/cloud-security">Cloud &amp; Security</a></div>
+      <div><h2 class="foot-h">For business</h2><a href="/cloud-security">Cloud &amp; Security</a><a href="/nemukaba">Nemukaba</a><a href="/nemukaba/trial">Nemukaba free trial</a><a href="/nemukaba/refund">Nemukaba refunds</a></div>
       <div><h2 class="foot-h">Legal</h2><a href="/privacy.html">Privacy Policy</a><a href="/terms.html">Terms of Use</a></div>
       <div class="foot-follow"><h2 class="foot-h">Follow us</h2><div class="foot-social"><a href="https://www.youtube.com/@koolhippo" rel="me noopener">YouTube</a><a href="https://www.instagram.com/koolhippo.studio/" rel="me noopener">Instagram</a><a href="https://www.facebook.com/profile.php?id=61597189094221" rel="me noopener">Facebook</a><a href="https://x.com/koolhippostudio" rel="me noopener">X</a><a href="https://www.tiktok.com/@koolhippo.studio" rel="me noopener">TikTok</a><a href="https://www.threads.com/@koolhippo.studio" rel="me noopener">Threads</a><a href="{DISCORD}" rel="me noopener">Discord</a></div></div>
     </div>
@@ -666,8 +666,8 @@ NEMU_SHOTS = [
 NEMU_PHONE_CROPS = {"incident": (604, 472), "not-sure": (604, 258), "security": (612, 542), "costs": (514, 350)}
 NEMU_FAQ = [
     ("What is Nemukaba?", "Nemukaba is incident investigation software for DevOps, SRE and platform teams. When a cloud alarm fires, it brings together the related deploys, cloud changes, logs, security warnings and cost data, and suggests the most likely causes with the evidence behind each one."),
-    ("Is Nemukaba available now?", "Not yet. Nemukaba is in development and not on sale. We are inviting a small number of U.S. teams to try it early. Email us if your team would like to be one of them."),
-    ("How much will it cost?", "Pricing will be announced at launch."),
+    ("Can I try Nemukaba?", "Yes. Nemukaba is free for 14 days, then a license is needed. Your data is never deleted. Install it, connect your cloud and get your free trial key at koolhippo.com/nemukaba/trial. One free trial per cloud, and no payment details needed."),
+    ("How much does it cost?", "It depends on your team and the clouds you connect, so we give each team a quote. Email us or use the Get a quote button. Orders are invoiced through our reseller Paddle.com, and every purchase can be refunded within 30 days."),
     ("Where does Nemukaba run?", "In your own environment: your own cloud account, your own server with Docker or Kubernetes, or a Linux or Windows PC. Your data stays in your environment. It is never sent to KoolHippo. Alerts go only where you send them."),
     ("What does it work with?", "AWS first, including Amazon CloudWatch alarms and AWS CloudTrail. It also works with Kubernetes, GitLab, and alerts from tools such as Prometheus Alertmanager and Grafana. Microsoft Azure and Google Cloud support is in preview."),
     ("Does it replace our monitoring tools?", "No. Nemukaba works alongside the monitoring you already have. It helps your team investigate the alarms those tools raise."),
@@ -680,7 +680,7 @@ NEMU_FAQ = [
 def nemukaba_pages():
     import md
     made = []
-    kinds = (("privacy", "Privacy Policy"), ("terms", "Terms of Use"), ("security", "Security"))
+    kinds = (("privacy", "Privacy Policy"), ("terms", "Terms of Use"), ("refund", "Refund Policy"), ("security", "Security"))
     for kind, label in kinds:
         title, body = md.convert((NEMU_DIR / f"nemukaba-{kind}.md").read_text(encoding="utf-8"))
         page(f"nemukaba-{kind}.html", f"Nemukaba {label}", f"{"How Nemukaba keeps your AWS account and data safe" if kind == "security" else label + " for Nemukaba"}, incident investigation software by KoolHippo LLC.",
@@ -702,7 +702,8 @@ def nemukaba_pages():
     highlights = "".join(f'<li><h3>{h}</h3><p>{t}</p></li>' for h, t in NEMU_HIGHLIGHTS)
     trust = "".join(f'<li><h3>{h}</h3><p>{t}</p></li>' for h, t in NEMU_TRUST)
     steps = "".join(f'<li><h3>{h}</h3><p>{t}</p></li>' for h, t in NEMU_STEPS)
-    pilot = f"mailto:{CONTACT}?subject=Nemukaba%20early%20access"
+    trial = "/nemukaba/trial"
+    quote = f"mailto:{CONTACT}?subject=Nemukaba%20quote&body=Company%3A%0ATeam%20size%3A%0AClouds%20to%20connect%20(AWS%2C%20Azure%2C%20Google%20Cloud%2C%20OpenShift%2FKubernetes)%3A%0A"
     desc = ("Nemukaba by KoolHippo LLC helps engineers investigate cloud incidents from one place. It suggests likely causes "
             "with the evidence behind them. Runs in your own environment. In development.")
     ld_app = {"@type": "SoftwareApplication", "name": "Nemukaba", "applicationCategory": "DeveloperApplication",
@@ -715,8 +716,8 @@ def nemukaba_pages():
     <h1>Nemukaba</h1>
     <p class="nemu-headline">Know why it broke.</p>
     <p class="lead">{NEMU_PITCH}</p>
-    <p class="cta"><a class="btn light" href="{pilot}">Request early access</a><a class="btn ghost" href="#how">See how it works</a></p>
-    <p class="nemu-status">In development. Not on sale yet.</p>
+    <p class="cta"><a class="btn light" href="{trial}">Start free trial</a><a class="btn ghost" href="{quote}">Get a quote</a></p>
+    <p class="nemu-status">Free for 14 days, then a license is needed. Your data is never deleted.</p>
     {shot(*NEMU_SHOTS[0], lazy=False)}
   </div>
 </section>
@@ -799,9 +800,10 @@ def nemukaba_pages():
 <section class="nemu-cta" aria-labelledby="cta-h">
   <div class="wrap center">
     {icon_img.replace(' fetchpriority="high"', ' loading="lazy"')}
-    <h2 id="cta-h">Be one of the first teams.</h2>
-    <p class="lead">We are inviting a small number of U.S. DevOps, SRE and platform teams to try Nemukaba early and tell us what works.</p>
-    <p class="cta"><a class="btn light" href="{pilot}">Request early access</a></p>
+    <h2 id="cta-h">Try it on your own cloud.</h2>
+    <p class="lead">Free for 14 days, then a license is needed. Your data is never deleted. No payment details to start.</p>
+    <p class="cta"><a class="btn light" href="{trial}">Start free trial</a><a class="btn ghost" href="{quote}">Get a quote</a></p>
+    <p class="nemu-links links"><a href="/nemukaba/reviews">Read reviews</a></p>
   </div>
 </section>
 
@@ -812,10 +814,10 @@ def nemukaba_pages():
     <p>Questions, or something not working? Email us and a real person at KoolHippo LLC will answer, usually within two business days.</p>
     <p><a class="btn" href="mailto:{CONTACT}?subject=Nemukaba%20support">Email Nemukaba support</a></p>
     <ul class="ticks"><li>Found a security problem? Email <a href="mailto:security@koolhippo.com">security@koolhippo.com</a>. See <a href="/nemukaba/security">how Nemukaba keeps you safe</a>.</li><li>Please never send passwords, access keys or tokens by email.</li></ul>
-    <p class="support-links"><a href="/nemukaba/privacy">Nemukaba Privacy Policy</a><a href="/nemukaba/terms">Nemukaba Terms of Use</a><a href="/nemukaba/security">Nemukaba Security</a><a href="/contact.html#accessibility">Accessibility</a></p>
+    <p class="support-links"><a href="/nemukaba/privacy">Nemukaba Privacy Policy</a><a href="/nemukaba/terms">Nemukaba Terms of Use</a><a href="/nemukaba/refund">Refund Policy</a><a href="/nemukaba/security">Nemukaba Security</a><a href="/contact.html#accessibility">Accessibility</a></p>
   </section>
   <p class="shot-note">Screens from Nemukaba in development, using its built-in practice data. They may change before release.</p>
-  <p class="note">Nemukaba is made by KoolHippo LLC, Madison, AL. It is in development and not on sale yet. Features may change before release. Nemukaba is a trademark of KoolHippo LLC. AWS and Amazon Web Services are trademarks of Amazon.com, Inc. or its affiliates. Kubernetes, GitLab, Docker, Linux, Windows, Microsoft Azure, Microsoft Teams, Google Cloud and Slack are trademarks of their respective owners. KoolHippo LLC is not affiliated with, endorsed by or sponsored by these companies.</p>
+  <p class="note">Nemukaba is made and sold by KoolHippo LLC, Madison, AL. Orders are processed by our reseller Paddle.com, the Merchant of Record. Features may change between versions. Nemukaba is a trademark of KoolHippo LLC. AWS and Amazon Web Services are trademarks of Amazon.com, Inc. or its affiliates. Kubernetes, GitLab, Docker, Linux, Windows, Microsoft Azure, Microsoft Teams, Google Cloud and Slack are trademarks of their respective owners. KoolHippo LLC is not affiliated with, endorsed by or sponsored by these companies.</p>
 </section>""", extra_ld=[ld_app, faq_ld(NEMU_FAQ)], nav_current="cloud-security.html",
          og="og-nemukaba-v1.jpg", og_alt="Nemukaba by KoolHippo LLC: know why it broke. Cloud incident investigation, in development.")
     return made
@@ -835,7 +837,7 @@ CLOUD_TOOLS = [
                 "Every suggestion shows its evidence, and a person approves every fix",
                 "Cost tracking, spike alerts and suggested ways to save",
                 "Read-only access by default, with a tamper-evident audit log"],
-         links=[("/nemukaba", "About Nemukaba"), ("/nemukaba/security", "Nemukaba security")]),
+         links=[("/nemukaba", "About Nemukaba"), ("/nemukaba/trial", "Start free trial")]),
 ]
 CLOUD_POINTS = [
     ("Runs in your own environment", "Your AWS account, your servers or your own computers. Your data stays in your environment. It is never sent to KoolHippo."),
@@ -862,7 +864,7 @@ def cloud_security_pages():
         links = "".join(f'<a class="btn{" ghost" if i else ""}" href="{u}">{l}</a>' for i, (u, l) in enumerate(t["links"]))
         cards += f"""  <section class="card" id="{t['id']}" aria-labelledby="{t['id']}-h">
     <div class="app-hero">{t['icon']}<div><h2 id="{t['id']}-h">{t['name']}</h2><p class="tagline">{t['line']}</p>
-      <p class="tags"><span class="pill soon">Coming soon</span><span class="pill">In development</span></p></div></div>
+      <p class="tags"><span class="pill soon">Free 14-day trial</span><span class="pill">Get a quote</span></p></div></div>
     <p>{t['intro']}</p>
     <ul class="ticks">{feats}</ul>
     <p class="cta">{links}</p>
@@ -892,7 +894,7 @@ def cloud_security_pages():
     <p class="cta"><a class="btn" href="/cloud-security/trust">How we keep you safe</a><a class="btn ghost" href="mailto:{CONTACT}?subject=Cloud%20%26%20Security%20packet">Ask for the security packet</a></p>
   </section>
   <p class="note">KoolHippo LLC &middot; Madison, AL &middot; <a href="mailto:{CONTACT}">{CONTACT}</a></p>
-  <p class="note">These tools are in development and not on sale yet. Features may change before release. They help you meet your own security requirements; your organization decides whether they fit its rules. Nemukaba is a trademark of KoolHippo LLC. AWS, Amazon CloudWatch and AWS CloudTrail are trademarks of Amazon.com, Inc. or its affiliates; Kubernetes and GitLab are trademarks of their owners. KoolHippo LLC is not affiliated with or endorsed by these companies.</p>
+  <p class="note">Nemukaba is free for 14 days, then a license is needed; ask us for a quote. Features may change between versions. They help you meet your own security requirements; your organization decides whether they fit its rules. Nemukaba is a trademark of KoolHippo LLC. AWS, Amazon CloudWatch and AWS CloudTrail are trademarks of Amazon.com, Inc. or its affiliates; Kubernetes and GitLab are trademarks of their owners. KoolHippo LLC is not affiliated with or endorsed by these companies.</p>
 </section>""", nav_current="cloud-security.html")
 
 
@@ -1041,6 +1043,173 @@ def nemukaba_trial_pages():
 </section>""", nav_current="", canon_path="/nemukaba/trial/admin", noindex=True,
          script="/js/nemukaba-trial-admin-v1.js", connect=TRIAL_API)
     return ["nemukaba/trial"]
+
+
+# ---------- Nemukaba reviews (/nemukaba/reviews) + owner approval list (/nemukaba/reviews/admin) ----------
+# Owner rules 2026-12-18 (US FTC rule on fake reviews): real reviews only, every review waits for the owner's approval,
+# never hide a review because it is negative, label early testers and any free license or payment, no sample reviews.
+# The reviews service lives in tools/reviews-worker (NOT LIVE until the owner says OK).
+REVIEWS_API = "https://nemukaba-reviews.koolhippo.workers.dev"
+REVIEW_SIZES = [("1-10", "1 to 10 people"), ("11-50", "11 to 50"), ("51-200", "51 to 200"), ("201-1000", "201 to 1,000"),
+                ("1001-5000", "1,001 to 5,000"), ("5000+", "More than 5,000")]
+
+
+def nemukaba_review_pages():
+    crumbs = ('<nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> <span aria-hidden="true">/</span> '
+              '<a href="/nemukaba">Nemukaba</a> <span aria-hidden="true">/</span> <span aria-current="page">Reviews</span></nav>')
+    sizes = "".join(f'<option value="{v}">{l}</option>' for v, l in REVIEW_SIZES)
+    stars = "".join(
+        f'<input type="radio" id="r-star-{n}" name="rating" value="{n}" required><label for="r-star-{n}" title="{n} star{"s" if n > 1 else ""}">'
+        f'<span class="sr">{n} star{"s" if n > 1 else ""}</span><span aria-hidden="true">&#9733;</span></label>' for n in range(5, 0, -1))
+    filters = "".join(f'<button type="button" class="chip" data-filter="{n}" aria-pressed="false">{n}&#9733;</button>' for n in range(5, 0, -1))
+    desc = "Honest reviews of Nemukaba from the people who use and test it, good and bad. Every review is from a real user."
+    page("nemukaba-reviews.html", "Nemukaba reviews", desc, f"""<section class="trial-hero">
+  <div class="wrap center">
+    {crumbs}
+    <h1>What people say about Nemukaba.</h1>
+    <p class="lead">Honest reviews from the people who use and test Nemukaba. We show the low ratings too.</p>
+    <p class="cta"><a class="btn light" href="#write">Write a review</a><a class="btn ghost" href="/nemukaba/trial">Start free trial</a></p>
+  </div>
+</section>
+
+<section class="tile white rev-list-tile" aria-labelledby="list-h">
+  <div class="wrap" id="reviews" data-api="{REVIEWS_API}">
+    <h2 id="list-h" class="sr">Reviews</h2>
+    <noscript><p class="trial-msg">Reviews need JavaScript to load. You can still email us at <a href="mailto:{CONTACT}">{CONTACT}</a>.</p></noscript>
+    <div class="rev-empty card" id="rev-empty">
+      <h3>Be the first to review Nemukaba.</h3>
+      <p>No reviews yet. Try Nemukaba free for 14 days, then tell everyone what you really think.</p>
+      <p class="cta left"><a class="btn" href="/nemukaba/trial">Start free trial</a><a class="btn ghost" href="#write">Write a review</a></p>
+    </div>
+    <div class="rev-summary" id="rev-summary" hidden>
+      <div class="rev-score"><span class="rev-avg" id="rev-avg"></span><span class="rev-stars" id="rev-avg-stars" aria-hidden="true"></span><span class="rev-count" id="rev-count"></span></div>
+      <ul class="rev-bars" id="rev-bars"></ul>
+    </div>
+    <div class="rev-filters" id="rev-filters" role="group" aria-label="Show reviews by rating" hidden>
+      <button type="button" class="chip" data-filter="all" aria-pressed="true">All</button>{filters}
+    </div>
+    <p class="rev-showing" id="rev-showing" aria-live="polite" hidden></p>
+    <ol class="rev-items" id="rev-items"></ol>
+  </div>
+</section>
+
+<section class="tile light" id="write" aria-labelledby="write-h">
+  <div class="wrap trial-wrap">
+    <div class="trial-panel card">
+      <h2 id="write-h">Write a review</h2>
+      <form id="review-form" class="trial-form" data-api="{REVIEWS_API}" novalidate>
+        <fieldset class="field">
+          <legend>Your rating</legend>
+          <div class="star-input">{stars}</div>
+        </fieldset>
+        <div class="field">
+          <label for="r-name">Name to show</label>
+          <input id="r-name" name="name" type="text" autocomplete="name" maxlength="60" aria-describedby="r-name-help">
+          <p class="help" id="r-name-help">Shown with your review. Leave it empty, or tick the box, to show "Anonymous".</p>
+        </div>
+        <div class="field check">
+          <input id="r-anon" name="anonymous" type="checkbox">
+          <label for="r-anon">Post as Anonymous</label>
+        </div>
+        <div class="field">
+          <label for="r-role">Your role</label>
+          <input id="r-role" name="role" type="text" maxlength="80" required placeholder="For example: DevOps engineer">
+        </div>
+        <div class="field">
+          <label for="r-size">Company size</label>
+          <select id="r-size" name="size" required><option value="">Choose one</option>{sizes}</select>
+        </div>
+        <div class="field">
+          <label for="r-liked">What did you like?</label>
+          <textarea id="r-liked" name="liked" rows="4" maxlength="1500"></textarea>
+        </div>
+        <div class="field">
+          <label for="r-better">What could be better?</label>
+          <textarea id="r-better" name="better" rows="4" maxlength="1500"></textarea>
+        </div>
+        <fieldset class="field">
+          <legend>How did you use Nemukaba?</legend>
+          <div class="radio-list">
+            <label><input type="radio" name="relation" value="customer" checked> I'm a customer</label>
+            <label><input type="radio" name="relation" value="trial"> I used the free trial</label>
+            <label><input type="radio" name="relation" value="tester"> I'm an early tester</label>
+            <label><input type="radio" name="relation" value="pilot"> I'm in the pilot program</label>
+          </div>
+        </fieldset>
+        <fieldset class="field">
+          <legend>Did KoolHippo give you anything for this review or for testing?</legend>
+          <div class="radio-list">
+            <label><input type="radio" name="incentive" value="none" checked> No</label>
+            <label><input type="radio" name="incentive" value="free_license"> Yes, a free license</label>
+            <label><input type="radio" name="incentive" value="paid"> Yes, I was paid</label>
+          </div>
+          <p class="help">We show this next to your review. It never changes whether your review is shown.</p>
+        </fieldset>
+        <div class="field check">
+          <input id="r-staff" name="staff" type="checkbox">
+          <label for="r-staff">I work for KoolHippo LLC or I'm family of someone who does</label>
+        </div>
+        <div class="field">
+          <label for="r-email">Email (optional, never shown)</label>
+          <input id="r-email" name="email" type="email" autocomplete="email" maxlength="254" aria-describedby="r-email-help">
+          <p class="help" id="r-email-help">Only so we can check you are a real user or ask a question.</p>
+        </div>
+        <div class="field check">
+          <input id="r-used" name="used" type="checkbox" required>
+          <label for="r-used">I have actually used Nemukaba, and I agree that this review, my name (or "Anonymous"), role and company size can be shown publicly on koolhippo.com.</label>
+        </div>
+        <p class="trial-msg" id="review-msg" role="alert" hidden></p>
+        <button class="btn" type="submit" id="review-submit">Send my review</button>
+        <p class="help">See the <a href="/nemukaba/privacy">Nemukaba Privacy Policy</a>.</p>
+      </form>
+      <div class="trial-done" id="review-done" hidden tabindex="-1">
+        <h3>Thank you!</h3>
+        <p>Your review is in. We read every review before it goes up, usually within a few business days. We show critical reviews as well as good ones.</p>
+      </div>
+    </div>
+    <aside class="trial-side" aria-label="How reviews work">
+      <section class="card" aria-labelledby="rules-h">
+        <h2 id="rules-h">How reviews work</h2>
+        <ul class="ticks">
+          <li>Only people who have used Nemukaba can write a review.</li>
+          <li>We read each review before it goes up. We remove only spam, abuse, private details or fake reviews, never a review because it is negative.</li>
+          <li>Early testers and pilot teams are labelled "Early tester". If someone got a free license or was paid, we say so.</li>
+          <li>We never write, buy or pay for reviews, and we never use made-up names or sample reviews.</li>
+          <li>Reviews from KoolHippo staff or their family are labelled as such.</li>
+        </ul>
+      </section>
+    </aside>
+  </div>
+</section>
+
+<section class="wrap narrow">
+  <p class="note">Reviews are the opinions of their writers, not of KoolHippo LLC. Nemukaba is made and published by KoolHippo LLC, Madison, AL. Nemukaba suggests likely causes; your team decides. Questions about a review: <a href="mailto:{CONTACT}">{CONTACT}</a>. Nemukaba is a trademark of KoolHippo LLC.</p>
+</section>""", nav_current="cloud-security.html", canon_path="/nemukaba/reviews",
+         og="og-nemukaba-v1.jpg", og_alt="Nemukaba reviews by real users.",
+         script="/js/nemukaba-reviews-v1.js", connect=REVIEWS_API)
+
+    reasons = "".join(f'<option value="{v}">{l}</option>' for v, l in [
+        ("spam", "Spam"), ("abuse", "Abuse or hate"), ("private_data", "Private data (keys, names, account numbers)"),
+        ("not_a_real_user", "Not a real user / fake"), ("undisclosed_staff_or_family", "Staff or family, not disclosed"),
+        ("duplicate", "Duplicate")])
+    page("nemukaba-reviews-admin.html", "Nemukaba reviews (owner only)", "Private approval list for Nemukaba reviews.", f"""<section class="wrap trial-admin">
+  <h1>Reviews to approve</h1>
+  <p class="lead">Owner only. Type the admin token to load the list. The token stays in this tab only and is never saved.</p>
+  <p class="rev-rule"><strong>Rule:</strong> approve every real review, good or bad. Hide only spam, abuse, private data, fake or undisclosed staff/family reviews. Never hide a review because it is negative (US FTC rule).</p>
+  <form id="radmin-form" class="trial-form admin-form card" data-api="{REVIEWS_API}" novalidate>
+    <div class="field">
+      <label for="ra-token">Admin token</label>
+      <input id="ra-token" name="token" type="password" autocomplete="current-password" minlength="32" required>
+    </div>
+    <p class="cta left"><button class="btn" type="submit">Show reviews</button></p>
+    <p class="trial-msg" id="radmin-msg" role="alert" hidden></p>
+  </form>
+  <template id="reason-options">{reasons}</template>
+  <p class="admin-count" id="radmin-count" hidden></p>
+  <ol class="rev-items admin-items" id="radmin-items"></ol>
+</section>""", nav_current="", canon_path="/nemukaba/reviews/admin", noindex=True,
+         script="/js/nemukaba-reviews-admin-v1.js", connect=REVIEWS_API)
+    return ["nemukaba/reviews"]
 
 
 def build():
@@ -1262,7 +1431,7 @@ def build():
     app_pages()
     open_source_page()
     legal_made = legal_pages()
-    nemu_made = nemukaba_pages() + nemukaba_trial_pages()
+    nemu_made = nemukaba_pages() + nemukaba_trial_pages() + nemukaba_review_pages()
     cloud_security_pages()
 
     SUPPORT_ROWS = "".join(

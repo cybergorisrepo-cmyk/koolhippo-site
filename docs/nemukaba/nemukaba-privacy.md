@@ -41,6 +41,16 @@ only to give each cloud one free trial, to email you your key and to answer you.
 ads. You can ask us to delete your email and company name at any time; we keep the scrambled code so the same cloud
 does not get a second trial.
 
+If you buy a license on koolhippo.com, our reseller **Paddle.com** (the Merchant of Record) processes your order,
+payment, taxes and refunds under its own privacy notice. We receive your name, email, company, country and order
+details, never your full card details, and use them only to deliver your license key, send invoices, handle refunds
+and answer you. We keep order records as long as tax law requires.
+
+## 3a. Reviews
+If you write a review at [koolhippo.com/nemukaba/reviews](/nemukaba/reviews), we show your review, rating, role,
+company size and the name you chose (or "Anonymous"). The email you may add is never shown; we use it only to check you
+are a real user. Ask us any time to remove your review.
+
 ## 4. Your rights
 You control all data in your environment and can export or delete it any time (Settings > Back up, or the database
 itself). For the support emails and trial requests we hold, you can ask us to see, correct or delete them; we answer within 45 days. This
