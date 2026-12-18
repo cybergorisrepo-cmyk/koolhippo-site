@@ -32,7 +32,15 @@ SHORT = {"Android", "iPhone", "iPad", "office laptop", "1080p monitor", "1080p a
 OK_TYPES = {"image/png", "image/jpeg", "image/svg+xml", "image/x-icon", "image/vnd.microsoft.icon"}
 
 JS = """async () => {
+  // Live, Netlify "pretty URLs" rewrites /about.html to /about in every link. Do the same here so CSS that
+  // depends on a link's address behaves like the real site (2026-12-18: the phone menu was cut off live only).
+  for (const a of document.querySelectorAll('a[href$=".html"]')) { const h = a.getAttribute('href'); if (h.startsWith('/')) a.setAttribute('href', h.slice(0, -5)); }
+  await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
   const bad = [], H = () => document.documentElement.scrollHeight;
+  const menu = document.querySelector('.site-header nav');
+  if (menu && menu.scrollWidth > menu.clientWidth + 1) bad.push('top menu cut off: ' + menu.scrollWidth + 'px of links in ' + menu.clientWidth + 'px');
+  const bar = document.querySelector('.site-header .bar');
+  if (bar && bar.scrollWidth > bar.clientWidth + 1) bad.push('header too wide: ' + bar.scrollWidth + 'px in ' + bar.clientWidth + 'px');
   const seeThrough = e => { let o = 1; for (let x = e; x; x = x.parentElement) o *= parseFloat(getComputedStyle(x).opacity); return o; };
   const look = () => {
     for (const i of document.images) {

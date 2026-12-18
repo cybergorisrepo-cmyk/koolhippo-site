@@ -8,6 +8,12 @@ import html
 import re
 
 
+
+def _label(head, k):
+    """Plain-text column name for a cell, shown above it when phones stack a table into cards."""
+    txt = re.sub(r"[*_`]|\[([^\]]*)\]\([^)]*\)", r"\1", head[k]) if k < len(head) else ""
+    return txt.replace("&", "&amp;").replace('"', "&quot;").replace("<", "&lt;")
+
 def inline(text):
     t = html.escape(text, quote=True)  # quotes escaped too, so no text can break out of an href
     t = re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", t)
@@ -64,7 +70,7 @@ def convert(md, shift=1):
                 i += 1
             head, body = rows[0], rows[1:]
             out.append('<div class="table-wrap"><table><thead><tr>' + "".join(f'<th scope="col">{inline(c)}</th>' for c in head)
-                       + "</tr></thead><tbody>" + "".join("<tr>" + "".join(f"<td>{inline(c)}</td>" for c in r) + "</tr>" for r in body)
+                       + "</tr></thead><tbody>" + "".join("<tr>" + "".join(f'<td data-label="{_label(head, k)}">{inline(c)}</td>' for k, c in enumerate(r)) + "</tr>" for r in body)
                        + "</tbody></table></div>")
             continue
         elif re.match(r"^([-*]|\d+\.)\s+", s) and not ln.startswith("   "):
