@@ -504,3 +504,49 @@ main section.wrap{padding-top:3rem;padding-bottom:3rem}
   .nemu-hero .shot img,.nemu-split .shot img{border-radius:1rem;border:1px solid rgba(29,27,46,.08);box-shadow:0 1rem 2.5rem rgba(29,27,46,.16)!important}
   .tile.dark .nemu-split .shot img,.nemu-hero .shot img{border-color:rgba(255,255,255,.12);box-shadow:0 1rem 2.5rem rgba(0,0,0,.45)!important}
 }
+
+/* ---------- Nemukaba free trial key page + owner list ---------- */
+[hidden]{display:none!important}
+.trial-hero{background:radial-gradient(70rem 30rem at 50% 0%,#2c2f6e 0%,#181a3d 55%,#0f0e17 100%);color:#f5f4fa;padding:2rem 0 4.5rem}
+.trial-hero .crumbs{text-align:left;margin:0 0 2rem}
+.trial-hero .crumbs,.trial-hero .crumbs a{color:#aaa6be}
+.trial-hero .crumbs [aria-current]{color:#f5f4fa}
+.trial-hero h1{font-size:clamp(2.2rem,5.6vw,4rem);margin:.1em 0 .3em}
+.trial-hero .lead{color:#cfcce6}
+.trial-hero .btn.ghost{color:#f5f4fa;border-color:rgba(255,255,255,.3)}
+.trial-how .nemu-grid{margin-top:2.25rem}
+.trial-wrap{display:grid;gap:1.5rem;align-items:start}
+@media (min-width:64em){.trial-wrap{grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:2rem}}
+.trial-panel{padding:clamp(1.5rem,3vw,2.5rem);box-shadow:0 1.5rem 3rem rgba(29,27,46,.08)}
+.trial-panel h2,.trial-side h2{margin:0 0 1rem;font-size:clamp(1.4rem,2.6vw,1.9rem)}
+.trial-side{display:grid;gap:1.25rem}
+.trial-side .card{padding:1.5rem}
+.trial-side .ticks{margin:0}
+.trial-form .field{margin:0 0 1.15rem}
+.trial-form label{display:block;font-weight:600;margin:0 0 .35rem}
+.trial-form input[type=email],.trial-form input[type=text],.trial-form input[type=password],.trial-form textarea,.trial-key{display:block;width:100%;font:inherit;font-size:1rem;color:var(--ink);background:#fff;border:1.5px solid #d6d1ec;border-radius:.8rem;padding:.75rem .9rem;transition:border-color .2s,box-shadow .2s}
+.trial-form textarea,.trial-key{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;font-size:.92rem;resize:vertical;overflow-wrap:anywhere;word-break:break-all}
+.trial-form input:focus,.trial-form textarea:focus,.trial-key:focus{outline:none;border-color:var(--purple);box-shadow:0 0 0 .2rem rgba(91,75,214,.2)}
+.trial-form [aria-invalid=true]{border-color:#b3261e}
+.trial-form .help{color:var(--muted);font-size:.88rem;margin:.35rem 0 0}
+.trial-form .check{display:flex;gap:.7rem;align-items:flex-start}
+.trial-form .check input{width:1.3rem;height:1.3rem;margin:.2rem 0 0;flex:none;accent-color:var(--purple)}
+.trial-form .check label{font-weight:500;margin:0}
+.trial-form .btn,.trial-done .btn,.trial-used .btn{cursor:pointer;font-family:inherit}
+.trial-form button.btn{width:100%;padding:.9rem 1.5rem;font-size:1.02rem;margin:.25rem 0 .5rem}
+.trial-form button.btn:disabled{opacity:.6;cursor:progress;transform:none;box-shadow:none}
+button.btn:focus-visible,.trial-form input:focus-visible{outline:3px solid var(--purple);outline-offset:3px}
+.trial-msg{border-radius:.8rem;padding:.8rem 1rem;margin:0 0 1rem;background:var(--soft)}
+.trial-msg.is-error{background:#fdecee;color:#8a1c2b;border:1px solid #f4c7cd}
+.cta.left{justify-content:flex-start}
+.trial-done h3,.trial-used h3{font-size:clamp(1.3rem,2.4vw,1.7rem);margin:.2rem 0 .5rem}
+.trial-done:focus,.trial-used:focus{outline:none}
+.trial-key{background:var(--soft);margin:1rem 0 0}
+.trial-done .help,.trial-used .help{color:var(--muted);font-size:.9rem}
+.trial-admin{padding-top:2rem;padding-bottom:4rem}
+.admin-form{max-width:36rem;margin:1.5rem 0}
+.admin-form button.btn{width:auto;margin:0}
+.admin-count{font-weight:600}
+.admin-table td.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;font-size:.85rem;overflow-wrap:anywhere;word-break:break-all}
+@media (max-width:40em){.trial-hero{padding-bottom:3rem}.trial-form button.btn{white-space:normal}}
+@media (forced-colors:active){.trial-msg.is-error,.trial-form input,.trial-form textarea{border:1px solid CanvasText}}

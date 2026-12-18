@@ -15,7 +15,21 @@
     Permissions-Policy = "camera=(), microphone=(), geolocation=(), payment=(), usb=(), serial=(), bluetooth=(), hid=(), midi=(), display-capture=(), browsing-topics=(), interest-cohort=()"
     Cross-Origin-Opener-Policy = "same-origin"
     X-Permitted-Cross-Domain-Policies = "none"
-    Content-Security-Policy = "default-src 'none'; style-src 'self'; img-src 'self' data:; font-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'"
+    # script-src/connect-src are only here so the Nemukaba trial pages can run their one script and call the trial
+    # signing service. Every other page's own CSP (meta tag, made by tools/build.py) still blocks all scripts.
+    Content-Security-Policy = "default-src 'none'; script-src 'self'; connect-src https://nemukaba-trial.koolhippo.workers.dev; style-src 'self'; img-src 'self' data:; font-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'"
+
+# Owner-only list of trial keys: keep it out of search engines and caches.
+[[headers]]
+  for = "/nemukaba-trial-admin.html"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"
+    Cache-Control = "no-store"
+[[headers]]
+  for = "/nemukaba/trial/admin"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"
+    Cache-Control = "no-store"
 
 [[redirects]]
   from = "https://www.koolhippo.com/*"
@@ -178,6 +192,27 @@
 [[redirects]]
   from = "/nemukaba/terms/"
   to = "/nemukaba-terms.html"
+  status = 200
+  force = true
+# Nemukaba free trial key page + owner-only list (not linked from the menu).
+[[redirects]]
+  from = "/nemukaba/trial/admin"
+  to = "/nemukaba-trial-admin.html"
+  status = 200
+  force = true
+[[redirects]]
+  from = "/nemukaba/trial/admin/"
+  to = "/nemukaba-trial-admin.html"
+  status = 200
+  force = true
+[[redirects]]
+  from = "/nemukaba/trial"
+  to = "/nemukaba-trial.html"
+  status = 200
+  force = true
+[[redirects]]
+  from = "/nemukaba/trial/"
+  to = "/nemukaba-trial.html"
   status = 200
   force = true
 [[redirects]]

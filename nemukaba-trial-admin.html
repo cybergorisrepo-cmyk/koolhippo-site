@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; connect-src https://nemukaba-trial.koolhippo.workers.dev; style-src 'self'; img-src 'self' data:; font-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Nemukaba trials (owner only) | KoolHippo LLC</title>
+<meta name="description" content="Private list of Nemukaba trial keys given.">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#ffffff">
+<meta name="robots" content="noindex">
+<link rel="preload" href="/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/style.css?v=79b69b5d5f">
+<script src="/js/nemukaba-trial-admin-v1.js" defer></script>
+<meta property="og:site_name" content="KoolHippo LLC">
+<meta property="og:title" content="Nemukaba trials (owner only) | KoolHippo LLC">
+<meta property="og:description" content="Private list of Nemukaba trial keys given.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://koolhippo.com/nemukaba/trial/admin">
+<meta property="og:image" content="https://koolhippo.com/img/og/og-koolhippo-v3.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="KoolHippo LLC: Small apps. Big smiles. Screens from KoolHippo apps in development">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://koolhippo.com/img/og/og-koolhippo-v3.jpg">
+<meta name="twitter:image:alt" content="KoolHippo LLC: Small apps. Big smiles. Screens from KoolHippo apps in development">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap bar">
+    <a class="brand" href="/"><img class="logo" src="/img/apps/koolhippo-v3-256.png" width="40" height="40" alt=""><span>KoolHippo <small>LLC</small></span></a>
+    <nav aria-label="Main"><a class="nav-index" href="/">Home</a><a class="nav-about" href="/about.html">About</a><a class="nav-apps" href="/apps.html">Apps</a><a class="nav-open-source" href="/open-source.html">Open source</a><a class="nav-cloud-security" href="/cloud-security.html"><span class="nav-long">Cloud &amp; Security</span><span class="nav-short">Business</span></a><a class="nav-contact" href="/contact.html">Contact</a><a class="nav-privacy" href="/privacy.html">Privacy</a><a class="nav-terms" href="/terms.html">Terms</a></nav>
+  </div>
+</header>
+<main id="main">
+<section class="wrap trial-admin">
+  <h1>Trials given</h1>
+  <p class="lead">Owner only. Type the admin token to load the list. The token stays in this tab only and is never saved.</p>
+  <form id="admin-form" class="trial-form admin-form card" data-api="https://nemukaba-trial.koolhippo.workers.dev" novalidate>
+    <div class="field">
+      <label for="a-token">Admin token</label>
+      <input id="a-token" name="token" type="password" autocomplete="current-password" minlength="32" required>
+    </div>
+    <p class="cta left"><button class="btn" type="submit">Show trials</button><button class="btn ghost" type="button" id="admin-csv" hidden>Download CSV</button></p>
+    <p class="trial-msg" id="admin-msg" role="alert" hidden></p>
+  </form>
+  <p class="admin-count" id="admin-count" hidden></p>
+  <div class="table-wrap admin-table" id="admin-wrap" hidden>
+    <table>
+      <thead><tr><th scope="col">Date</th><th scope="col">Company</th><th scope="col">Email</th><th scope="col">Trial code</th><th scope="col">Ends</th><th scope="col">Key id</th></tr></thead>
+      <tbody id="admin-rows"></tbody>
+    </table>
+  </div>
+</section>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="foot-cols">
+      <div><h2 class="foot-h">Apps</h2><div class="foot-apps"><a href="/kurotone.html">Kurotone</a><a href="/kiramote.html">Kiramote</a><a href="/pochipad.html">Pochipad</a><a href="/mochikaba.html">Mochikaba</a><a href="/tsumikaba.html">Tsumikaba</a><a href="/otonikki.html">Otonikki</a><a href="/kirikaba.html">Kirikaba</a><a href="/kohikaba.html">Kohikaba</a><a href="/okikaba.html">Okikaba</a><a href="/zenikaba.html">Zenikaba</a><a href="/mizukaba.html">Mizukaba</a></div></div>
+      <div><h2 class="foot-h">Company</h2><a href="/about.html">About KoolHippo</a><a href="/open-source.html">Open source</a><a href="/contact.html">Contact &amp; support</a><a href="/contact.html#accessibility">Accessibility</a></div>
+      <div><h2 class="foot-h">For business</h2><a href="/cloud-security">Cloud &amp; Security</a></div>
+      <div><h2 class="foot-h">Legal</h2><a href="/privacy.html">Privacy Policy</a><a href="/terms.html">Terms of Use</a></div>
+      <div class="foot-follow"><h2 class="foot-h">Follow us</h2><div class="foot-social"><a href="https://www.youtube.com/@koolhippo" rel="me noopener">YouTube</a><a href="https://www.instagram.com/koolhippo.studio/" rel="me noopener">Instagram</a><a href="https://www.facebook.com/profile.php?id=61597189094221" rel="me noopener">Facebook</a><a href="https://x.com/koolhippostudio" rel="me noopener">X</a><a href="https://www.tiktok.com/@koolhippo.studio" rel="me noopener">TikTok</a><a href="https://www.threads.com/@koolhippo.studio" rel="me noopener">Threads</a><a href="https://discord.gg/2upfzVVbz" rel="me noopener">Discord</a></div></div>
+    </div>
+    <div class="foot-base">
+      <span>&copy; 2026 KoolHippo LLC. All rights reserved.</span>
+      <span>An Alabama limited liability company &middot; United States</span>
+    </div>
+    <p class="tm">Kurotone, Kiramote, Pochipad, Mochikaba, Tsumikaba, Otonikki, Kirikaba, Kohikaba, Okikaba, Zenikaba, Mizukaba, Masukaba, Pasukaba and KoolHippo are trademarks of KoolHippo LLC. Steam is a trademark of Valve Corporation. Android and Google Play are trademarks of Google LLC. Windows is a trademark of the Microsoft group of companies. These platform names are used only to describe where our apps are planned to be available; KoolHippo LLC is not affiliated with or endorsed by these companies. App screenshots are of our own software in development and may change.</p>
+  </div>
+</footer>
+</body>
+</html>

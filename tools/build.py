@@ -58,23 +58,28 @@ ORG = {"@type": "Organization", "@id": SITE + "/#org", "name": "KoolHippo LLC",
        "description": "Independent Alabama software company making cute, simple apps for artists, creators and players."}
 
 
-def page(fname, title, desc, body, extra_ld=None, nav_current=None, canon_path=None, og=None, og_alt=None):
-    """og: share-card file name under /img/og/ (1200x630), shown when the page is linked on social media."""
+def page(fname, title, desc, body, extra_ld=None, nav_current=None, canon_path=None, og=None, og_alt=None,
+         script=None, connect=None, noindex=False):
+    """og: share-card file name under /img/og/ (1200x630), shown when the page is linked on social media.
+    script: one same-site script file (e.g. /js/x-v1.js). Only pages that pass one may run scripts; every other
+    page keeps a CSP that blocks all scripts. connect: the one outside address that script may call."""
     nav_current = nav_current or fname
     url = SITE + canon_path if canon_path else clean_url(fname)
     # Menu links are hidden on small screens by class, never by href: Netlify rewrites /about.html to /about live.
     links = "".join(
         f'<a class="nav-{f[:-5]}" href="/{"" if f == "index.html" else f}"{" aria-current=\"page\"" if f == nav_current else ""}>{n}</a>'
         for f, n in NAV)
-    NOINDEX = '\n<meta name="robots" content="noindex">' if fname == "404.html" else ""
+    NOINDEX = '\n<meta name="robots" content="noindex">' if fname == "404.html" or noindex else ""
+    js_csp = (" script-src 'self';" + (f" connect-src {connect};" if connect else "")) if script else ""
+    js_tag = f'\n<script src="{script}" defer></script>' if script else ""
     full_title = "KoolHippo LLC | Cute, simple apps from Alabama" if fname == "index.html" else f"{title} | KoolHippo LLC"
-    canon = "" if fname == "404.html" else f'\n<link rel="canonical" href="{url}">'
+    canon = "" if fname == "404.html" or noindex else f'\n<link rel="canonical" href="{url}">'
     graph = [ORG]
     if fname == "index.html":
         graph.append({"@type": "WebSite", "@id": SITE + "/#site", "url": SITE + "/", "name": "KoolHippo",
                       "publisher": {"@id": SITE + "/#org"}, "inLanguage": "en-US"})
     graph += extra_ld or []
-    jsonld = "" if fname == "404.html" else ld({"@context": "https://schema.org", "@graph": graph})
+    jsonld = "" if fname == "404.html" or noindex else ld({"@context": "https://schema.org", "@graph": graph})
     foot_apps = "".join(f'<a href="/{a["id"]}.html">{a["name"]}</a>' for a in APPS)
     TM_NAMES = ", ".join([a["name"] for a in APPS] + ["Masukaba", "Pasukaba"])
     html = f"""<!DOCTYPE html>
@@ -82,7 +87,7 @@ def page(fname, title, desc, body, extra_ld=None, nav_current=None, canon_path=N
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self' data:; font-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';{js_csp} style-src 'self'; img-src 'self' data:; font-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>{full_title}</title>
 <meta name="description" content="{desc}">{canon}
@@ -90,7 +95,7 @@ def page(fname, title, desc, body, extra_ld=None, nav_current=None, canon_path=N
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta name="theme-color" content="#ffffff">{NOINDEX}
 <link rel="preload" href="/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/style.css?v={CSS_VER}">
+<link rel="stylesheet" href="/style.css?v={CSS_VER}">{js_tag}
 <meta property="og:site_name" content="KoolHippo LLC">
 <meta property="og:title" content="{full_title}">
 <meta property="og:description" content="{desc}">
@@ -891,6 +896,153 @@ def cloud_security_pages():
 </section>""", nav_current="cloud-security.html")
 
 
+# ---------- Nemukaba free trial key page (/nemukaba/trial) + owner-only list (/nemukaba/trial/admin) ----------
+# Owner decisions 2026-12-18: free 14-day trial, one per cloud, key made by the trial-only signing service (a Cloudflare
+# Worker in the nemukaba repo, tools/trial-key-worker). The app stays offline. NOT LIVE until the owner says OK.
+# Wording rules: no prices, no certification/compliance claims, AI "suggests", never "data never leaves your AWS
+# account", "Red Hat(R) OpenShift(R)" on first mention and no Red Hat logos, publisher KoolHippo LLC.
+# TRIAL_API is the signing service's address. Change it here only: it feeds the form and both pages' CSP.
+TRIAL_API = "https://nemukaba-trial.koolhippo.workers.dev"
+TRIAL_STEPS = [
+    ("Install and connect", "Install Nemukaba and connect your cloud: an AWS account, a Microsoft Azure subscription, "
+     "a Google Cloud project, or a Red Hat&reg; OpenShift&reg; or Kubernetes cluster."),
+    ("Copy your trial code", "Open <strong>Settings &gt; Plan</strong> and copy the trial code. It is a scrambled form of your "
+     "cloud ID. Your account number is not sent."),
+    ("Get your key", "Fill in the form below. Your 14-day trial key appears right away, and we email you a copy."),
+    ("Paste it in", "Paste the key into <strong>Settings &gt; Plan</strong>. That's it: the trial starts."),
+]
+
+
+def nemukaba_trial_pages():
+    steps = "".join(f"<li><h3>{h}</h3><p>{t}</p></li>" for h, t in TRIAL_STEPS)
+    talk = f"mailto:{CONTACT}?subject=Nemukaba%20trial%20question"
+    buy = f"mailto:{CONTACT}?subject=Buy%20a%20Nemukaba%20license"
+    crumbs = ('<nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> <span aria-hidden="true">/</span> '
+              '<a href="/nemukaba">Nemukaba</a> <span aria-hidden="true">/</span> <span aria-current="page">Free trial</span></nav>')
+    desc = ("Get a free 14-day trial key for Nemukaba, incident investigation software by KoolHippo LLC. "
+            "One trial per cloud. No payment details needed.")
+    page("nemukaba-trial.html", "Nemukaba free 14-day trial", desc, f"""<section class="trial-hero">
+  <div class="wrap center">
+    {crumbs}
+    <img class="nemu-icon" src="/img/nemukaba/nemukaba-icon-256.png" srcset="/img/nemukaba/nemukaba-icon-512.png 2x" width="128" height="128" alt="" fetchpriority="high">
+    <h1>Try Nemukaba free for 14 days.</h1>
+    <p class="lead">Get your free trial key in about a minute. No payment details, and nothing to cancel.</p>
+    <p class="cta"><a class="btn light" href="#get-key">Get my trial key</a><a class="btn ghost" href="#how-h">How it works</a></p>
+  </div>
+</section>
+
+<section class="tile white trial-how" aria-labelledby="how-h">
+  <div class="wrap center">
+    <p class="eyebrow">How it works</p>
+    <h2 id="how-h" class="tile-title small">Four steps to your key.</h2>
+    <ol class="nemu-grid nemu-steps">{steps}</ol>
+  </div>
+</section>
+
+<section class="tile light" id="get-key" aria-labelledby="form-h">
+  <div class="wrap trial-wrap">
+    <div class="trial-panel card">
+      <h2 id="form-h">Get your trial key</h2>
+      <noscript><p class="trial-msg is-error">This form needs JavaScript. You can also email <a href="{talk}">{CONTACT}</a> with your trial code, and we will send you a key.</p></noscript>
+      <form id="trial-form" class="trial-form" data-api="{TRIAL_API}" novalidate>
+        <div class="field">
+          <label for="t-email">Work email</label>
+          <input id="t-email" name="email" type="email" autocomplete="email" inputmode="email" maxlength="254" required aria-describedby="t-email-help">
+          <p class="help" id="t-email-help">We send a copy of your key here.</p>
+        </div>
+        <div class="field">
+          <label for="t-company">Company name</label>
+          <input id="t-company" name="company" type="text" autocomplete="organization" maxlength="120" required>
+        </div>
+        <div class="field">
+          <label for="t-code">Trial code</label>
+          <textarea id="t-code" name="code" rows="2" spellcheck="false" autocapitalize="off" autocomplete="off" maxlength="400" required aria-describedby="t-code-help" placeholder="NKT1."></textarea>
+          <p class="help" id="t-code-help">From Nemukaba: <strong>Settings &gt; Plan</strong>. It starts with NKT1.</p>
+        </div>
+        <div class="field check">
+          <input id="t-agree" name="agree" type="checkbox" required>
+          <label for="t-agree">I agree to the <a href="#trial-terms">trial terms</a> and the <a href="/nemukaba/terms">Nemukaba Terms of Use</a>.</label>
+        </div>
+        <p class="trial-msg" id="trial-msg" role="alert" hidden></p>
+        <button class="btn" type="submit" id="trial-submit">Get my free trial key</button>
+        <p class="help">By sending this form you share your work email, company name and trial code with KoolHippo LLC. See the <a href="/nemukaba/privacy">Nemukaba Privacy Policy</a>.</p>
+      </form>
+
+      <div class="trial-done" id="trial-done" hidden tabindex="-1">
+        <p class="eyebrow">Your trial key</p>
+        <h3 id="done-h">You're all set.</h3>
+        <p>Paste this key into <strong>Settings &gt; Plan</strong> in Nemukaba. It works until <strong id="trial-expires"></strong>.</p>
+        <label class="sr" for="trial-key">Trial key</label>
+        <textarea id="trial-key" class="trial-key" rows="5" readonly spellcheck="false"></textarea>
+        <p class="cta left"><button class="btn" type="button" id="trial-copy">Copy key</button></p>
+        <p class="help" id="trial-mailed">We emailed a copy to <strong id="trial-email"></strong>. Keep it somewhere safe.</p>
+      </div>
+
+      <div class="trial-used" id="trial-used" hidden tabindex="-1">
+        <h3>This cloud already had its free trial.</h3>
+        <p>Each cloud gets one free trial. We would love to help you keep going: talk to us about a longer look, or buy a license.</p>
+        <p class="cta left"><a class="btn" href="{talk}">Talk to us</a><a class="btn ghost" href="{buy}">Buy a license</a></p>
+      </div>
+    </div>
+
+    <aside class="trial-side" aria-label="About the trial">
+      <section class="card" id="trial-terms" aria-labelledby="terms-h">
+        <h2 id="terms-h">Trial terms</h2>
+        <ul class="ticks">
+          <li>One free trial per cloud: an AWS account, Azure subscription, Google Cloud project or cluster.</li>
+          <li>The trial lasts 14 days from the day your key is made. After that, a license is needed.</li>
+          <li>We don't ask for payment details, so nothing is ever charged when the trial ends.</li>
+          <li>The <a href="/nemukaba/terms">Nemukaba Terms of Use</a> apply during the trial.</li>
+        </ul>
+      </section>
+      <section class="card" aria-labelledby="private-h">
+        <h2 id="private-h">What we see</h2>
+        <ul class="ticks">
+          <li>The trial code is a scrambled form of your cloud ID. Your account number is not sent.</li>
+          <li>Nemukaba checks the key inside the app. It works offline and never calls KoolHippo.</li>
+          <li>We keep your work email, company name, trial code and the date, so each cloud gets one trial and we can answer you. We never sell them.</li>
+        </ul>
+      </section>
+    </aside>
+  </div>
+</section>
+
+<section class="wrap narrow">
+  <section class="support card" aria-labelledby="help-h">
+    <h2 id="help-h">Need a hand?</h2>
+    <p>No trial code yet, or something not working? Email us and a real person at KoolHippo LLC will answer, usually within two business days.</p>
+    <p><a class="btn" href="{talk}">Email {CONTACT}</a></p>
+    <ul class="ticks"><li>Please never send passwords, access keys or tokens by email. Your trial code is safe to share.</li></ul>
+    <p class="support-links"><a href="/nemukaba">About Nemukaba</a><a href="/nemukaba/privacy">Privacy Policy</a><a href="/nemukaba/terms">Terms of Use</a><a href="/nemukaba/security">Security</a></p>
+  </section>
+  <p class="note">Nemukaba is made and published by KoolHippo LLC, Madison, AL. It is in development; features may change. Nemukaba is a trademark of KoolHippo LLC. AWS is a trademark of Amazon.com, Inc. or its affiliates. Microsoft Azure is a trademark of the Microsoft group of companies. Google Cloud is a trademark of Google LLC. Red Hat and OpenShift are trademarks or registered trademarks of Red Hat, Inc. or its subsidiaries in the United States and other countries. Kubernetes is a registered trademark of The Linux Foundation. KoolHippo LLC is not affiliated with, endorsed by or sponsored by these companies.</p>
+</section>""", nav_current="cloud-security.html", canon_path="/nemukaba/trial",
+         og="og-nemukaba-v1.jpg", og_alt="Nemukaba by KoolHippo LLC: free 14-day trial.",
+         script="/js/nemukaba-trial-v1.js", connect=TRIAL_API)
+
+    page("nemukaba-trial-admin.html", "Nemukaba trials (owner only)", "Private list of Nemukaba trial keys given.", f"""<section class="wrap trial-admin">
+  <h1>Trials given</h1>
+  <p class="lead">Owner only. Type the admin token to load the list. The token stays in this tab only and is never saved.</p>
+  <form id="admin-form" class="trial-form admin-form card" data-api="{TRIAL_API}" novalidate>
+    <div class="field">
+      <label for="a-token">Admin token</label>
+      <input id="a-token" name="token" type="password" autocomplete="current-password" minlength="32" required>
+    </div>
+    <p class="cta left"><button class="btn" type="submit">Show trials</button><button class="btn ghost" type="button" id="admin-csv" hidden>Download CSV</button></p>
+    <p class="trial-msg" id="admin-msg" role="alert" hidden></p>
+  </form>
+  <p class="admin-count" id="admin-count" hidden></p>
+  <div class="table-wrap admin-table" id="admin-wrap" hidden>
+    <table>
+      <thead><tr><th scope="col">Date</th><th scope="col">Company</th><th scope="col">Email</th><th scope="col">Trial code</th><th scope="col">Ends</th><th scope="col">Key id</th></tr></thead>
+      <tbody id="admin-rows"></tbody>
+    </table>
+  </div>
+</section>""", nav_current="", canon_path="/nemukaba/trial/admin", noindex=True,
+         script="/js/nemukaba-trial-admin-v1.js", connect=TRIAL_API)
+    return ["nemukaba/trial"]
+
+
 def build():
     OUT.mkdir(parents=True, exist_ok=True)
     oss_mini = "".join(
@@ -1110,7 +1262,7 @@ def build():
     app_pages()
     open_source_page()
     legal_made = legal_pages()
-    nemu_made = nemukaba_pages()
+    nemu_made = nemukaba_pages() + nemukaba_trial_pages()
     cloud_security_pages()
 
     SUPPORT_ROWS = "".join(
