@@ -232,6 +232,454 @@
   status = 200
   force = true
 
+# Fewer failed requests (2026-12-17). Since PR 42 the site uses PNG/JPEG only, so old WebP image
+# addresses (still asked for by browser caches, search engines and old share previews) now point to
+# the PNG/JPEG copy, and older icon versions point to the current one.
+[[redirects]]
+  from = "/img/apps/kiramote-v2-256.webp"
+  to = "/img/apps/kiramote-v3-256.png"
+  status = 301
+
+[[redirects]]
+  from = "/img/apps/kiramote-v2-512.webp"
+  to = "/img/apps/kiramote-v3-512.png"
+  status = 301
+
+[[redirects]]
+  from = "/img/apps/kiramote-v3-256.webp"
+  to = "/img/apps/kiramote-v3-256.png"
+  status = 301
+
+[[redirects]]
+  from = "/img/apps/kiramote-v3-512.webp"
+  to = "/img/apps/kiramote-v3-512.png"
+  status = 301
+
+[[redirects]]
+  from = "/img/apps/kirikaba-v2-256.webp"
+  to = "/img/apps/kirikaba-v3-256.png"
+  status = 301
+
+[[redirects]]
+  from = "/img/apps/kirikaba-v2-512.webp"
+  to = "/img/apps/kirikaba-v3-512.png"
+  status = 301
+
+[[redirects]]
+  from = "/img/apps/kirikaba-v3-256.webp"
+  to = "/img/apps/kirikaba-v3-256.png"
+  status = 301
+
+[[redirects]]
+  from = "/img/apps/kirikaba-v3-512.webp"
+  to = "/img/apps/kirikaba-v3-512.png"
+  status = 301
+
+[[redirects]]
+  from = "/img/apps/kohikaba-v3-256.webp"
+  to = "/img/apps/kohikaba-v3-256.png"
+  status = 301
+
+[[redirects]]
+  from = "/img/apps/kohikaba-v3-512.webp"
+  to = "/img/apps/kohikaba-v3-512.png"
+  status = 301
+
+[[redirects]]
+  from = "/img/apps/koolhippo-v3-256.webp"
+  to = "/img/apps/koolhippo-v3-256.png"
+  status = 301
+
+[[redirects]]
+  from = "/img/apps/koolhippo-v3-512.webp"
+  to = "/img/apps/koolhippo-v3-512.png"
+  status = 301
+
+[[redirects]]
+  from = "/img/apps/kurotone-v2-256.webp"
+  to = "/img/apps/kurotone-v3-256.png"
+  status = 301
+
+[[redirects]]
+  from = "/img/apps/kurotone-v2-512.webp"
+  to = "/img/apps/kurotone-v3-512.png"
+  status = 301
+
+[[redirects]]
+  from = "/img/apps/kurotone-v3-256.webp"
+  to = "/img/apps/kurotone-v3-256.png"
+  status = 301
+
+[[redirects]]
+  from = "/img/apps/kurotone-v3-512.webp"
+  to = "/img/apps/kurotone-v3-512.png"
+  status = 301
+
+[[redirects]]
+  from = "/img/apps/mizukaba-v3-256.webp"
+  to = "/img/apps/mizukaba-v3-256.png"
+  status = 301
+
+[[redirects]]
+  from = "/img/apps/mizukaba-v3-512.webp"
+  to = "/img/apps/mizukaba-v3-512.png"
+  status = 301
+
+[[redirects]]
+  from = "/img/apps/mochikaba-v2-256.webp"
+  to = "/img/apps/mochikaba-v3-256.png"
+  status = 301
+
+[[redirects]]
+  from = "/img/apps/mochikaba-v2-512.webp"
+  to = "/img/apps/mochikaba-v3-512.png"
+  status = 301
+
+[[redirects]]
+  from = "/img/apps/mochikaba-v3-256.webp"
+  to = "/img/apps/mochikaba-v3-256.png"
+  status = 301
+
+[[redirects]]
+  from = "/img/apps/mochikaba-v3-512.webp"
+  to = "/img/apps/mochikaba-v3-512.png"
+  status = 301
+
+[[redirects]]
+  from = "/img/apps/okikaba-v3-256.webp"
+  to = "/img/apps/okikaba-v3-256.png"
+  status = 301
+
+[[redirects]]
+  from = "/img/apps/okikaba-v3-512.webp"
+  to = "/img/apps/okikaba-v3-512.png"
+  status = 301
+
+[[redirects]]
+  from = "/img/apps/otonikki-v2-256.webp"
+  to = "/img/apps/otonikki-v3-256.png"
+  status = 301
+
+[[redirects]]
+  from = "/img/apps/otonikki-v2-512.webp"
+  to = "/img/apps/otonikki-v3-512.png"
+  status = 301
+
+[[redirects]]
+  from = "/img/apps/otonikki-v3-256.webp"
+  to = "/img/apps/otonikki-v3-256.png"
+  status = 301
+
+[[redirects]]
+  from = "/img/apps/otonikki-v3-512.webp"
+  to = "/img/apps/otonikki-v3-512.png"
+  status = 301
+
+[[redirects]]
+  from = "/img/apps/pochipad-v2-256.webp"
+  to = "/img/apps/pochipad-v3-256.png"
+  status = 301
+
+[[redirects]]
+  from = "/img/apps/pochipad-v2-512.webp"
+  to = "/img/apps/pochipad-v3-512.png"
+  status = 301
+
+[[redirects]]
+  from = "/img/apps/pochipad-v3-256.webp"
+  to = "/img/apps/pochipad-v3-256.png"
+  status = 301
+
+[[redirects]]
+  from = "/img/apps/pochipad-v3-512.webp"
+  to = "/img/apps/pochipad-v3-512.png"
+  status = 301
+
+[[redirects]]
+  from = "/img/apps/tsumikaba-v3-256.webp"
+  to = "/img/apps/tsumikaba-v3-256.png"
+  status = 301
+
+[[redirects]]
+  from = "/img/apps/tsumikaba-v3-512.webp"
+  to = "/img/apps/tsumikaba-v3-512.png"
+  status = 301
+
+[[redirects]]
+  from = "/img/apps/zenikaba-v3-256.webp"
+  to = "/img/apps/zenikaba-v3-256.png"
+  status = 301
+
+[[redirects]]
+  from = "/img/apps/zenikaba-v3-512.webp"
+  to = "/img/apps/zenikaba-v3-512.png"
+  status = 301
+
+[[redirects]]
+  from = "/img/kiramote-editor-phone.webp"
+  to = "/img/kiramote-editor-phone.jpg"
+  status = 301
+
+[[redirects]]
+  from = "/img/kiramote-editor.webp"
+  to = "/img/kiramote-editor.jpg"
+  status = 301
+
+[[redirects]]
+  from = "/img/kurotone-gesture-v2.webp"
+  to = "/img/kurotone-gesture-v2.jpg"
+  status = 301
+
+[[redirects]]
+  from = "/img/kurotone-styles.webp"
+  to = "/img/kurotone-styles.jpg"
+  status = 301
+
+[[redirects]]
+  from = "/img/nemukaba/nemukaba-costs-phone-v1.webp"
+  to = "/img/nemukaba/nemukaba-costs-phone-v1.jpg"
+  status = 301
+
+[[redirects]]
+  from = "/img/nemukaba/nemukaba-costs-v3.webp"
+  to = "/img/nemukaba/nemukaba-costs-v3.jpg"
+  status = 301
+
+[[redirects]]
+  from = "/img/nemukaba/nemukaba-icon-256.webp"
+  to = "/img/nemukaba/nemukaba-icon-256.png"
+  status = 301
+
+[[redirects]]
+  from = "/img/nemukaba/nemukaba-icon-512.webp"
+  to = "/img/nemukaba/nemukaba-icon-512.png"
+  status = 301
+
+[[redirects]]
+  from = "/img/nemukaba/nemukaba-incident-phone-v1.webp"
+  to = "/img/nemukaba/nemukaba-incident-phone-v1.jpg"
+  status = 301
+
+[[redirects]]
+  from = "/img/nemukaba/nemukaba-incident-v3.webp"
+  to = "/img/nemukaba/nemukaba-incident-v3.jpg"
+  status = 301
+
+[[redirects]]
+  from = "/img/nemukaba/nemukaba-not-sure-phone-v1.webp"
+  to = "/img/nemukaba/nemukaba-not-sure-phone-v1.jpg"
+  status = 301
+
+[[redirects]]
+  from = "/img/nemukaba/nemukaba-not-sure-v3.webp"
+  to = "/img/nemukaba/nemukaba-not-sure-v3.jpg"
+  status = 301
+
+[[redirects]]
+  from = "/img/nemukaba/nemukaba-phone-v3.webp"
+  to = "/img/nemukaba/nemukaba-phone-v3.jpg"
+  status = 301
+
+[[redirects]]
+  from = "/img/nemukaba/nemukaba-security-phone-v1.webp"
+  to = "/img/nemukaba/nemukaba-security-phone-v1.jpg"
+  status = 301
+
+[[redirects]]
+  from = "/img/nemukaba/nemukaba-security-v3.webp"
+  to = "/img/nemukaba/nemukaba-security-v3.jpg"
+  status = 301
+
+[[redirects]]
+  from = "/img/og-koolhippo-v1.png"
+  to = "/img/og/og-koolhippo-v3.jpg"
+  status = 301
+
+[[redirects]]
+  from = "/img/oss/cryptolab-cipher-v2.webp"
+  to = "/img/oss/cryptolab-cipher-v2.jpg"
+  status = 301
+
+[[redirects]]
+  from = "/img/oss/cryptolab-ec-v2.webp"
+  to = "/img/oss/cryptolab-ec-v2.jpg"
+  status = 301
+
+[[redirects]]
+  from = "/img/oss/cryptolab-emulator-v1.webp"
+  to = "/img/oss/cryptolab-emulator-v1.jpg"
+  status = 301
+
+[[redirects]]
+  from = "/img/oss/cryptolab-hippo-coins-v2.webp"
+  to = "/img/oss/cryptolab-hippo-coins-v2.jpg"
+  status = 301
+
+[[redirects]]
+  from = "/img/oss/cryptolab-icon-v1-128.webp"
+  to = "/img/oss/cryptolab-icon-v1-128.png"
+  status = 301
+
+[[redirects]]
+  from = "/img/oss/cryptolab-icon-v1-256.webp"
+  to = "/img/oss/cryptolab-icon-v1-256.png"
+  status = 301
+
+[[redirects]]
+  from = "/img/oss/cryptolab-icon-v2-128.webp"
+  to = "/img/oss/cryptolab-icon-v2-128.png"
+  status = 301
+
+[[redirects]]
+  from = "/img/oss/cryptolab-icon-v2-256.webp"
+  to = "/img/oss/cryptolab-icon-v2-256.png"
+  status = 301
+
+[[redirects]]
+  from = "/img/oss/cryptolab-welcome-v2.webp"
+  to = "/img/oss/cryptolab-welcome-v2.jpg"
+  status = 301
+
+[[redirects]]
+  from = "/img/oss/masukaba-icon-v1-128.webp"
+  to = "/img/oss/masukaba-icon-v1-128.png"
+  status = 301
+
+[[redirects]]
+  from = "/img/oss/masukaba-icon-v1-256.webp"
+  to = "/img/oss/masukaba-icon-v1-256.png"
+  status = 301
+
+[[redirects]]
+  from = "/img/oss/masukaba-make-v1.webp"
+  to = "/img/oss/masukaba-make-v1.jpg"
+  status = 301
+
+[[redirects]]
+  from = "/img/oss/pasukaba-icon-v1-128.webp"
+  to = "/img/oss/pasukaba-icon-v1-128.png"
+  status = 301
+
+[[redirects]]
+  from = "/img/oss/pasukaba-icon-v1-256.webp"
+  to = "/img/oss/pasukaba-icon-v1-256.png"
+  status = 301
+
+[[redirects]]
+  from = "/img/oss/pasukaba-logo-v1.webp"
+  to = "/img/oss/pasukaba-logo-v1.jpg"
+  status = 301
+
+[[redirects]]
+  from = "/img/oss/pasukaba-sheet-v1.webp"
+  to = "/img/oss/pasukaba-sheet-v1.jpg"
+  status = 301
+
+[[redirects]]
+  from = "/img/shots/mizukaba-history-v1.webp"
+  to = "/img/shots/mizukaba-history-v1.jpg"
+  status = 301
+
+[[redirects]]
+  from = "/img/shots/mizukaba-today-v1.webp"
+  to = "/img/shots/mizukaba-today-v1.jpg"
+  status = 301
+
+[[redirects]]
+  from = "/img/shots/mochikaba-friends-v1.webp"
+  to = "/img/shots/mochikaba-friends-v1.jpg"
+  status = 301
+
+[[redirects]]
+  from = "/img/shots/mochikaba-moods-v1.webp"
+  to = "/img/shots/mochikaba-moods-v1.jpg"
+  status = 301
+
+[[redirects]]
+  from = "/img/shots/okikaba-list-v1.webp"
+  to = "/img/shots/okikaba-list-v1.jpg"
+  status = 301
+
+[[redirects]]
+  from = "/img/shots/okikaba-ringing-v1.webp"
+  to = "/img/shots/okikaba-ringing-v1.jpg"
+  status = 301
+
+[[redirects]]
+  from = "/img/shots/otonikki-now-v1.webp"
+  to = "/img/shots/otonikki-now-v1.jpg"
+  status = 301
+
+[[redirects]]
+  from = "/img/shots/otonikki-stats-v1.webp"
+  to = "/img/shots/otonikki-stats-v1.jpg"
+  status = 301
+
+[[redirects]]
+  from = "/img/shots/tsumikaba-craft-v1.webp"
+  to = "/img/shots/tsumikaba-craft-v1.jpg"
+  status = 301
+
+[[redirects]]
+  from = "/img/shots/tsumikaba-materials-v1.webp"
+  to = "/img/shots/tsumikaba-materials-v1.jpg"
+  status = 301
+
+[[redirects]]
+  from = "/img/shots/zenikaba-dark-v1.webp"
+  to = "/img/shots/zenikaba-dark-v1.jpg"
+  status = 301
+
+[[redirects]]
+  from = "/img/shots/zenikaba-home-v1.webp"
+  to = "/img/shots/zenikaba-home-v1.jpg"
+  status = 301
+
+[[redirects]]
+  from = "/img/shots/zenikaba-insights-v1.webp"
+  to = "/img/shots/zenikaba-insights-v1.jpg"
+  status = 301
+
+[[redirects]]
+  from = "/img/showcase-v1-1320.webp"
+  to = "/img/showcase-v1-1320.png"
+  status = 301
+
+[[redirects]]
+  from = "/img/showcase-v1.webp"
+  to = "/img/showcase-v1.png"
+  status = 301
+
+# Common addresses that browsers, phones and crawlers try on every site.
+[[redirects]]
+  from = "/security.txt"
+  to = "/.well-known/security.txt"
+  status = 301
+[[redirects]]
+  from = "/home"
+  to = "/"
+  status = 301
+[[redirects]]
+  from = "/index"
+  to = "/"
+  status = 301
+[[redirects]]
+  from = "/manifest.json"
+  to = "/site.webmanifest"
+  status = 301
+[[redirects]]
+  from = "/favicon-*"
+  to = "/apple-touch-icon.png"
+  status = 301
+[[redirects]]
+  from = "/android-chrome-*"
+  to = "/apple-touch-icon.png"
+  status = 301
+[[redirects]]
+  from = "/mstile-*"
+  to = "/apple-touch-icon.png"
+  status = 301
+
 [[headers]]
   for = "/fonts/*"
   [headers.values]

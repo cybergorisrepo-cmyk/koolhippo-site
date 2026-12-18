@@ -62,8 +62,9 @@ def page(fname, title, desc, body, extra_ld=None, nav_current=None, canon_path=N
     """og: share-card file name under /img/og/ (1200x630), shown when the page is linked on social media."""
     nav_current = nav_current or fname
     url = SITE + canon_path if canon_path else clean_url(fname)
+    # Menu links are hidden on small screens by class, never by href: Netlify rewrites /about.html to /about live.
     links = "".join(
-        f'<a href="/{"" if f == "index.html" else f}"{" aria-current=\"page\"" if f == nav_current else ""}>{n}</a>'
+        f'<a class="nav-{f[:-5]}" href="/{"" if f == "index.html" else f}"{" aria-current=\"page\"" if f == nav_current else ""}>{n}</a>'
         for f, n in NAV)
     NOINDEX = '\n<meta name="robots" content="noindex">' if fname == "404.html" else ""
     full_title = "KoolHippo LLC | Cute, simple apps from Alabama" if fname == "index.html" else f"{title} | KoolHippo LLC"
