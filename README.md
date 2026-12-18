@@ -18,6 +18,10 @@ big office monitors, ultrawides, 4K/5K TVs, including locked-down office and gov
 - Never hide content behind an animation: no opacity fade-ins (a scroll fade that never finished left icons see-through
   on ultrawide monitors), no `content-visibility`. Motion is decoration only.
 - Phones get readable close-ups of desktop screenshots, not shrunk desktop screens.
+- Never style a link by its address (`a[href="/about.html"]`): the live site's links read `/about`, not `/about.html`
+  (Netlify pretty URLs), so the rule works in testing and silently fails live. Use a class (`.nav-about`). The device
+  check rewrites links the same way and fails when the top menu is cut off.
+- Tables stack into one card per row on phones (column name above each answer); no sideways swiping.
 - Sizes in `sizes=` / `max-width` must work when the base font grows on big screens (use vw, cap in px).
 - Before merging: `python3 -m http.server 8811 &` then `python3 tools/device_check.py http://127.0.0.1:8811 chromium`.
   GitHub runs it in Chrome/Edge, Firefox and Safari engines on every pull request ("Every device check").
