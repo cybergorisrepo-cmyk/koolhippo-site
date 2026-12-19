@@ -676,7 +676,7 @@ NEMU_SHOTS = [
 NEMU_PHONE_CROPS = {"incident": (604, 472), "not-sure": (604, 258), "security": (612, 542), "costs": (514, 350)}
 # Quellio website demo (App/Dev is building it, owner 2026-12-19). Keep None until App/Dev + the owner approve the
 # link; then the "Try the demo" button appears. The demo follows the 14-day trial rules; never call it "uncrackable".
-QUELLIO_DEMO = None
+QUELLIO_DEMO = "/demos/quellio/"  # demos-repo PR 6, try-quellio.html 0.1.0 (sha256 a7c8bd27...)
 NEMU_FAQ = [
     ("What is Quellio?", "Quellio is incident investigation software for DevOps, SRE and platform teams. When a cloud alarm fires, it brings together the related deploys, cloud changes, logs, security warnings and cost data, and suggests the most likely causes with the evidence behind each one."),
     ("Is Quellio available now?", "Not yet. Quellio is in development and not on sale. We are inviting a small number of U.S. teams to try it early. Email us if your team would like to be one of them."),
@@ -813,9 +813,9 @@ def quellio_pages():
   <div class="wrap center">
     <p class="eyebrow">Free demo</p>
     <h2 id="demo-h" class="tile-title small">See it for yourself.</h2>
-    <p class="tile-sub">A free Quellio demo is on the way, so your team can try it for itself before talking to us.</p>
-    {f'<p class="cta"><a class="btn" href="{QUELLIO_DEMO}" rel="noopener">Try the Quellio demo</a></p>' if QUELLIO_DEMO else '<p class="links"><span class="soon-tag">Free demo coming soon</span></p>'}
-    <p class="caption">Want a look sooner? Request early access below and we will show you around.</p>
+    <p class="tile-sub">Take a guided tour of Quellio in your browser, with made-up practice incidents, costs and security warnings. No sign-in, nothing to install, and nothing to connect.</p>
+    {f'<p class="cta"><a class="btn" href="{QUELLIO_DEMO}">Try it in your browser</a></p>' if QUELLIO_DEMO else '<p class="links"><span class="soon-tag">Free demo coming soon</span></p>'}
+    <p class="caption">The demo is read-only and uses made-up data. To try Quellio on your own cloud, request early access below.</p>
   </div>
 </section>
 
