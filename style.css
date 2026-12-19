@@ -505,6 +505,24 @@ main section.wrap{padding-top:3rem;padding-bottom:3rem}
   .nemu-hero .shot img,.nemu-split .shot img{border-radius:1rem;border:1px solid rgba(29,27,46,.08);box-shadow:0 1rem 2.5rem rgba(29,27,46,.16)!important}
   .tile.dark .nemu-split .shot img,.nemu-hero .shot img{border-color:rgba(255,255,255,.12);box-shadow:0 1rem 2.5rem rgba(0,0,0,.45)!important}
 }
+/* Quellio illustrative estimate */
+.roi{display:grid;gap:1.25rem;margin:3rem 0 0;text-align:left;align-items:start}
+@media (min-width:56em){.roi{grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:1.75rem}.roi-out{position:sticky;top:6rem}}
+.roi-in{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:.4rem 1.4rem}
+.roi-in label{display:grid;grid-template-columns:minmax(0,1fr) 7.5rem;gap:.15rem 1rem;align-items:center;padding:1rem 0;border-bottom:1px solid var(--line)}
+.roi-in label:last-child{border-bottom:0}
+.roi-in span{font-weight:600;line-height:1.3}
+.roi-in small{grid-column:1;color:var(--muted);font-size:.85rem;line-height:1.35}
+.roi-in input{grid-column:2;grid-row:1/span 2;font:inherit;font-size:1.3rem;font-weight:700;color:var(--ink);text-align:right;border:1px solid var(--line);border-radius:.75rem;padding:.45rem .7rem;width:100%;box-sizing:border-box;background:var(--soft)}
+.roi-in input:focus{outline:3px solid rgba(91,75,214,.35);border-color:var(--purple)}
+.roi-out{background:var(--ink);color:#f5f4fa;border-radius:var(--radius);padding:1.6rem 1.75rem;display:grid;gap:.9rem}
+.roi-out p{margin:0;display:grid;gap:.1rem}
+.roi-out span{color:#bdb9d3;font-size:.95rem}
+.roi-out output{font-weight:700;font-size:1.35rem}
+.roi-out .big{padding-top:.6rem;border-top:1px solid rgba(255,255,255,.12)}
+.roi-out .big output{font-size:clamp(2rem,4vw,2.6rem);line-height:1.15;background:linear-gradient(90deg,#c4baff,#ffb3d1);-webkit-background-clip:text;background-clip:text;color:transparent}
+.roi-out .roi-year output{font-weight:500;font-size:1rem;color:#bdb9d3}
+.roi-note{max-width:46rem;margin:1.5rem auto 0}
 /* free test demo box on an app page (Kurotone on itch.io) */
 .demo-box{margin:1.5rem 0 0;padding:1.1rem 1.25rem;border:1px solid var(--line);border-radius:1.1rem;background:var(--soft);max-width:44rem}
 .demo-box p{margin:0 0 .8rem}

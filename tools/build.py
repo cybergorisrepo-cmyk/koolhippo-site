@@ -58,8 +58,9 @@ ORG = {"@type": "Organization", "@id": SITE + "/#org", "name": "KoolHippo LLC",
        "description": "Independent Alabama software company making cute, simple apps for artists, creators and players."}
 
 
-def page(fname, title, desc, body, extra_ld=None, nav_current=None, canon_path=None, og=None, og_alt=None):
-    """og: share-card file name under /img/og/ (1200x630), shown when the page is linked on social media."""
+def page(fname, title, desc, body, extra_ld=None, nav_current=None, canon_path=None, og=None, og_alt=None, script=None):
+    """og: share-card file name under /img/og/ (1200x630), shown when the page is linked on social media.
+    script: optional same-site script file (e.g. /js/x.js). Only that page's CSP allows scripts, and only from this site."""
     nav_current = nav_current or fname
     url = SITE + canon_path if canon_path else clean_url(fname)
     # Menu links are hidden on small screens by class, never by href: Netlify rewrites /about.html to /about live.
@@ -82,7 +83,7 @@ def page(fname, title, desc, body, extra_ld=None, nav_current=None, canon_path=N
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self' data:; font-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';{" script-src 'self';" if script else ""} style-src 'self'; img-src 'self' data:; font-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>{full_title}</title>
 <meta name="description" content="{desc}">{canon}
@@ -130,7 +131,7 @@ def page(fname, title, desc, body, extra_ld=None, nav_current=None, canon_path=N
     </div>
     <p class="tm">{TM_NAMES} and KoolHippo are trademarks of KoolHippo LLC. Steam is a trademark of Valve Corporation. Android and Google Play are trademarks of Google LLC. Windows is a trademark of the Microsoft group of companies. These platform names are used only to describe where our apps are planned to be available; KoolHippo LLC is not affiliated with or endorsed by these companies. App screenshots are of our own software in development and may change.</p>
   </div>
-</footer>
+</footer>{f'\n<script src="{script}" defer></script>' if script else ''}
 </body>
 </html>
 """
@@ -674,6 +675,23 @@ NEMU_SHOTS = [
     ("costs", 1280, 800, "The Quellio cost view showing spend, a month-end estimate and a cost spike linked to changes"),
 ]
 NEMU_PHONE_CROPS = {"incident": (604, 472), "not-sure": (604, 258), "security": (612, 542), "costs": (514, 350)}
+# Illustrative time estimate on /quellio (js/quellio-estimate-v1.js does the same math live).
+# Example numbers only, clearly labeled; no prices, no promised savings.
+NEMU_ROI = [  # key, label, default, step, max, hint
+    ("incidents", "Incidents your team investigates each month", 20, 1, 10000, "Alarms that need a person to dig in"),
+    ("people", "People pulled into each one", 2, 1, 100, "On-call engineer plus helpers"),
+    ("hrs", "Hours each person spends finding the cause", 1.5, 0.25, 100, "Before the fix, not the fix itself"),
+    ("share", "Share of that time saved (%)", 25, 5, 100, "Your assumption. Try a low number."),
+    ("rate", "Cost of an engineer hour (US$)", 100, 5, 1000, "Salary plus overhead, per hour"),
+]
+
+def nemu_roi(v):
+    hours = v["incidents"] * v["people"] * v["hrs"]
+    saved = hours * v["share"] / 100
+    num = lambda x: f"{x:,.1f}".rstrip("0").rstrip(".")
+    return {"hours": f"{num(hours)} h/month", "saved": f"{num(saved)} h/month",
+            "value": f"${saved * v['rate']:,.0f}/month", "year": f"About ${saved * v['rate'] * 12:,.0f} a year of engineer time"}
+
 NEMU_FAQ = [
     ("What is Quellio?", "Quellio is incident investigation software for DevOps, SRE and platform teams. When a cloud alarm fires, it brings together the related deploys, cloud changes, logs, security warnings and cost data, and suggests the most likely causes with the evidence behind each one."),
     ("Is Quellio available now?", "Not yet. Quellio is in development and not on sale. We are inviting a small number of U.S. teams to try it early. Email us if your team would like to be one of them."),
@@ -713,6 +731,7 @@ def quellio_pages():
     trust = "".join(f'<li><h3>{h}</h3><p>{t}</p></li>' for h, t in NEMU_TRUST)
     steps = "".join(f'<li><h3>{h}</h3><p>{t}</p></li>' for h, t in NEMU_STEPS)
     pilot = f"mailto:{CONTACT}?subject=Quellio%20early%20access"
+    roi0 = nemu_roi({k: v for k, _, v, _, _, _ in NEMU_ROI})
     desc = ("Quellio by KoolHippo LLC helps engineers investigate cloud incidents from one place. It suggests likely causes "
             "with the evidence behind them. Runs in your own environment. In development.")
     ld_app = {"@type": "SoftwareApplication", "name": "Quellio", "applicationCategory": "DeveloperApplication",
@@ -806,6 +825,26 @@ def quellio_pages():
   </div>
 </section>
 
+<section class="tile light" id="estimate" aria-labelledby="roi-h">
+  <div class="wrap center">
+    <p class="eyebrow">Illustrative estimate</p>
+    <h2 id="roi-h" class="tile-title small">What is investigation time worth to your team?</h2>
+    <p class="tile-sub">Change the example numbers to match your team. This is a rough what-if, not a promise: real results depend on your systems, your alarms and your people.</p>
+    <form class="roi" id="roi" aria-describedby="roi-note">
+      <div class="roi-in">
+        {"".join(f'<label for="roi-{k}"><span>{l}</span><input id="roi-{k}" name="{k}" type="number" inputmode="decimal" min="0" max="{mx}" step="{st}" value="{v}"><small>{hint}</small></label>' for k, l, v, st, mx, hint in NEMU_ROI)}
+      </div>
+      <div class="roi-out" aria-live="polite">
+        <p><span>Investigation time today</span><output id="roi-hours" for="roi-incidents roi-people roi-hrs">{roi0["hours"]}</output></p>
+        <p><span>Time back if that share is saved</span><output id="roi-saved" for="roi-hours roi-share">{roi0["saved"]}</output></p>
+        <p class="big"><span>Value of that time</span><output id="roi-value" for="roi-saved roi-rate">{roi0["value"]}</output></p>
+        <p class="roi-year"><output id="roi-year">{roi0["year"]}</output></p>
+      </div>
+    </form>
+    <p class="caption roi-note" id="roi-note">Illustrative only. No guarantee of time or cost savings. The estimate uses only the numbers above: investigation hours = incidents &times; people &times; hours each; time back = that &times; your share; value = time back &times; hourly cost. It does not include Quellio&rsquo;s price, setup time or other costs. The math runs in your browser, and nothing you type is sent anywhere.</p>
+  </div>
+</section>
+
 <section class="nemu-cta" aria-labelledby="cta-h">
   <div class="wrap center">
     {icon_img.replace(' fetchpriority="high"', ' loading="lazy"')}
@@ -827,7 +866,8 @@ def quellio_pages():
   <p class="shot-note">Screens from Quellio in development, using its built-in practice data. They may change before release.</p>
   <p class="note">Quellio is made by KoolHippo LLC, Madison, AL. It is in development and not on sale yet. Features may change before release. Quellio is a trademark of KoolHippo LLC. AWS and Amazon Web Services are trademarks of Amazon.com, Inc. or its affiliates. Kubernetes, GitLab, Docker, Linux, Windows, Microsoft Azure, Microsoft Teams, Google Cloud and Slack are trademarks of their respective owners. KoolHippo LLC is not affiliated with, endorsed by or sponsored by these companies.</p>
 </section>""", extra_ld=[ld_app, faq_ld(NEMU_FAQ)], nav_current="cloud-security.html",
-         og="og-quellio-v1.jpg", og_alt="Quellio by KoolHippo LLC: know why it broke. Cloud incident investigation, in development.")
+         og="og-quellio-v1.jpg", og_alt="Quellio by KoolHippo LLC: know why it broke. Cloud incident investigation, in development.",
+         script="/js/quellio-estimate-v1.js")
     return made
 
 # ---------- Cloud & Security: business tools for AWS cloud and security teams ----------

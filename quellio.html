@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self' data:; font-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Quellio: cloud incidents, explained | KoolHippo LLC</title>
 <meta name="description" content="Quellio by KoolHippo LLC helps engineers investigate cloud incidents from one place. It suggests likely causes with the evidence behind them. Runs in your own environment. In development.">
@@ -12,7 +12,7 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta name="theme-color" content="#ffffff">
 <link rel="preload" href="/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/style.css?v=88969cccb0">
+<link rel="stylesheet" href="/style.css?v=64bb235cff">
 <meta property="og:site_name" content="KoolHippo LLC">
 <meta property="og:title" content="Quellio: cloud incidents, explained | KoolHippo LLC">
 <meta property="og:description" content="Quellio by KoolHippo LLC helps engineers investigate cloud incidents from one place. It suggests likely causes with the evidence behind them. Runs in your own environment. In development.">
@@ -124,6 +124,26 @@
   </div>
 </section>
 
+<section class="tile light" id="estimate" aria-labelledby="roi-h">
+  <div class="wrap center">
+    <p class="eyebrow">Illustrative estimate</p>
+    <h2 id="roi-h" class="tile-title small">What is investigation time worth to your team?</h2>
+    <p class="tile-sub">Change the example numbers to match your team. This is a rough what-if, not a promise: real results depend on your systems, your alarms and your people.</p>
+    <form class="roi" id="roi" aria-describedby="roi-note">
+      <div class="roi-in">
+        <label for="roi-incidents"><span>Incidents your team investigates each month</span><input id="roi-incidents" name="incidents" type="number" inputmode="decimal" min="0" max="10000" step="1" value="20"><small>Alarms that need a person to dig in</small></label><label for="roi-people"><span>People pulled into each one</span><input id="roi-people" name="people" type="number" inputmode="decimal" min="0" max="100" step="1" value="2"><small>On-call engineer plus helpers</small></label><label for="roi-hrs"><span>Hours each person spends finding the cause</span><input id="roi-hrs" name="hrs" type="number" inputmode="decimal" min="0" max="100" step="0.25" value="1.5"><small>Before the fix, not the fix itself</small></label><label for="roi-share"><span>Share of that time saved (%)</span><input id="roi-share" name="share" type="number" inputmode="decimal" min="0" max="100" step="5" value="25"><small>Your assumption. Try a low number.</small></label><label for="roi-rate"><span>Cost of an engineer hour (US$)</span><input id="roi-rate" name="rate" type="number" inputmode="decimal" min="0" max="1000" step="5" value="100"><small>Salary plus overhead, per hour</small></label>
+      </div>
+      <div class="roi-out" aria-live="polite">
+        <p><span>Investigation time today</span><output id="roi-hours" for="roi-incidents roi-people roi-hrs">60 h/month</output></p>
+        <p><span>Time back if that share is saved</span><output id="roi-saved" for="roi-hours roi-share">15 h/month</output></p>
+        <p class="big"><span>Value of that time</span><output id="roi-value" for="roi-saved roi-rate">$1,500/month</output></p>
+        <p class="roi-year"><output id="roi-year">About $18,000 a year of engineer time</output></p>
+      </div>
+    </form>
+    <p class="caption roi-note" id="roi-note">Illustrative only. No guarantee of time or cost savings. The estimate uses only the numbers above: investigation hours = incidents &times; people &times; hours each; time back = that &times; your share; value = time back &times; hourly cost. It does not include Quellio&rsquo;s price, setup time or other costs. The math runs in your browser, and nothing you type is sent anywhere.</p>
+  </div>
+</section>
+
 <section class="nemu-cta" aria-labelledby="cta-h">
   <div class="wrap center">
     <img class="nemu-icon" src="/img/quellio/quellio-icon-256.png" srcset="/img/quellio/quellio-icon-512.png 2x" width="128" height="128" alt="" loading="lazy">
@@ -162,5 +182,6 @@
     <p class="tm">Kurotone, Kiramote, Pochipad, Hipplo, Stackzo, Bopzo, Splizo, Kofio, Risey, Centzo, Glugly, Kodzy, Idzy and KoolHippo are trademarks of KoolHippo LLC. Steam is a trademark of Valve Corporation. Android and Google Play are trademarks of Google LLC. Windows is a trademark of the Microsoft group of companies. These platform names are used only to describe where our apps are planned to be available; KoolHippo LLC is not affiliated with or endorsed by these companies. App screenshots are of our own software in development and may change.</p>
   </div>
 </footer>
+<script src="/js/quellio-estimate-v1.js" defer></script>
 </body>
 </html>
