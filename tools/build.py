@@ -139,7 +139,7 @@ def page(fname, title, desc, body, extra_ld=None, nav_current=None, canon_path=N
 
 
 # ---------- open source (free, public projects; licensed, so never "coming soon") ----------
-GH = "https://github.com/cybergorisrepo-cmyk/"
+GH = "https://github.com/KoolHippoLLC/"
 OSS = [
     {"id": "kodzy", "kw": "QR Code Maker", "name": "Kodzy", "jp": None, "line": "Free QR codes that never expire.",
      "short": "A QR code maker for small businesses, schools and anyone else. It makes static codes only, so the code works without any server, account or subscription.",
@@ -149,7 +149,7 @@ OSS = [
                "Works offline, with no ads, tracking or analytics",
                "Wi-Fi signs, menus, review cards and batch printing",
                "Checks a code scans before you print it"],
-     "download": GH + "kodzy/releases/latest/download/Masukaba-Windows.exe", "help": "https://cybergorisrepo-cmyk.github.io/kodzy/#g-win",
+     "download": GH + "kodzy/releases/latest/download/Masukaba-Windows.exe", "help": "https://koolhippollc.github.io/kodzy/#g-win",
      "shot": ("/img/oss/kodzy-make-v1.jpg", 1180, 780, "Kodzy making a QR code for a menu web address, with a Scans perfectly check")},
     {"id": "idzy", "kw": "Passport Photo Maker", "name": "Idzy", "jp": None, "line": "Passport and ID photos at home. Free, forever.",
      "short": "A passport and ID photo maker for families and travelers. It sizes the head for each document, checks the photo, and makes print sheets for home or any photo counter.",
