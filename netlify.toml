@@ -144,6 +144,16 @@
   status = 200
   force = true
 [[redirects]]
+  from = "/quellio/trust"
+  to = "/quellio-trust.html"
+  status = 200
+  force = true
+[[redirects]]
+  from = "/quellio/trust/"
+  to = "/quellio-trust.html"
+  status = 200
+  force = true
+[[redirects]]
   from = "/stackzo/privacy"
   to = "/stackzo-privacy.html"
   status = 200

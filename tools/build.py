@@ -58,7 +58,7 @@ ORG = {"@type": "Organization", "@id": SITE + "/#org", "name": "KoolHippo LLC",
        "description": "Independent Alabama software company making cute, simple apps for artists, creators and players."}
 
 
-def page(fname, title, desc, body, extra_ld=None, nav_current=None, canon_path=None, og=None, og_alt=None):
+def page(fname, title, desc, body, extra_ld=None, nav_current=None, canon_path=None, og=None, og_alt=None, noindex=False):
     """og: share-card file name under /img/og/ (1200x630), shown when the page is linked on social media."""
     nav_current = nav_current or fname
     url = SITE + canon_path if canon_path else clean_url(fname)
@@ -66,7 +66,7 @@ def page(fname, title, desc, body, extra_ld=None, nav_current=None, canon_path=N
     links = "".join(
         f'<a class="nav-{f[:-5]}" href="/{"" if f == "index.html" else f}"{" aria-current=\"page\"" if f == nav_current else ""}>{n}</a>'
         for f, n in NAV)
-    NOINDEX = '\n<meta name="robots" content="noindex">' if fname == "404.html" else ""
+    NOINDEX = '\n<meta name="robots" content="noindex">' if fname == "404.html" or noindex else ""
     full_title = "KoolHippo LLC | Cute, simple apps from Alabama" if fname == "index.html" else f"{title} | KoolHippo LLC"
     canon = "" if fname == "404.html" else f'\n<link rel="canonical" href="{url}">'
     graph = [ORG]
@@ -906,6 +906,28 @@ def cloud_security_pages():
 </section>""", nav_current="cloud-security.html")
 
 
+# Products not in the app line-up yet get a stand-alone trust page, served at /<id>/trust.
+# noindex until launch: customers reach it from the product, search engines don't list it yet.
+TRUST_DIR = pathlib.Path(__file__).parent.parent / "docs" / "product-trust"
+
+
+def trust_pages():
+    import md
+    made = []
+    for src in sorted(TRUST_DIR.glob("*-trust.md")):
+        pid = src.name[:-len("-trust.md")]
+        title, body = md.convert(src.read_text(encoding="utf-8"))
+        page(f"{pid}-trust.html", title, f"How {title.split(' ')[0]} by KoolHippo LLC keeps your cloud and your data safe.",
+             f"""<section class="wrap narrow legal">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> <span aria-hidden="true">/</span> <span aria-current="page">{title}</span></nav>
+  <div class="legal-head">{icon(pid, 56)}<h1>{title}</h1></div>
+{body}
+  <p class="meta">See also: <a href="/privacy.html">KoolHippo LLC Privacy Policy</a> &middot; Questions: <a href="mailto:{CONTACT}">{CONTACT}</a></p>
+</section>""", nav_current="privacy.html", canon_path=f"/{pid}/trust", noindex=True)
+        made.append(f"{pid}/trust")
+    return made
+
+
 def build():
     OUT.mkdir(parents=True, exist_ok=True)
     oss_mini = "".join(
@@ -1128,6 +1150,7 @@ def build():
     legal_made = legal_pages()
     nemu_made = quellio_pages()
     cloud_security_pages()
+    trust_pages()
 
     SUPPORT_ROWS = "".join(
         f'<li>{icon(a["id"], 40)}<a class="support-name" href="/{a["id"]}.html#support">{a["name"]}</a>'
