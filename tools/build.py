@@ -922,7 +922,8 @@ def cloud_security_pages():
 # Do NOT merge until App/Dev and the owner say the products are ready. Rules: no prices, no "certified",
 # "compliant" or "guaranteed" claims, say "helps", every product is "in development, not on sale yet".
 # Demo buttons stay off (None) until each demo link is approved; then put the https link in WP_DEMOS.
-WP_DEMOS = {"quitzo": None, "tattlo": None, "nulbo": None, "darnzo": None}
+# DRAFT 2026-12-19: each product now links to its own demo page at /demos/<id>/ (built by wp_demo_pages below).
+WP_DEMOS = {"quitzo": "/demos/quitzo/", "tattlo": "/demos/tattlo/", "nulbo": "/demos/nulbo/", "darnzo": "/demos/darnzo/"}
 WP_PRODUCTS = [
     dict(id="quitzo", name="Quitzo", kind="Plugin for WooCommerce stores", line="Auto-renewal rules, handled with care.",
          short="Clear renewal terms and one-click cancel for subscription stores.",
@@ -1060,6 +1061,129 @@ def wordpress_page():
   <p class="shot-note">Screens from our products in development, on made-up sample sites. They may change before release.</p>
   <p class="note">Quitzo, Tattlo, Nulbo and Darnzo are made by KoolHippo LLC, Madison, AL. They are in development and not on sale yet. Features may change before release. Quitzo, Tattlo, Nulbo and Darnzo are trademarks of KoolHippo LLC. WordPress is a trademark of the WordPress Foundation. WooCommerce is a trademark of its owner. Windows is a trademark of the Microsoft group of companies. KoolHippo LLC is not affiliated with, endorsed by or sponsored by these organizations.</p>
 </section>""", extra_ld=[*items, faq_ld(WP_FAQ)], nav_current="")
+
+
+# ---------- Demo pages: /demos/quitzo/, /demos/nulbo/, /demos/tattlo/, /demos/darnzo/ (DRAFT, owner 2026-12-19) ----------
+# Sources: KoolHippoLLC/demos-repo (quitzo PR 2, nulbo PR 1, tattlo PR 3, darnzo PR 5). Quellio's demo page is the
+# self-contained try-quellio.html at /demos/quellio/ (demos-repo PR 6). Do NOT merge until the owner OKs the demos.
+# Wording rules: no prices, no "certified", "compliant" or "guaranteed", no partner claims, no rival names,
+# say "suggests"/"helps", city + ZIP only.
+WPD_DIR = pathlib.Path(__file__).parent.parent / "docs" / "wordpress-demos"
+def _playground_link(pid):
+    """Quitzo and Nulbo: the whole demo travels inside one WordPress Playground link (no hosting needed)."""
+    f = WPD_DIR / f"{pid}-playground-link.txt"
+    link = f.read_text(encoding="utf-8").strip()
+    assert link.startswith("https://playground.wordpress.net/#"), f
+    return link
+# Tattlo: Playground loads blueprint.json + the demo zip from /demos/tattlo/ (CORS header in netlify.toml).
+TATTLO_PLAYGROUND = "https://playground.wordpress.net/?blueprint-url=https://koolhippo.com/demos/tattlo/blueprint.json"
+# Darnzo is a Windows app. Keep both None until App/Dev sends the signed build + video and the owner OKs them.
+DARNZO_DOWNLOAD = None
+DARNZO_VIDEO = None
+WPD_STEPS = {
+    "quitzo": ["Press <strong>Try the demo</strong>. A sample subscription store opens on a <strong>Start here</strong> page.",
+               "Buy a sample plan and see the renewal terms and the consent box at checkout.",
+               "Cancel the plan online in one click, then open the store owner view to see the evidence log.",
+               "Finish on the short feedback form."],
+    "nulbo": ["Press <strong>Try the demo</strong>. A made-up client site opens with three sample premium plugins and a theme.",
+              "Tick the box and press <strong>Check plugins and themes</strong>.",
+              "See which copies do not match the official release, and why. Two of them are planted pirated copies with harmless sample code.",
+              "Finish on the <strong>Send feedback</strong> card."],
+    "tattlo": ["Press <strong>Try the demo</strong>. A sample plugin shop opens on the Tattlo overview.",
+               "Open the running sample case and watch its 24-hour and 72-hour clocks.",
+               "Look at the report drafts, the get-prepared checklist and the records.",
+               "Use <strong>Send feedback</strong> when you are done."],
+    "darnzo": ["Download the free Windows demo and unzip it. There is nothing to install.",
+               "Open the made-up broken site that comes with it: a bakery site with a white screen.",
+               "Press <strong>Check site</strong>. Darnzo suggests the plugin behind the crash and shows safety alerts.",
+               "Try the PHP upgrade check, then finish on the <strong>Send feedback</strong> card."],
+}
+WPD_TITLES = {"quitzo": "Try Quitzo in your browser", "nulbo": "Try Nulbo in your browser",
+              "tattlo": "Try Tattlo in your browser", "darnzo": "Try the Darnzo demo for Windows"}
+
+
+def wp_demo_pages():
+    links = {"quitzo": _playground_link("quitzo"), "nulbo": _playground_link("nulbo"), "tattlo": TATTLO_PLAYGROUND}
+    for p in WP_PRODUCTS:
+        pid, name = p["id"], p["name"]
+        n, w, h, pw, ph, alt = p["shot"]
+        shot = (f'<figure class="shot"><picture><source media="(max-width:40em)" srcset="/img/wordpress/{n}-phone-v1.jpg" '
+                f'width="{pw}" height="{ph}"><img src="/img/wordpress/{n}-v1.jpg" width="{w}" height="{h}" '
+                f'loading="lazy" decoding="async" alt="{alt}"></picture></figure>')
+        steps = "".join(f"<li>{t}</li>" for t in WPD_STEPS[pid])
+        fb = f'mailto:{CONTACT}?subject={name}%20demo%20feedback'
+        if pid == "darnzo":
+            video = (f'<p class="cta"><a class="btn" href="{DARNZO_VIDEO}" rel="noopener">Watch the demo video</a></p>' if DARNZO_VIDEO else
+                     f'<div class="card demo-video" role="img" aria-label="Placeholder for the Darnzo demo video">'
+                     f'<p class="eyebrow">Demo video</p><p><span class="soon-tag">Video coming soon</span></p>'
+                     f'<p class="caption">A short walk-through of Darnzo checking a made-up broken site.</p></div>')
+            dl = (f'<p class="cta"><a class="btn" href="{DARNZO_DOWNLOAD}" download>Download the free demo for Windows</a></p>' if DARNZO_DOWNLOAD else
+                  '<p class="links"><span class="soon-tag">Windows download coming soon</span></p>')
+            action = f"""<section class="tile dark" id="video" aria-labelledby="video-h">
+  <div class="wrap center">
+    <h2 id="video-h" class="tile-title small">See it in action.</h2>
+    {video}
+  </div>
+</section>
+<section class="tile light" id="download" aria-labelledby="download-h">
+  <div class="wrap center">
+    <p class="eyebrow">Free demo for Windows</p>
+    <h2 id="download-h" class="tile-title small">Download Darnzo.</h2>
+    <p class="tile-sub">For 64-bit Windows. Comes with a made-up broken site to practice on, so you never need to connect a real site to try it.</p>
+    {dl}
+    <p class="caption">Windows may show a warning because the demo is not code-signed yet. Please keep your protection turned on. Use Darnzo only on sites you own or have permission to work on.</p>
+  </div>
+</section>"""
+            how_note = "The demo is a Windows app. It never connects to a site unless you add one."
+        else:
+            action = f"""<section class="tile light" id="try" aria-labelledby="try-h">
+  <div class="wrap center">
+    <p class="eyebrow">Free browser demo</p>
+    <h2 id="try-h" class="tile-title small">One click. Nothing to install.</h2>
+    <p class="cta"><a class="btn" href="{links[pid]}" rel="noopener noreferrer">Try the demo<span class="sr"> of {name}</span></a></p>
+    <p class="caption">Opens WordPress Playground, a free WordPress that runs only inside your own browser. No sign-up and no server. The sample site disappears when you close the tab, and nothing you type is sent to us. The first load can take up to a minute.</p>
+  </div>
+</section>"""
+            how_note = "The demo uses made-up sample data and contains no paid features."
+        body = f"""<section class="nemu-hero wp-hero">
+  <div class="wrap center">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> <span aria-hidden="true">/</span> <a href="/wordpress#{pid}">WordPress Products</a> <span aria-hidden="true">/</span> <span aria-current="page">{name} demo</span></nav>
+    <img class="tile-icon" src="/img/wordpress/{pid}-icon-256.png" width="96" height="96" alt="">
+    <h1>{WPD_TITLES[pid]}</h1>
+    <p class="nemu-headline">{p['line']}</p>
+    <p class="lead">{p['sub']}</p>
+    <p class="nemu-status">Free demo. In development, not on sale yet.</p>
+  </div>
+</section>
+{action}
+<section class="tile white" aria-labelledby="see-h">
+  <div class="wrap wide split nemu-split">
+    <div class="split-text">
+      <p class="eyebrow">What you will see</p>
+      <h2 id="see-h" class="tile-title small">A short tour.</h2>
+      <ol class="ticks wp-ticks">{steps}</ol>
+      <p class="caption">{how_note} {p['caption']}</p>
+    </div>
+    {shot}
+  </div>
+</section>
+<section class="wrap narrow">
+  <section class="support card" id="feedback" aria-labelledby="fb-h">
+    <h2 id="fb-h">Tell us how it went</h2>
+    <p>Good or bad, we want to hear it. The button opens an email in your own mail app. Nothing is sent unless you send it.</p>
+    <p><a class="btn" href="{fb}">Send feedback</a></p>
+    <ul class="ticks"><li>We ask everyone, offer no rewards and quote people only with their yes.</li><li>Please never send passwords or site logins by email.</li></ul>
+  </section>
+  <p class="shot-note">Screens from {name} in development, on a made-up sample site. They may change before release.</p>
+  <p class="note">{name} is made by KoolHippo LLC, Madison, AL 35758, and is a trademark of KoolHippo LLC. It is in development and not on sale yet. {name} is a tool, not legal or security advice. WordPress is a trademark of the WordPress Foundation; WordPress Playground is a free WordPress.org project. {"Windows is a trademark of the Microsoft group of companies. " if pid == "darnzo" else ""}KoolHippo LLC is not affiliated with, endorsed by or sponsored by these organizations.</p>
+</section>"""
+        (OUT / "demos" / pid).mkdir(parents=True, exist_ok=True)
+        ldp = {"@type": "SoftwareApplication", "name": name + " demo", "description": p["short"],
+               "applicationCategory": "BusinessApplication",
+               "operatingSystem": "Windows" if pid == "darnzo" else "WordPress",
+               "url": SITE + f"/demos/{pid}/", "publisher": {"@id": SITE + "/#org"}}
+        page(f"demos/{pid}/index.html", f"{name} demo", f"Try the free {name} demo from KoolHippo LLC. {p['short']} In development.",
+             body, extra_ld=[ldp], nav_current="", canon_path=f"/demos/{pid}/")
 
 
 def build():
@@ -1285,6 +1409,7 @@ def build():
     nemu_made = quellio_pages()
     cloud_security_pages()
     wordpress_page()
+    wp_demo_pages()
 
     SUPPORT_ROWS = "".join(
         f'<li>{icon(a["id"], 40)}<a class="support-name" href="/{a["id"]}.html#support">{a["name"]}</a>'
@@ -1498,7 +1623,8 @@ def build():
     (OUT / "robots.txt").write_text("User-agent: *\nAllow: /\nSitemap: https://koolhippo.com/sitemap.xml\n")
     urls = "".join(f"<url><loc>{clean_url(f)}</loc><lastmod>2026-12-12</lastmod></url>" for f in [n for n, _ in NAV] + [a["id"] + ".html" for a in APPS]) + "".join(
         f"<url><loc>{SITE}/{m}</loc><lastmod>2026-12-12</lastmod></url>" for m in legal_made) + "".join(
-        f"<url><loc>{SITE}/{m}</loc><lastmod>2026-12-15</lastmod></url>" for m in ["quellio", "wordpress"] + nemu_made)
+        f"<url><loc>{SITE}/{m}</loc><lastmod>2026-12-15</lastmod></url>" for m in ["quellio", "wordpress"] + nemu_made) + "".join(
+        f"<url><loc>{SITE}/demos/{d}/</loc><lastmod>2026-12-19</lastmod></url>" for d in ["quellio", "quitzo", "nulbo", "darnzo", "tattlo"])
     (OUT / "sitemap.xml").write_text(f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{urls}</urlset>\n')
 
 

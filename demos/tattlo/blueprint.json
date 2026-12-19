@@ -1,0 +1,23 @@
+{
+	"$schema": "https://playground.wordpress.net/blueprint-schema.json",
+	"meta": {
+		"title": "Tattlo demo",
+		"description": "Try Tattlo in your browser: one sample product and one running case with live 24h and 72h clocks. Runs only in your browser; nothing is sent anywhere.",
+		"author": "KoolHippo LLC"
+	},
+	"landingPage": "/wp-admin/admin.php?page=tattlo",
+	"preferredVersions": { "php": "8.3", "wp": "latest" },
+	"features": { "networking": false },
+	"login": true,
+	"steps": [
+		{
+			"step": "installPlugin",
+			"pluginData": { "resource": "url", "url": "https://koolhippo.com/demos/tattlo/tattlo-demo-0.1.0.zip" },
+			"options": { "activate": true }
+		},
+		{
+			"step": "runPHP",
+			"code": "<?php require_once '/wordpress/wp-load.php'; update_option( 'tattlo_settings', array_merge( (array) get_option( 'tattlo_settings', array() ), array( 'company' => 'Hippo Plugins (sample)', 'contact_email' => 'security@example.com', 'csirt_country' => 'EE', 'default_states' => array( 'DE', 'FR', 'NL', 'ES', 'IT', 'IE' ) ) ) ); \\Tattlo\\Pro::seed_sample();"
+		}
+	]
+}

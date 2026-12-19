@@ -26,6 +26,21 @@
   for = "/demos/quellio/*"
   [headers.values]
     Referrer-Policy = "no-referrer"
+# The other headers in the Quellio README (frame-ancestors 'none', X-Frame-Options DENY, nosniff, Permissions-Policy,
+# HSTS max-age=31536000) already come from the site-wide /* rule above, so they are not repeated here (Netlify would
+# join duplicates). The README's HSTS "includeSubDomains" is left out on purpose: it would cover every koolhippo.com
+# subdomain, so it needs the owner's OK first.
+
+# Tattlo browser demo (DRAFT): WordPress Playground (playground.wordpress.net) must be allowed to fetch the blueprint
+# and the free demo zip from koolhippo.com. Only these two files get the header, and only for Playground's origin.
+[[headers]]
+  for = "/demos/tattlo/blueprint.json"
+  [headers.values]
+    Access-Control-Allow-Origin = "https://playground.wordpress.net"
+[[headers]]
+  for = "/demos/tattlo/tattlo-demo-0.1.0.zip"
+  [headers.values]
+    Access-Control-Allow-Origin = "https://playground.wordpress.net"
 
 [[redirects]]
   from = "https://www.koolhippo.com/*"
