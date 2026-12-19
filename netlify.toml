@@ -194,6 +194,16 @@
   to = "/quellio-security.html"
   status = 200
   force = true
+[[redirects]]
+  from = "/quellio/refunds"
+  to = "/quellio-refunds.html"
+  status = 200
+  force = true
+[[redirects]]
+  from = "/quellio/refunds/"
+  to = "/quellio-refunds.html"
+  status = 200
+  force = true
 # Cloud & Security trust page.
 [[redirects]]
   from = "/cloud-security/trust"

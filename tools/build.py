@@ -677,7 +677,8 @@ NEMU_PHONE_CROPS = {"incident": (604, 472), "not-sure": (604, 258), "security": 
 NEMU_FAQ = [
     ("What is Quellio?", "Quellio is incident investigation software for DevOps, SRE and platform teams. When a cloud alarm fires, it brings together the related deploys, cloud changes, logs, security warnings and cost data, and suggests the most likely causes with the evidence behind each one."),
     ("Is Quellio available now?", "Not yet. Quellio is in development and not on sale. We are inviting a small number of U.S. teams to try it early. Email us if your team would like to be one of them."),
-    ("How much will it cost?", "Pricing will be announced at launch."),
+    ("How much will it cost?", "Business is $699 a month ($8,388 a year), Enterprise is $1,499 a month ($17,988 a year) and Enterprise Plus is $2,499 a month ($29,988 a year). Large Enterprise contracts are custom. AI usage beyond the included allowance is billed separately. Buy on koolhippo.com, with checkout by Paddle."),
+    ("Can I get a refund?", "Yes. Orders on koolhippo.com come with a 30-day money-back guarantee. See the Quellio Refund Policy."),
     ("Where does Quellio run?", "In your own environment: your own cloud account, your own server with Docker or Kubernetes, or a Linux or Windows PC. Your data stays in your environment. It is never sent to KoolHippo. Alerts go only where you send them."),
     ("What does it work with?", "AWS first, including Amazon CloudWatch alarms and AWS CloudTrail. It also works with Kubernetes, GitLab, and alerts from tools such as Prometheus Alertmanager and Grafana. Microsoft Azure and Google Cloud support is in preview."),
     ("Does it replace our monitoring tools?", "No. Quellio works alongside the monitoring you already have. It helps your team investigate the alarms those tools raise."),
@@ -690,7 +691,7 @@ NEMU_FAQ = [
 def quellio_pages():
     import md
     made = []
-    kinds = (("privacy", "Privacy Policy"), ("terms", "Terms of Use"), ("security", "Security"))
+    kinds = (("privacy", "Privacy Policy"), ("terms", "Terms of Use"), ("refunds", "Refund Policy"), ("security", "Security"))
     for kind, label in kinds:
         title, body = md.convert((NEMU_DIR / f"quellio-{kind}.md").read_text(encoding="utf-8"))
         page(f"quellio-{kind}.html", f"Quellio {label}", f"{"How Quellio keeps your AWS account and data safe" if kind == "security" else label + " for Quellio"}, incident investigation software by KoolHippo LLC.",
@@ -726,7 +727,7 @@ def quellio_pages():
     <p class="nemu-headline">Know why it broke.</p>
     <p class="lead">{NEMU_PITCH}</p>
     <p class="cta"><a class="btn light" href="{pilot}">Request early access</a><a class="btn ghost" href="#how">See how it works</a></p>
-    <p class="nemu-status">In development. Not on sale yet.</p>
+    <p class="nemu-status">Launching soon.</p>
     {shot(*NEMU_SHOTS[0], lazy=False)}
   </div>
 </section>
@@ -806,6 +807,55 @@ def quellio_pages():
   </div>
 </section>
 
+<section class="tile white pricing" id="pricing" aria-labelledby="pricing-h">
+  <!-- DRAFT (not public): checkout buttons are placeholders until Paddle and AWS Marketplace are live. -->
+  <div class="wrap center">
+    <p class="eyebrow">Plans and pricing</p>
+    <h2 id="pricing-h" class="tile-title small">Pick the plan that fits your team.</h2>
+    <p class="tile-sub">Prices in US dollars. Pay monthly or yearly, cancel any time.</p>
+    <div class="plans">
+      <article class="plan card featured">
+        <h3>Business</h3>
+        <p class="price"><strong>$699</strong> a month</p>
+        <p class="note">or $8,388 a year</p>
+        <ul class="ticks"><li>Unlimited cloud accounts and people</li><li>2 years of history</li><li>Single sign-on</li><li>AI explanations with an included monthly allowance</li></ul>
+        <p><a class="btn" href="#buy" data-paddle-price="PADDLE_PRICE_BUSINESS_MONTHLY" data-paddle-price-yearly="PADDLE_PRICE_BUSINESS_YEARLY" aria-disabled="true">Buy Business</a></p>
+      </article>
+      <article class="plan card">
+        <h3>Enterprise</h3>
+        <p class="price"><strong>$1,499</strong> a month</p>
+        <p class="note">or $17,988 a year</p>
+        <ul class="ticks"><li>Everything in Business</li><li>Priority support</li><li>Help connecting your tools</li><li>A larger AI allowance</li></ul>
+        <p><a class="btn" href="#buy" data-paddle-price="PADDLE_PRICE_ENTERPRISE_MONTHLY" data-paddle-price-yearly="PADDLE_PRICE_ENTERPRISE_YEARLY" aria-disabled="true">Buy Enterprise</a></p>
+      </article>
+      <article class="plan card">
+        <h3>Enterprise Plus</h3>
+        <p class="price"><strong>$2,499</strong> a month</p>
+        <p class="note">or $29,988 a year</p>
+        <ul class="ticks"><li>Everything in Enterprise</li><li>Faster support response times</li><li>Onboarding help for your team</li><li>The largest AI allowance</li></ul>
+        <p><a class="btn" href="#buy" data-paddle-price="PADDLE_PRICE_ENTERPRISE_PLUS_MONTHLY" data-paddle-price-yearly="PADDLE_PRICE_ENTERPRISE_PLUS_YEARLY" aria-disabled="true">Buy Enterprise Plus</a></p>
+      </article>
+      <article class="plan card">
+        <h3>Large Enterprise</h3>
+        <p class="price"><strong>Custom</strong></p>
+        <p class="note">Annual contracts</p>
+        <ul class="ticks"><li>Custom terms and invoicing</li><li>Custom integrations</li><li>Volume and multi-team setups</li><li>A plan built around your company</li></ul>
+        <p><a class="btn ghost" href="mailto:{CONTACT}?subject=Quellio%20Large%20Enterprise">Contact us</a></p>
+      </article>
+    </div>
+    <div class="buy card" id="buy">
+      <h3>Add-ons</h3>
+      <ul class="ticks"><li><strong>Extra AI usage</strong> beyond your plan's included allowance, billed by use. AI is off unless you turn it on.</li><li><strong>Paid support</strong> and <strong>custom integrations</strong>, quoted separately.</li></ul>
+      <h3>How to buy</h3>
+      <ul class="ticks">
+        <li><strong>Buy on koolhippo.com.</strong> Secure checkout by Paddle, our reseller and Merchant of Record, which handles payment, sales tax and invoices. Your license key arrives by email.</li>
+        <li>An AWS Marketplace listing is planned.</li>
+      </ul>
+      <p class="note">30-day money-back guarantee on koolhippo.com orders. See the <a href="/quellio/refunds">Quellio Refund Policy</a> and <a href="/quellio/terms">Terms of Use</a>. Questions? Email <a href="mailto:{CONTACT}?subject=Quellio%20pricing">{CONTACT}</a>.</p>
+    </div>
+  </div>
+</section>
+
 <section class="nemu-cta" aria-labelledby="cta-h">
   <div class="wrap center">
     {icon_img.replace(' fetchpriority="high"', ' loading="lazy"')}
@@ -822,7 +872,7 @@ def quellio_pages():
     <p>Questions, or something not working? Email us and a real person at KoolHippo LLC will answer, usually within two business days.</p>
     <p><a class="btn" href="mailto:{CONTACT}?subject=Quellio%20support">Email Quellio support</a></p>
     <ul class="ticks"><li>Found a security problem? Email <a href="mailto:security@koolhippo.com">security@koolhippo.com</a>. See <a href="/quellio/security">how Quellio keeps you safe</a>.</li><li>Please never send passwords, access keys or tokens by email.</li></ul>
-    <p class="support-links"><a href="/quellio/privacy">Quellio Privacy Policy</a><a href="/quellio/terms">Quellio Terms of Use</a><a href="/quellio/security">Quellio Security</a><a href="/contact.html#accessibility">Accessibility</a></p>
+    <p class="support-links"><a href="/quellio/privacy">Quellio Privacy Policy</a><a href="/quellio/terms">Quellio Terms of Use</a><a href="/quellio/refunds">Quellio Refund Policy</a><a href="/quellio/security">Quellio Security</a><a href="/contact.html#accessibility">Accessibility</a></p>
   </section>
   <p class="shot-note">Screens from Quellio in development, using its built-in practice data. They may change before release.</p>
   <p class="note">Quellio is made by KoolHippo LLC, Madison, AL. It is in development and not on sale yet. Features may change before release. Quellio is a trademark of KoolHippo LLC. AWS and Amazon Web Services are trademarks of Amazon.com, Inc. or its affiliates. Kubernetes, GitLab, Docker, Linux, Windows, Microsoft Azure, Microsoft Teams, Google Cloud and Slack are trademarks of their respective owners. KoolHippo LLC is not affiliated with, endorsed by or sponsored by these companies.</p>

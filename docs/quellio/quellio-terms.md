@@ -44,6 +44,12 @@ Prices are those shown in the marketplace listing, private offer or order. Subsc
 order states and can be cancelled there. Taxes are handled by the marketplace or added as the law requires. Refunds follow
 the marketplace's policy or your order.
 
+**Buying on koolhippo.com.** Our order process is conducted by our online reseller Paddle.com. Paddle.com is the
+Merchant of Record for all our orders. Paddle provides all customer service inquiries and handles returns for those
+orders, and Paddle's Buyer Terms apply to the purchase. Plans are billed monthly or yearly in advance and renew
+automatically until cancelled. Taxes are calculated and collected by Paddle. Refunds follow the
+[Quellio Refund Policy](/quellio/refunds).
+
 ## 6. Support and updates
 We provide support by email (support@koolhippo.com) on business days, best effort unless your order says otherwise. We may
 release updates and security fixes; please install them.
