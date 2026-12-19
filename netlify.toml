@@ -15,7 +15,32 @@
     Permissions-Policy = "camera=(), microphone=(), geolocation=(), payment=(), usb=(), serial=(), bluetooth=(), hid=(), midi=(), display-capture=(), browsing-topics=(), interest-cohort=()"
     Cross-Origin-Opener-Policy = "same-origin"
     X-Permitted-Cross-Domain-Policies = "none"
-    Content-Security-Policy = "default-src 'none'; style-src 'self'; img-src 'self' data:; font-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'"
+    # The two sha256 hashes allow ONLY the inline script and style of the Quellio web demo (/demos/quellio/, from
+    # KoolHippoLLC/demos-repo quellio/dist/try-quellio.html). Netlify combines this header with any path rule, and a
+    # browser enforces every CSP it gets, so the demo's hashes must be allowed here too. Normal pages still block all
+    # scripts with their own meta CSP. Update both hashes whenever the demo file changes.
+    Content-Security-Policy = "default-src 'none'; script-src 'sha256-wOjdAaq6R8/KgwySKyt3DlP9MkoFUYoUTGzfg9MKzSY='; style-src 'self' 'sha256-rZq3uc3LnPzQp2GoSvhFR/tLGrC3k9BYR+8MpWfxyY8='; img-src 'self' data:; font-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'"
+
+# Quellio web demo (one self-contained page, made-up practice data, no network). Extra headers from its README.
+[[headers]]
+  for = "/demos/quellio/*"
+  [headers.values]
+    Referrer-Policy = "no-referrer"
+# The other headers in the Quellio README (frame-ancestors 'none', X-Frame-Options DENY, nosniff, Permissions-Policy,
+# HSTS max-age=31536000) already come from the site-wide /* rule above, so they are not repeated here (Netlify would
+# join duplicates). The README's HSTS "includeSubDomains" is left out on purpose: it would cover every koolhippo.com
+# subdomain, so it needs the owner's OK first.
+
+# Tattlo browser demo (DRAFT): WordPress Playground (playground.wordpress.net) must be allowed to fetch the blueprint
+# and the free demo zip from koolhippo.com. Only these two files get the header, and only for Playground's origin.
+[[headers]]
+  for = "/demos/tattlo/blueprint.json"
+  [headers.values]
+    Access-Control-Allow-Origin = "https://playground.wordpress.net"
+[[headers]]
+  for = "/demos/tattlo/tattlo-demo-0.1.0.zip"
+  [headers.values]
+    Access-Control-Allow-Origin = "https://playground.wordpress.net"
 
 [[redirects]]
   from = "https://www.koolhippo.com/*"
