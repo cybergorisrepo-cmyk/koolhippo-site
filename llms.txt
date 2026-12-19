@@ -7,7 +7,7 @@
 - [Kurotone](https://koolhippo.com/kurotone): A manga-style art studio for clean ink lines, screentone and cel shading, with drawing practice built in. Status: Coming soon. Planned for Steam (PC), Android. Free test demo for Windows: https://koolhippo.itch.io/kurotone-demo
 - [Kiramote](https://koolhippo.com/kiramote): A sparkly emote maker for streamers and artists. Clean up, animate and export your own art. Status: Coming soon. Planned for Steam (PC).
 - [Pochipad](https://koolhippo.com/pochipad): Drive your Windows desktop with a gamepad, plus borderless and window tools for games. Status: Coming soon. Planned for Steam (Windows).
-- [Mochikaba](https://koolhippo.com/mochikaba): A cozy desktop pet. Feed it watermelon, play mini-games and keep each other company while you work. Status: Coming soon. Planned for Steam (Windows).
+- [Hipplo](https://koolhippo.com/hipplo): A cozy desktop pet. Feed it watermelon, play mini-games and keep each other company while you work. Status: Coming soon. Planned for Steam (Windows).
 - [Stackzo](https://koolhippo.com/stackzo): A cute build helper for Minecraft builds: exact block counts, layer-by-layer steps and block art from your pictures. Status: Coming soon. Planned for Steam (PC).
 - [Bopzo](https://koolhippo.com/bopzo): A cute music player for the songs you own, with listening stats and a song diary. Status: Coming soon. Planned for Steam (PC).
 - [Splizo](https://koolhippo.com/splizo): A friendly video editor for creators, with captions and an optional AI assistant you can switch off. Status: In development. Planned for Steam (Windows).

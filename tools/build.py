@@ -283,7 +283,7 @@ APPS = [
                 "Window tools for games: borderless windows, ultrawide centering and cursor lock.",
                 "Designed to pause itself while full-screen games and anti-cheat software run.",
                 "Designed to need no drivers and no admin rights."]),
-    dict(id="mochikaba", name="Mochikaba", jp="モチカバ", plats=["Steam (Windows)"], status="Coming soon",
+    dict(id="hipplo", kw="Desktop Pet", name="Hipplo", jp=None, plats=["Steam (Windows)"], status="Coming soon",
          line="A tiny hippo friend for your desktop.",
          short="A cozy desktop pet. Feed it watermelon, play mini-games and keep each other company while you work.",
          cat="GameApplication", os="Windows",
@@ -448,14 +448,14 @@ LONG = {
                "For PC gamers it adds window tools: make games borderless, center them on ultrawide monitors and lock the cursor to the game window. It is designed to step aside while full-screen games and anti-cheat software run, and to need no drivers and no admin rights."],
         who="Couch and living-room PC users, ultrawide monitor owners and PC gamers.",
         shots=[]),
-    "mochikaba": dict(
-        title="Mochikaba: cute hippo desktop pet for Windows",
-        desc="Mochikaba by KoolHippo LLC is a cozy desktop pet for Windows: a tiny hippo friend with mini-games, a focus timer and animal friends you unlock by playing, never by paying. Coming soon to Steam.",
-        about=["Mochikaba is a tiny hippo who lives on your desktop and keeps you company while you work or play. Feed it watermelon, play the Melon Catch mini-game, grow a melon garden and dress it up in outfits.",
-               "More animal friends join as you play. Nothing is sold in random draws and nothing is locked behind payments. A gentle focus timer helps you work in short sessions, and Mochikaba is designed to stay light on your PC and hide during full-screen games."],
+    "hipplo": dict(
+        title="Hipplo: cute hippo desktop pet for Windows",
+        desc="Hipplo by KoolHippo LLC is a cozy desktop pet for Windows: a tiny hippo friend with mini-games, a focus timer and animal friends you unlock by playing, never by paying. Coming soon to Steam.",
+        about=["Hipplo is a tiny hippo who lives on your desktop and keeps you company while you work or play. Feed it watermelon, play the Melon Catch mini-game, grow a melon garden and dress it up in outfits.",
+               "More animal friends join as you play. Nothing is sold in random draws and nothing is locked behind payments. A gentle focus timer helps you work in short sessions, and Hipplo is designed to stay light on your PC and hide during full-screen games."],
         who="Anyone who wants a cute, calm companion on their desktop, and people who like focus timers.",
-        shots=[("/img/shots/mochikaba-moods-v1.jpg", 800, 380, "The Mochikaba hippo in seven moods and outfits: idle, a bow, a sleepy beanie, a crown while eating watermelon, a flower, sitting and cheering", ""),
-               ("/img/shots/mochikaba-friends-v1.jpg", 1140, 720, "Twenty-one Mochikaba animal friends, including a hippo, cat, dog, bunny, chick, capybara, axolotl, red panda, penguin and panda", "")],
+        shots=[("/img/shots/hipplo-moods-v1.jpg", 800, 380, "The Hipplo hippo in seven moods and outfits: idle, a bow, a sleepy beanie, a crown while eating watermelon, a flower, sitting and cheering", ""),
+               ("/img/shots/hipplo-friends-v1.jpg", 1140, 720, "Twenty-one Hipplo animal friends, including a hippo, cat, dog, bunny, chick, capybara, axolotl, red panda, penguin and panda", "")],
         shot_note="Work-in-progress art from the game in development. It will change before release."),
     "stackzo": dict(
         title="Stackzo: cute build helper for Minecraft builds",
@@ -535,7 +535,7 @@ PHONE_FAQ = [
 
 SITE_FAQ = [
     ("What is KoolHippo LLC?", "KoolHippo LLC is a small, independent software company in Alabama, United States, founded by Wesly Goris. We make cute, simple apps for your PC and your phone."),
-    ("What apps does KoolHippo make?", "For PC: Kurotone (manga-style art and drawing practice, also planned for Android), Kiramote (emote maker), Pochipad (gamepad desktop control), Mochikaba (hippo desktop pet), Stackzo (build helper for block builds), Bopzo (music player with listening stats) and Splizo (video editor with optional AI help). For Android phones: Kofio (coffee shop finder), Risey (alarm clock), Centzo (expense tracker) and Glugly (water reminder)."),
+    ("What apps does KoolHippo make?", "For PC: Kurotone (manga-style art and drawing practice, also planned for Android), Kiramote (emote maker), Pochipad (gamepad desktop control), Hipplo (hippo desktop pet), Stackzo (build helper for block builds), Bopzo (music player with listening stats) and Splizo (video editor with optional AI help). For Android phones: Kofio (coffee shop finder), Risey (alarm clock), Centzo (expense tracker) and Glugly (water reminder)."),
     ("Can I get KoolHippo apps yet?", "Not yet. All of our apps are in development. Store links for Steam and Google Play will appear on each app's page when it launches."),
     ("Do KoolHippo apps collect my data?", "Our apps are designed to keep your files and records on your device, and we do not sell personal data. Our PC apps have no ads. Our free Android apps show a small ad from Google AdMob, which may collect device information to show ads, and each one has its own privacy policy that explains it."),
     ("Do KoolHippo apps use AI?", "Some apps may offer optional AI features, such as Splizo's editing assistant. They are off unless you turn them on, and we disclose AI use on each store page."),
@@ -915,7 +915,7 @@ def build():
     k = APP
 
     page("index.html", "Home",
-         "KoolHippo LLC is an independent Alabama software studio making cute, simple apps for your PC and phone: Kurotone, Kiramote, Pochipad, Mochikaba, Stackzo, Bopzo, Splizo, Kofio, Risey, Centzo and Glugly.",
+         "KoolHippo LLC is an independent Alabama software studio making cute, simple apps for your PC and phone: Kurotone, Kiramote, Pochipad, Hipplo, Stackzo, Bopzo, Splizo, Kofio, Risey, Centzo and Glugly.",
          f"""<section class="hero">
   <div class="wrap center">
     <div class="hero-art" aria-hidden="true">{HERO_ART}</div>
@@ -928,7 +928,7 @@ def build():
   </div>
   <figure class="showcase"><img src="/img/showcase-v1-1320.png" srcset="/img/showcase-v1-1320.png 1320w, /img/showcase-v1.png 2640w"
     sizes="(min-width:100em) 60vw, (min-width:75em) 72rem, 100vw" width="1320" height="720" decoding="async"
-    alt="A peek at KoolHippo apps in development: Risey's alarm screen, Kurotone manga styles, the Mochikaba hippo, the Kiramote emote editor, and Centzo and Glugly on phones">
+    alt="A peek at KoolHippo apps in development: Risey's alarm screen, Kurotone manga styles, the Hipplo hippo, the Kiramote emote editor, and Centzo and Glugly on phones">
     <figcaption>Real screens from our apps in development.</figcaption></figure>
 </section>
 
@@ -1013,7 +1013,7 @@ def build():
     <h2 class="tile-title small" id="next-h">Cozy, musical, quick and blocky.</h2>
     <p class="tile-sub">Four more apps in the works for your desktop.</p>
     <div class="next-grid four">
-{next_card(k['mochikaba'], 'mint')}
+{next_card(k['hipplo'], 'mint')}
 {next_card(k['stackzo'], 'sky')}
 {next_card(k['bopzo'], 'peach')}
 {next_card(k['splizo'], 'night')}
@@ -1115,7 +1115,7 @@ def build():
     jump = "".join(f'<li><a href="#{a["id"]}">{icon(a["id"], 32)}{a["name"]}</a></li>' for a in APPS)
     nl = "\n"
     page("apps.html", "Apps",
-         "Apps in development at KoolHippo LLC: Kurotone, Kiramote, Pochipad, Mochikaba, Stackzo, Bopzo and Splizo for Steam, and Kofio, Risey, Centzo and Glugly for Android on Google Play.",
+         "Apps in development at KoolHippo LLC: Kurotone, Kiramote, Pochipad, Hipplo, Stackzo, Bopzo and Splizo for Steam, and Kofio, Risey, Centzo and Glugly for Android on Google Play.",
          f"""<section class="wrap apps-page">
   <h1>Our apps</h1>
   <p class="lead">All of our apps are in development and not available yet. Store links will appear here when each one launches.</p>
