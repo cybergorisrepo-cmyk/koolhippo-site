@@ -259,6 +259,7 @@ def open_source_page():
 # The public line-up. Internal tools (Hondana, Tax Desk, StockThumbs) are never listed here.
 APPS = [
     dict(id="kurotone", name="Kurotone", jp="黒トーン", plats=["Steam (PC)", "Android"], status="Coming soon",
+         demo="https://koolhippo.itch.io/kurotone-demo",
          line="Turn sketches and photos into manga-style art.",
          short="A manga-style art studio for clean ink lines, screentone and cel shading, with drawing practice built in.",
          cat="DesignApplication", os="Windows, Android",
@@ -378,6 +379,16 @@ def tags(a):
     st = "dev" if a["status"] == "In development" else "soon"
     return (f'<p class="tags"><span class="pill {st}">{a["status"]}</span>'
             + "".join(f'<span class="pill">{p}</span>' for p in a["plats"]) + "</p>")
+
+
+def demo_html(a):
+    """Free test demo box (Kurotone on itch.io). Wording rules: "test demo", Windows, no security claims."""
+    if not a.get("demo"):
+        return ""
+    return (f'<div class="demo-box"><p><strong>Free test demo for Windows.</strong> An early build to try now and tell us what you think. '
+            f'Bugs are possible. Windows may show a warning because the demo is not code-signed yet: please keep your protection turned on, '
+            f'and report any problem in the demo&#8217;s comments.</p>'
+            f'<p class="cta"><a class="btn" href="{a["demo"]}">Try the free test demo<span class="sr"> of {a["name"]} on itch.io</span></a></p></div>')
 
 
 def app_grid():
@@ -595,6 +606,7 @@ def app_pages():
       {tags(a)}
     </div>
   </header>
+  {demo_html(a)}
   <div class="app-body">
     {about}
     <p><strong>Made for:</strong> {L['who']}</p>
@@ -1146,7 +1158,7 @@ def build():
       {tags(a)}
       <p>{a['short']}</p>
       <ul class="ticks">{feats}</ul>
-      <p><a class="more-link" href="/{a['id']}.html">More about {a['name']}<span aria-hidden="true"> &#8250;</span></a></p>
+      <p><a class="more-link" href="/{a['id']}.html">More about {a['name']}<span aria-hidden="true"> &#8250;</span></a>{f' <a class="more-link" href="' + a['demo'] + '">Try the free test demo<span class="sr"> of ' + a['name'] + '</span><span aria-hidden="true"> &#8250;</span></a>' if a.get('demo') else ''}</p>
     </div>
   </article>""")
     jump = "".join(f'<li><a href="#{a["id"]}">{icon(a["id"], 32)}{a["name"]}</a></li>' for a in APPS)
@@ -1343,7 +1355,7 @@ def build():
 
     (OUT / "favicon.svg").write_bytes(BRAND_SVG.read_bytes())
     
-    apps_txt = "\n".join(f"- [{a['name']}]({SITE}/{a['id']}): {a['short']} Status: {a['status']}. Planned for {', '.join(a['plats'])}." for a in APPS)
+    apps_txt = "\n".join(f"- [{a['name']}]({SITE}/{a['id']}): {a['short']} Status: {a['status']}. Planned for {', '.join(a['plats'])}.{' Free test demo for Windows: ' + a['demo'] if a.get('demo') else ''}" for a in APPS)
     (OUT / "llms.txt").write_text(f"""# KoolHippo LLC
 
 > KoolHippo LLC is a small, independent software company in Alabama, United States, founded by Wesly Goris. It makes cute, simple apps for PC (Steam) and Android phones (Google Play). All apps are in development and not available yet.

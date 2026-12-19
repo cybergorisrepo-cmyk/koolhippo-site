@@ -505,15 +505,10 @@ main section.wrap{padding-top:3rem;padding-bottom:3rem}
   .nemu-hero .shot img,.nemu-split .shot img{border-radius:1rem;border:1px solid rgba(29,27,46,.08);box-shadow:0 1rem 2.5rem rgba(29,27,46,.16)!important}
   .tile.dark .nemu-split .shot img,.nemu-hero .shot img{border-color:rgba(255,255,255,.12);box-shadow:0 1rem 2.5rem rgba(0,0,0,.45)!important}
 }
-/* Nemukaba pricing (draft) */
-.plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(14rem,1fr));gap:1.25rem;margin:2.5rem 0 1.5rem;text-align:left}
-.plan{display:flex;flex-direction:column}
-.plan h3{margin:0 0 .25rem}
-.plan .price{font-size:1.1rem;margin:.25rem 0 0}
-.plan .price strong{font-size:2rem}
-.plan .note{margin:0 0 1rem}
-.plan ul{flex:1}
-.plan.featured{border-color:var(--purple);box-shadow:0 .6rem 1.4rem rgba(29,27,46,.10)}
-.btn[aria-disabled="true"]{background:#ebe9f3;color:#4a4760;border-color:#ebe9f3;pointer-events:none;cursor:default}
-.buy{text-align:left}
-.buy .btn{margin:.5rem 0 0}
+/* free test demo box on an app page (Kurotone on itch.io) */
+.demo-box{margin:1.5rem 0 0;padding:1.1rem 1.25rem;border:1px solid var(--line);border-radius:1.1rem;background:var(--soft);max-width:44rem}
+.demo-box p{margin:0 0 .8rem}
+.demo-box .cta{margin:0}
+.app-detail .more-link+.more-link{margin-left:1.25rem}
+.demo-box .cta{text-align:left}
+.app-detail .more-link{display:inline-block}
