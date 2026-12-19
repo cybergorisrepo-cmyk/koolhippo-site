@@ -505,3 +505,10 @@ main section.wrap{padding-top:3rem;padding-bottom:3rem}
   .nemu-hero .shot img,.nemu-split .shot img{border-radius:1rem;border:1px solid rgba(29,27,46,.08);box-shadow:0 1rem 2.5rem rgba(29,27,46,.16)!important}
   .tile.dark .nemu-split .shot img,.nemu-hero .shot img{border-color:rgba(255,255,255,.12);box-shadow:0 1rem 2.5rem rgba(0,0,0,.45)!important}
 }
+/* free test demo box on an app page (Kurotone on itch.io) */
+.demo-box{margin:1.5rem 0 0;padding:1.1rem 1.25rem;border:1px solid var(--line);border-radius:1.1rem;background:var(--soft);max-width:44rem}
+.demo-box p{margin:0 0 .8rem}
+.demo-box .cta{margin:0}
+.app-detail .more-link+.more-link{margin-left:1.25rem}
+.demo-box .cta{text-align:left}
+.app-detail .more-link{display:inline-block}
