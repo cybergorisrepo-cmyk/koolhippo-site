@@ -922,6 +922,7 @@ def build():
     <h1>Small apps.<br><span class="grad">Big smiles.</span></h1>
     <p class="lead">KoolHippo LLC makes cute, simple apps for your PC and your phone.</p>
     <p class="cta"><a class="btn" href="#lineup">Meet the apps</a><a class="btn ghost" href="/about.html">About us</a></p>
+    <p class="hero-news"><a href="{APP['kurotone']['demo']}"><span class="news-tag">New</span> Try the free Kurotone test demo for Windows</a></p>
     <nav aria-label="Our apps"><ul class="icon-row">{icon_row}</ul></nav>
     <p class="icon-row-note">{len(APPS)} apps on the way. All in development.</p>
   </div>
@@ -951,8 +952,8 @@ def build():
       <p class="eyebrow">Planned for Steam and Android</p>
       <h2 class="tile-title">Kurotone</h2>
       <p class="tile-sub">{k['kurotone']['line']}</p>
-      <p class="links"><a href="/kurotone.html">Learn more<span class="sr"> about Kurotone</span></a><span class="soon-tag">Coming soon</span></p>
-      <p class="caption">16 one-click styles planned, from clean anime lines to screentone and speed lines.</p>
+      <p class="links"><a href="/kurotone.html">Learn more<span class="sr"> about Kurotone</span></a><a href="{APP['kurotone']['demo']}">Try the free test demo<span class="sr"> of Kurotone</span></a><span class="soon-tag">Coming soon</span></p>
+      <p class="caption">16 one-click styles planned, from clean anime lines to screentone and speed lines. The free test demo for Windows is an early build: bugs are possible, and Windows may show a warning because it is not code-signed yet.</p>
     </div>
     <figure class="shot shot-styles"><img src="/img/kurotone-styles.jpg" width="956" height="672" loading="lazy" decoding="async"
       alt="Four Kurotone styles applied to the same still life: screentone, cel shading, focus lines and clean anime lines"></figure>
