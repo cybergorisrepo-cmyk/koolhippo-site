@@ -14,7 +14,7 @@ KoolHippo LLC. Use "Coming soon" until an app is really on sale.
   treats paid links as spam.
 - Disclose AI use where a platform asks (Steam's AI content survey, Product
   Hunt "Made with AI" note): AI-assisted code, placeholder art and translations,
-  and Kirikaba's optional AI assistant.
+  and Splizo's optional AI assistant.
 - Use the ™ symbol (not ®) for app names until a trademark is registered.
 - Platform names (Steam, Android, Windows) only describe where an app runs.
 - Always link to the app's own page: https://koolhippo.com/<app> (for example
@@ -43,8 +43,8 @@ Long description (Crunchbase, LinkedIn "About"):
 > KoolHippo LLC is a small software studio from Alabama. We make cute, simple
 > apps that respect your time and your privacy: Kurotone (manga-style art
 > studio and drawing practice), Kiramote (emote maker), Pochipad (gamepad
-> desktop control), Mochikaba (desktop pet), Otonikki (music player with
-> listening stats and a song diary) and Kirikaba (video editor, in
+> desktop control), Mochikaba (desktop pet), Bopzo (music player with
+> listening stats and a song diary) and Splizo (video editor, in
 > development). Our apps are coming soon to Steam and Android.
 > Learn more at https://koolhippo.com.
 
@@ -71,13 +71,13 @@ When the Steamworks account exists:
 | Kiramote™ | A sparkly emote maker for streamers and artists. Remove backgrounds, add sticker outlines, animate with presets or keyframes, and export every size popular chat platforms ask for. Works offline. |
 | Pochipad™ | Drive your Windows desktop with a gamepad: move the mouse, click, scroll and type from the couch. Plus game window tools: borderless, ultrawide centering and cursor lock. No drivers, no admin rights. |
 | Mochikaba™ | A tiny hippo friend for your desktop. Feed it watermelon, grow a melon garden, play Melon Catch and stay focused with a gentle timer. Unlock friends and outfits by playing, never by paying. |
-| Otonikki™ | A cute music player for the songs you own, with listening stats, a yearly recap card and a song diary with stickers and buddy characters. No account, no streaming, your history stays on your PC. |
-| Kirikaba™ | A friendly video editor for creators: cut clips, add music and titles, make captions on your own PC and export for popular platforms. An optional AI assistant suggests cuts and titles; you approve every change. |
+| Bopzo™ | A cute music player for the songs you own, with listening stats, a yearly recap card and a song diary with stickers and buddy characters. No account, no streaming, your history stays on your PC. |
+| Splizo™ | A friendly video editor for creators: cut clips, add music and titles, make captions on your own PC and export for popular platforms. An optional AI assistant suggests cuts and titles; you approve every change. |
 
 Steam category notes: Mochikaba is listed as a Game (Casual, Simulation);
 the others are Software (Kurotone and Kiramote: Design & Illustration /
-Animation & Modeling, Pochipad: Utilities, Otonikki: Audio Production,
-Kirikaba: Video Production).
+Animation & Modeling, Pochipad: Utilities, Bopzo: Audio Production,
+Splizo: Video Production).
 
 ## 3. Product Hunt (one launch per app, on launch day)
 
@@ -91,8 +91,8 @@ downloaded or wishlisted.
 | Kiramote | Your art, now it sparkles: an emote maker | Clean up your own art, add sticker outlines, animate it and export every emote size chat platforms ask for, checked against their file limits. Made for streamers and artists. Works offline. |
 | Pochipad | Use your Windows PC from the couch with a gamepad | Move the mouse, click, scroll and type with a controller, plus game window tools like borderless mode, ultrawide centering and cursor lock. No drivers and no admin rights needed. |
 | Mochikaba | A tiny hippo friend that lives on your desktop | A cozy desktop pet with watermelon snacks, a melon garden, a mini-game and a gentle focus timer. Unlock animal friends and outfits by playing, never by paying or random draws. |
-| Otonikki | Music player with listening stats and a diary | Play the music you own, see your top songs, artists and hours, share a yearly recap card and write a song diary with cute stickers. No account, no streaming, and your history stays on your PC. |
-| Kirikaba | A friendly video editor with optional AI help | Cut clips, add music and titles, make captions on your own PC and export for popular platforms. An optional AI assistant suggests cuts and titles; you approve every change, and it all works with AI off. |
+| Bopzo | Music player with listening stats and a diary | Play the music you own, see your top songs, artists and hours, share a yearly recap card and write a song diary with cute stickers. No account, no streaming, and your history stays on your PC. |
+| Splizo | A friendly video editor with optional AI help | Cut clips, add music and titles, make captions on your own PC and export for popular platforms. An optional AI assistant suggests cuts and titles; you approve every change, and it all works with AI off. |
 
 Maker's first comment (template): who you are (KoolHippo LLC, Alabama), why you
 built it, what is free or paid, what is next, and a link to
@@ -113,8 +113,8 @@ and describe only your own app (no claims about other products).
 | Kiramote | emote maker, twitch emotes, sticker maker, animation |
 | Pochipad | gamepad mouse, controller to keyboard, borderless window |
 | Mochikaba | desktop pet, virtual pet, focus timer |
-| Otonikki | music player, listening stats, music diary |
-| Kirikaba | video editor, captions, ai video editing |
+| Bopzo | music player, listening stats, music diary |
+| Splizo | video editor, captions, ai video editing |
 
 ## 5. Later, also free
 
