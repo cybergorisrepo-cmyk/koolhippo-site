@@ -412,6 +412,7 @@ main section.wrap{padding-top:3rem;padding-bottom:3rem}
 .oss-list{display:grid;gap:5rem;padding-top:3rem;padding-bottom:5.5rem}
 .oss-project{display:grid;gap:2.25rem;align-items:center}
 .oss-text h2{margin:.9rem 0 .2rem;font-size:clamp(2rem,4vw,3rem);letter-spacing:-.035em}
+.oss-text h2 .jp{font-size:1rem;font-weight:500;letter-spacing:0;margin-left:.35rem}
 .oss-text .tagline{font-size:clamp(1.15rem,2vw,1.4rem);font-weight:600;margin:0 0 .4rem}
 .oss-text>p:not(.tagline):not(.tags):not(.cta){color:var(--muted)}
 .oss-icon{display:block;border-radius:22%;box-shadow:0 .5rem 1.4rem rgba(29,27,46,.14)}

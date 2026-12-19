@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self' data:; font-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Quellio Privacy Policy | KoolHippo LLC</title>
+<meta name="description" content="Privacy Policy for Quellio, incident investigation software by KoolHippo LLC.">
+<link rel="canonical" href="https://koolhippo.com/quellio/privacy">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#ffffff">
+<link rel="preload" href="/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/style.css?v=275042991f">
+<meta property="og:site_name" content="KoolHippo LLC">
+<meta property="og:title" content="Quellio Privacy Policy | KoolHippo LLC">
+<meta property="og:description" content="Privacy Policy for Quellio, incident investigation software by KoolHippo LLC.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://koolhippo.com/quellio/privacy">
+<meta property="og:image" content="https://koolhippo.com/img/og/og-koolhippo-v3.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="KoolHippo LLC: Small apps. Big smiles. Screens from KoolHippo apps in development">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://koolhippo.com/img/og/og-koolhippo-v3.jpg">
+<meta name="twitter:image:alt" content="KoolHippo LLC: Small apps. Big smiles. Screens from KoolHippo apps in development">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://koolhippo.com/#org","name":"KoolHippo LLC","alternateName":["KoolHippo","Kool Hippo"],"url":"https://koolhippo.com/","sameAs":["https://www.youtube.com/@koolhippo","https://www.instagram.com/koolhippo.studio/","https://www.facebook.com/profile.php?id=61597189094221","https://x.com/koolhippostudio","https://www.tiktok.com/@koolhippo.studio","https://www.threads.com/@koolhippo.studio"],"logo":"https://koolhippo.com/apple-touch-icon.png","email":"support@koolhippo.com","founder":{"@type":"Person","name":"Wesly Goris"},"legalName":"KoolHippo LLC","foundingDate":"2026-12-09","identifier":{"@type":"PropertyValue","propertyID":"Alabama Secretary of State Entity ID","value":"001-290-406"},"address":{"@type":"PostalAddress","addressLocality":"Madison","addressRegion":"AL","postalCode":"35758","addressCountry":"US"},"contactPoint":{"@type":"ContactPoint","contactType":"customer support","email":"support@koolhippo.com","availableLanguage":"en"},"description":"Independent Alabama software company making cute, simple apps for artists, creators and players."}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap bar">
+    <a class="brand" href="/"><img class="logo" src="/img/apps/koolhippo-v3-256.png" width="40" height="40" alt=""><span>KoolHippo <small>LLC</small></span></a>
+    <nav aria-label="Main"><a class="nav-index" href="/">Home</a><a class="nav-about" href="/about.html">About</a><a class="nav-apps" href="/apps.html">Apps</a><a class="nav-open-source" href="/open-source.html">Open source</a><a class="nav-cloud-security" href="/cloud-security.html"><span class="nav-long">Cloud &amp; Security</span><span class="nav-short">Business</span></a><a class="nav-contact" href="/contact.html">Contact</a><a class="nav-privacy" href="/privacy.html">Privacy</a><a class="nav-terms" href="/terms.html">Terms</a></nav>
+  </div>
+</header>
+<main id="main">
+<section class="wrap narrow legal">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> <span aria-hidden="true">/</span> <a href="/quellio">Quellio</a> <span aria-hidden="true">/</span> <span aria-current="page">Privacy Policy</span></nav>
+  <div class="legal-head"><img src="/img/quellio/quellio-icon-256.png" width="56" height="56" alt=""><h1>Quellio Privacy Policy</h1></div>
+<p><strong>Last updated:</strong> 2026-12-15 · <strong>Publisher:</strong> KoolHippo LLC, Alabama, USA · <a href="mailto:support@koolhippo.com">support@koolhippo.com</a></p>
+<p>Quellio is not released yet. We will update this policy and its date before launch if anything changes.</p>
+<h2>The short version</h2>
+<ul><li>QUELLIO runs in <strong>your own environment</strong> (your AWS, Azure or Google Cloud account, your server, or your PC). Your data stays there and is <strong>never sent to KoolHippo LLC</strong>. There is no telemetry, no analytics and no ads.</li><li>Alerts go <strong>only</strong> to the Slack, Microsoft Teams or email you connect.</li><li>Optional AI is <strong>off by default</strong>. When on, it runs through <strong>Amazon Bedrock in your own AWS account</strong>. If you choose Anthropic&#x27;s API instead, only a <strong>masked</strong> incident summary is sent there (keys, tokens, passwords, emails, card numbers, account-like numbers and IP addresses are removed first).</li><li>GitLab connects with a token <strong>you create</strong>. It is read-only by default; you can allow draft merge requests, and a person always reviews and merges them.</li><li>We never sell data, never use it for advertising and never use it to train AI.</li></ul>
+<h2>1. What QUELLIO stores, and where</h2>
+<div class="table-wrap"><table><thead><tr><th scope="col">Data</th><th scope="col">Why</th><th scope="col">Where</th><th scope="col">Kept</th></tr></thead><tbody><tr><td data-label="Data">Incident cards: alarm, evidence (deploys, config changes, log lines), causes, feedback</td><td data-label="Why">Explain incidents, learn from history</td><td data-label="Where">Your database: SQLite on the machine, or your PostgreSQL (for example Amazon RDS/Aurora)</td><td data-label="Kept">Until you delete them (Settings &gt; data retention)</td></tr><tr><td data-label="Data">Daily cost totals per service and per tag value you pick (for example team), resource inventory, savings history, budget</td><td data-label="Why">Cost tracking, forecasts, alerts and savings</td><td data-label="Where">Same database</td><td data-label="Kept">Until you delete them (cost history is not shortened by incident retention)</td></tr><tr><td data-label="Data">User accounts: username, role, scrypt password hash, session hashes</td><td data-label="Why">Sign-in and permissions</td><td data-label="Where">Same database</td><td data-label="Kept">Until an admin removes the user</td></tr><tr><td data-label="Data">Audit log: who did what and when</td><td data-label="Why">Tamper-evident record</td><td data-label="Where"><code>audit.jsonl</code> next to the database</td><td data-label="Kept">Until you delete it</td></tr><tr><td data-label="Data">App log (errors, no secrets)</td><td data-label="Why">Troubleshooting</td><td data-label="Where"><code>logs/</code> in the data folder, rotated (about 8 MB max)</td><td data-label="Kept">Rotated automatically</td></tr><tr><td data-label="Data">Backups you start</td><td data-label="Why">Recovery</td><td data-label="Where">A file on the machine, or <strong>your</strong> S3 bucket (encrypted)</td><td data-label="Kept">You decide</td></tr></tbody></table></div>
+<h2>2. Services you connect</h2>
+<p>QUELLIO reads from (and only from) the services you connect with credentials you create: AWS, Azure, Google Cloud, DigitalOcean, Kubernetes, GitLab. It sends to the services you turn on: Slack, Microsoft Teams, your email server, Amazon Bedrock or Anthropic. Each of those handles data under your agreement with it.</p>
+<h2>3. Support email</h2>
+<p>If you email <a href="mailto:support@koolhippo.com">support@koolhippo.com</a>, we use your message only to help you and improve QUELLIO. We keep support emails for <strong>up to 2 years</strong>, or delete them sooner if you ask. Please do not send secrets or raw logs; if you must share a log, remove secrets first.</p>
+<h2>4. Your rights</h2>
+<p>You control all data in your environment and can export or delete it any time (Settings &gt; Back up, or the database itself). For the support emails we hold, you can ask us to see, correct or delete them; we answer within 45 days. This applies wherever you are, including under the Alabama Personal Data Protection Act (from May 1, 2027), other US state laws and the EU/UK GDPR.</p>
+<h2>5. Children</h2>
+<p>QUELLIO is business software and is not meant for children under 13.</p>
+<h2>6. Security and breaches</h2>
+<p>See the <a href="/quellio/security">Quellio Security page</a>. If we ever learn of a breach affecting personal information we hold (support emails), we will tell you and the authorities as the law requires (for Alabama, within 45 days).</p>
+<h2>7. Changes</h2>
+<p>We will update the date above and note changes in the release notes. Contact: <a href="mailto:support@koolhippo.com">support@koolhippo.com</a></p>
+  <p class="meta">See also: <a href="/quellio/terms">Quellio Terms of Use</a> &middot; <a href="/quellio/security">Quellio Security</a> &middot; Questions: <a href="mailto:support@koolhippo.com">support@koolhippo.com</a></p>
+</section>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="foot-cols">
+      <div><h2 class="foot-h">Apps</h2><div class="foot-apps"><a href="/kurotone.html">Kurotone</a><a href="/kiramote.html">Kiramote</a><a href="/pochipad.html">Pochipad</a><a href="/mochikaba.html">Mochikaba</a><a href="/stackzo.html">Stackzo</a><a href="/bopzo.html">Bopzo</a><a href="/splizo.html">Splizo</a><a href="/kofio.html">Kofio</a><a href="/risey.html">Risey</a><a href="/centzo.html">Centzo</a><a href="/glugly.html">Glugly</a></div></div>
+      <div><h2 class="foot-h">Company</h2><a href="/about.html">About KoolHippo</a><a href="/open-source.html">Open source</a><a href="/contact.html">Contact &amp; support</a><a href="/contact.html#accessibility">Accessibility</a></div>
+      <div><h2 class="foot-h">For business</h2><a href="/cloud-security">Cloud &amp; Security</a></div>
+      <div><h2 class="foot-h">Legal</h2><a href="/privacy.html">Privacy Policy</a><a href="/terms.html">Terms of Use</a></div>
+      <div class="foot-follow"><h2 class="foot-h">Follow us</h2><div class="foot-social"><a href="https://www.youtube.com/@koolhippo" rel="me noopener">YouTube</a><a href="https://www.instagram.com/koolhippo.studio/" rel="me noopener">Instagram</a><a href="https://www.facebook.com/profile.php?id=61597189094221" rel="me noopener">Facebook</a><a href="https://x.com/koolhippostudio" rel="me noopener">X</a><a href="https://www.tiktok.com/@koolhippo.studio" rel="me noopener">TikTok</a><a href="https://www.threads.com/@koolhippo.studio" rel="me noopener">Threads</a><a href="https://discord.gg/2upfzVVbz" rel="me noopener">Discord</a></div></div>
+    </div>
+    <div class="foot-base">
+      <span>&copy; 2026 KoolHippo LLC. All rights reserved.</span>
+      <span>An Alabama limited liability company &middot; United States</span>
+    </div>
+    <p class="tm">Kurotone, Kiramote, Pochipad, Mochikaba, Stackzo, Bopzo, Splizo, Kofio, Risey, Centzo, Glugly, Kodzy, Idzy and KoolHippo are trademarks of KoolHippo LLC. Steam is a trademark of Valve Corporation. Android and Google Play are trademarks of Google LLC. Windows is a trademark of the Microsoft group of companies. These platform names are used only to describe where our apps are planned to be available; KoolHippo LLC is not affiliated with or endorsed by these companies. App screenshots are of our own software in development and may change.</p>
+  </div>
+</footer>
+</body>
+</html>
