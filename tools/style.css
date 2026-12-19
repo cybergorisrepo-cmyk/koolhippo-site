@@ -222,12 +222,14 @@ main section.wrap{padding-top:3rem;padding-bottom:3rem}
 /* ---------- motion: scroll reveal (pure CSS, only where supported) ---------- */
 @supports (animation-timeline: view()){
   @media (prefers-reduced-motion:no-preference) and (min-width:40.01em){
-    .reveal > .wrap,.app-grid > li,.next{animation:rise linear both;animation-timeline:view();animation-range:entry 0% cover 25%}
-    @keyframes rise{from{opacity:0;transform:translateY(3rem) scale(.98)}to{opacity:1;transform:none}}
+    .reveal > .wrap,.app-grid > li,.next{animation:rise linear both;animation-timeline:view();animation-range:entry 0% entry 50%}
+    /* finishes as soon as the item is fully on screen. The old "cover 25%" end could never be reached near the bottom of
+       the page on wide, short screens (ultrawide office monitors, 125-150% Windows zoom), so those items stayed faded. */
+    @keyframes rise{from{transform:translateY(2rem)}to{transform:none}}
+    /* movement only, never opacity: content must be fully visible on every screen even if the animation never finishes */
   }
 }
-/* skip work for sections that are off screen */
-.tile,.band,.closing{content-visibility:auto;contain-intrinsic-size:auto 56rem}
+/* (content-visibility removed 2026-12-17: it can leave sections blank in some browsers and screenshots; the pages are small) */
 
 /* hover effects only on devices with a real pointer, so taps don't stick */
 @media (hover:none){.btn:hover,.app-card:hover,.next:hover,.jump a:hover{transform:none;box-shadow:none}.app-card:hover img{transform:none}}
@@ -239,7 +241,7 @@ main section.wrap{padding-top:3rem;padding-bottom:3rem}
   .app-detail > img{width:4.5rem;height:4.5rem}
 }
 /* mid-size screens (phones sideways, small tablets): Privacy and Terms stay in the footer so the menu fits on one line */
-@media (min-width:40.01em) and (max-width:56em){.site-header nav a[href="/privacy.html"],.site-header nav a[href="/terms.html"],.site-header nav a[href="/open-source.html"]{display:none}}
+@media (min-width:40.01em) and (max-width:56em){.site-header nav .nav-privacy,.site-header nav .nav-terms,.site-header nav .nav-open-source{display:none}}
 /* bigger touch areas for small text links */
 @media (pointer:coarse){.crumbs a,.support-sub a{display:inline-flex;align-items:center;min-height:44px}}
 @media (max-width:40em){
@@ -250,7 +252,7 @@ main section.wrap{padding-top:3rem;padding-bottom:3rem}
   .site-header nav::-webkit-scrollbar{display:none}
   .site-header nav a{white-space:nowrap;min-height:44px;display:inline-flex;align-items:center;padding:0 .6rem;font-size:.92rem}
   .nav-long{display:none}.nav-short{display:inline}
-  .site-header nav a:first-child,.site-header nav a[href="/open-source.html"],.site-header nav a[href="/privacy.html"],.site-header nav a[href="/terms.html"]{display:none}
+  .site-header nav .nav-index,.site-header nav .nav-open-source,.site-header nav .nav-privacy,.site-header nav .nav-terms{display:none}
   .brand{min-height:44px}
   .brand small{display:none}
   .hero{padding:3rem 0 3.5rem}
@@ -295,7 +297,7 @@ main section.wrap{padding-top:3rem;padding-bottom:3rem}
 }
 /* very small phones (320-339px): logo only, so all menu links fit */
 /* small phones: About stays in the footer so Apps, Business and Contact fit */
-@media (max-width:31.24em){.site-header nav a[href="/about.html"]{display:none}}
+@media (max-width:31.24em){.site-header nav .nav-about{display:none}}
 @media (max-width:21.2em){.brand > span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}.brand .logo{width:2rem;height:2rem}}
 /* whole card is clickable through its title link (screen readers hear just the app name) */
 .app-card h3 a.stretch{color:inherit;text-decoration:none}
@@ -382,12 +384,26 @@ main section.wrap{padding-top:3rem;padding-bottom:3rem}
 .table-wrap th,.table-wrap td{text-align:left;vertical-align:top;padding:.7rem .9rem;border-bottom:1px solid var(--line)}
 .table-wrap th{background:var(--soft);font-weight:600}
 .table-wrap tr:last-child td{border-bottom:0}
+/* phones: each table row becomes a small card with the column name above each answer, so nothing hides off
+   the right edge and no sideways swiping is needed (2026-12-18) */
+@media (max-width:40em){
+  .table-wrap{overflow:visible;border:0;border-radius:0}
+  .table-wrap table,.table-wrap tbody,.table-wrap tr,.table-wrap td{display:block;min-width:0;width:auto}
+  .table-wrap thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}
+  .table-wrap tr{border:1px solid var(--line);border-radius:1rem;padding:.4rem 0;margin:0 0 .75rem}
+  .table-wrap td{border-bottom:0;padding:.45rem 1rem}
+  .table-wrap td[data-label]::before{content:attr(data-label);display:block;font-size:.78rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);margin-bottom:.15rem}
+  .table-wrap td:first-child{font-weight:600}
+}
 .legal ol li,.legal ul li{margin:.4rem 0}
 .legal code{font-size:.9em;background:var(--soft);padding:.1em .35em;border-radius:.3em}
 .legal{overflow-wrap:break-word}.legal a{overflow-wrap:anywhere}
-/* hero icon row: ten icons in one line on big screens, two even rows of five on phones and tablets */
-.icon-row{display:grid;grid-template-columns:repeat(5,auto);justify-content:center;max-width:none}
-@media (min-width:64em){.icon-row{grid-template-columns:repeat(10,auto)}}
+/* hero icon row: all eleven icons in one line on big screens; on phones and tablets rows of six, the last row
+   centered (a grid of five left the eleventh icon alone on its own row, 2026-12-18) */
+.icon-row{--g:clamp(.5rem,2vw,1.25rem);display:flex;flex-wrap:wrap;justify-content:center;gap:var(--g);width:min(100%,34rem);max-width:none}
+.icon-row li{flex:0 0 calc((100% - 5 * var(--g)) / 6)}
+.icon-row img{width:100%;max-width:4.5rem;margin:0 auto}
+@media (min-width:64em){.icon-row{width:auto}.icon-row li{flex:0 0 auto}.icon-row img{width:clamp(2.9rem,9vw,4.5rem)}}
 @media (min-width:40.01em) and (max-width:63.99em){.next-grid:not(.four) .next:last-child:nth-child(odd){grid-column:1/-1}}
 .legal-head h1{font-size:clamp(1.75rem,6vw,3rem);line-height:1.15}
 /* ---------- open source ---------- */
@@ -396,6 +412,7 @@ main section.wrap{padding-top:3rem;padding-bottom:3rem}
 .oss-list{display:grid;gap:5rem;padding-top:3rem;padding-bottom:5.5rem}
 .oss-project{display:grid;gap:2.25rem;align-items:center}
 .oss-text h2{margin:.9rem 0 .2rem;font-size:clamp(2rem,4vw,3rem);letter-spacing:-.035em}
+.oss-text h2 .jp{font-size:1rem;font-weight:500;letter-spacing:0;margin-left:.35rem}
 .oss-text .tagline{font-size:clamp(1.15rem,2vw,1.4rem);font-weight:600;margin:0 0 .4rem}
 .oss-text>p:not(.tagline):not(.tags):not(.cta){color:var(--muted)}
 .oss-icon{display:block;border-radius:22%;box-shadow:0 .5rem 1.4rem rgba(29,27,46,.14)}
@@ -437,3 +454,66 @@ main section.wrap{padding-top:3rem;padding-bottom:3rem}
 .oss-more img{display:block;width:100%;height:auto}
 .oss-more figcaption{color:var(--muted);font-size:.9rem;font-weight:600;margin-top:.6rem}
 @media (hover:none){.oss-more a:hover{transform:none}}
+
+/* ---------- Nemukaba product page (business): calm, product-first, lots of space ---------- */
+.nemu-hero{background:radial-gradient(70rem 34rem at 50% 0%,#2c2f6e 0%,#181a3d 55%,#0f0e17 100%);color:#f5f4fa;padding:2rem 0 0;overflow:hidden}
+.nemu-hero .crumbs{text-align:left;margin:0 0 2.5rem}
+.nemu-hero .crumbs,.nemu-hero .crumbs a{color:#aaa6be}
+.nemu-hero .crumbs [aria-current]{color:#f5f4fa}
+.nemu-icon{display:block;width:7rem;height:7rem;margin:0 auto 1.25rem;filter:drop-shadow(0 1rem 2rem rgba(0,0,0,.45))}
+.nemu-hero h1{margin:0;font-size:clamp(2.8rem,7vw,5.2rem)}
+.nemu-headline{font-size:clamp(1.6rem,3.6vw,2.6rem);font-weight:700;letter-spacing:-.03em;line-height:1.15;margin:.2em 0 .6em;background:linear-gradient(90deg,#c4baff,#ffb3d1);-webkit-background-clip:text;background-clip:text;color:transparent}
+.nemu-hero .lead{color:#cfcce6;max-width:44rem}
+.nemu-status{color:#aaa6be;font-size:.92rem;margin:1rem 0 3.5rem}
+.nemu-hero .shot{margin-bottom:-6rem}
+.nemu-hero .shot img{box-shadow:0 2rem 6rem rgba(0,0,0,.55)}
+.nemu-hero + .tile{padding-top:10rem}
+.btn.light{background:#fff;color:var(--ink)}
+.nemu-hero .btn.ghost,.nemu-cta .btn.ghost{color:#f5f4fa;border-color:rgba(255,255,255,.3)}
+.nemu-grid{list-style:none;padding:0;margin:3rem 0 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(16rem,1fr));gap:1.25rem;text-align:left}
+.nemu-grid li{background:#fbfaff;border:1px solid var(--line);border-radius:var(--radius);padding:1.75rem 1.6rem}
+.nemu-grid h3{font-size:1.3rem;letter-spacing:-.02em;margin:0 0 .4rem}
+.nemu-grid p{margin:0;color:var(--muted)}
+.tile.dark .nemu-grid li{background:rgba(255,255,255,.05);border-color:rgba(255,255,255,.1)}
+.tile.dark .nemu-grid p{color:#bdb9d3}
+.nemu-steps{counter-reset:step}
+.nemu-steps li{counter-increment:step}
+.nemu-steps li::before{content:counter(step);display:inline-grid;place-items:center;width:2.2rem;height:2.2rem;border-radius:50%;background:var(--ink);color:#fff;font-weight:700;margin-bottom:.9rem}
+.nemu-links{margin:2.25rem 0 0}
+.nemu-works{color:var(--muted);max-width:44rem;margin:2.5rem auto 0}
+.nemu-works strong{color:var(--ink)}
+.tile .phones{margin:0}
+.nemu-cta{background:radial-gradient(60rem 26rem at 50% 100%,#2c2f6e 0%,#181a3d 60%,#0f0e17 100%);color:#f5f4fa;padding:5rem 0}
+.nemu-cta .nemu-icon{width:5rem;height:5rem}
+.nemu-cta h2{margin:0 0 .4em;font-size:clamp(2rem,4.6vw,3.4rem)}
+.nemu-cta .lead{color:#cfcce6}
+@media (max-width:40em){
+  .nemu-hero .shot{margin-bottom:-3rem}
+  .nemu-hero + .tile{padding-top:6rem}
+  .nemu-icon{width:5.5rem;height:5.5rem}
+}
+.nemu-split .shot{width:100%}
+.nemu-split .tile-sub{font-size:clamp(1.1rem,1.8vw,1.35rem)}
+@media (min-width:64em){.nemu-split{grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:3.5rem}.nemu-split.flip{grid-template-columns:minmax(0,7fr) minmax(0,5fr)}}
+/* Nemukaba: line the side-by-side sections up with the rest of the page */
+.wrap.wide.nemu-split{--wrap:80rem}
+/* big monitors and TVs: screenshots grow with the text (up to 1.5x their size) */
+@media (min-width:100em){.nemu-hero .shot{max-width:min(100%,80rem,1920px)}}
+/* phones: Nemukaba close-ups sit inside the margins as rounded cards */
+@media (max-width:40em){
+  .nemu-hero .shot,.nemu-split .shot{margin-left:0;margin-right:0}
+  .nemu-hero .shot img,.nemu-split .shot img{border-radius:1rem;border:1px solid rgba(29,27,46,.08);box-shadow:0 1rem 2.5rem rgba(29,27,46,.16)!important}
+  .tile.dark .nemu-split .shot img,.nemu-hero .shot img{border-color:rgba(255,255,255,.12);box-shadow:0 1rem 2.5rem rgba(0,0,0,.45)!important}
+}
+/* free test demo box on an app page (Kurotone on itch.io) */
+.demo-box{margin:1.5rem 0 0;padding:1.1rem 1.25rem;border:1px solid var(--line);border-radius:1.1rem;background:var(--soft);max-width:44rem}
+.demo-box p{margin:0 0 .8rem}
+.demo-box .cta{margin:0}
+.app-detail .more-link+.more-link{margin-left:1.25rem}
+.demo-box .cta{text-align:left}
+.app-detail .more-link{display:inline-block}
+/* home: small "New" link under the hero buttons (Kurotone test demo) */
+.hero-news{margin:1.1rem 0 0}
+.hero-news a{display:inline-flex;align-items:center;gap:.55rem;padding:.4rem 1rem .4rem .45rem;border:1px solid var(--line);border-radius:999px;background:#fff;color:var(--ink);font-weight:600;font-size:.95rem;text-decoration:none;max-width:100%}
+.hero-news a:hover{border-color:#cfc8f3}
+.news-tag{background:var(--ink);color:#fff;border-radius:999px;padding:.15rem .6rem;font-size:.75rem;font-weight:700;letter-spacing:.04em;flex:none}
