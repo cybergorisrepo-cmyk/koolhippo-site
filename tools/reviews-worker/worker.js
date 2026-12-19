@@ -1,4 +1,4 @@
-// NEMUKABA reviews service for koolhippo.com/nemukaba/reviews (KoolHippo LLC). NOT LIVE: deploy only with the owner's OK.
+// QUELLIO reviews service for koolhippo.com/quellio/reviews (KoolHippo LLC). NOT LIVE: deploy only with the owner's OK.
 //
 // Rules (owner, 2026-12-18; US FTC rule on consumer reviews, 16 CFR Part 465):
 // - Real reviews only. Every review waits for the owner's approval before it is shown.
@@ -47,7 +47,7 @@ export function publicView(r) {
 }
 
 export function readForm(body) {
-  if (body.used !== true) throw new Error("Please confirm that you have used Nemukaba.");
+  if (body.used !== true) throw new Error("Please confirm that you have used Quellio.");
   if (body.publish !== true) throw new Error("Please agree that your review can be shown publicly.");
   const rating = Number(body.rating);
   if (!Number.isInteger(rating) || rating < 1 || rating > 5) throw new Error("Please choose 1 to 5 stars.");

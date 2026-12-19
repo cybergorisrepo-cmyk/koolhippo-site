@@ -15,28 +15,28 @@
     Permissions-Policy = "camera=(), microphone=(), geolocation=(), payment=(), usb=(), serial=(), bluetooth=(), hid=(), midi=(), display-capture=(), browsing-topics=(), interest-cohort=()"
     Cross-Origin-Opener-Policy = "same-origin"
     X-Permitted-Cross-Domain-Policies = "none"
-    # script-src/connect-src are only here so the Nemukaba trial and reviews pages can run their one script and call the trial
+    # script-src/connect-src are only here so the Quellio trial and reviews pages can run their one script and call the trial
     # signing service and the reviews service. Every other page's own CSP (meta tag, made by tools/build.py) still blocks all scripts.
     Content-Security-Policy = "default-src 'none'; script-src 'self'; connect-src https://nemukaba-trial.koolhippo.workers.dev https://nemukaba-reviews.koolhippo.workers.dev; style-src 'self'; img-src 'self' data:; font-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'"
 
 # Owner-only lists (trial keys, reviews to approve): keep them out of search engines and caches.
 [[headers]]
-  for = "/nemukaba-reviews-admin.html"
+  for = "/quellio-reviews-admin.html"
   [headers.values]
     X-Robots-Tag = "noindex, nofollow"
     Cache-Control = "no-store"
 [[headers]]
-  for = "/nemukaba/reviews/admin"
+  for = "/quellio/reviews/admin"
   [headers.values]
     X-Robots-Tag = "noindex, nofollow"
     Cache-Control = "no-store"
 [[headers]]
-  for = "/nemukaba-trial-admin.html"
+  for = "/quellio-trial-admin.html"
   [headers.values]
     X-Robots-Tag = "noindex, nofollow"
     Cache-Control = "no-store"
 [[headers]]
-  for = "/nemukaba/trial/admin"
+  for = "/quellio/trial/admin"
   [headers.values]
     X-Robots-Tag = "noindex, nofollow"
     Cache-Control = "no-store"
@@ -110,164 +110,168 @@
   status = 200
   force = true
 [[redirects]]
-  from = "/kohikaba/privacy"
-  to = "/kohikaba-privacy.html"
+  from = "/kofio/privacy"
+  to = "/kofio-privacy.html"
   status = 200
   force = true
 [[redirects]]
-  from = "/kohikaba/privacy/"
-  to = "/kohikaba-privacy.html"
+  from = "/kofio/privacy/"
+  to = "/kofio-privacy.html"
   status = 200
   force = true
+[[redirects]]
+  from = "/kofio/terms"
+  to = "/terms"
+  status = 301
 [[redirects]]
   from = "/kohikaba/terms"
   to = "/terms"
   status = 301
 [[redirects]]
-  from = "/okikaba/privacy"
-  to = "/okikaba-privacy.html"
+  from = "/risey/privacy"
+  to = "/risey-privacy.html"
   status = 200
   force = true
 [[redirects]]
-  from = "/okikaba/privacy/"
-  to = "/okikaba-privacy.html"
+  from = "/risey/privacy/"
+  to = "/risey-privacy.html"
   status = 200
   force = true
 [[redirects]]
-  from = "/okikaba/terms"
-  to = "/okikaba-terms.html"
+  from = "/risey/terms"
+  to = "/risey-terms.html"
   status = 200
   force = true
 [[redirects]]
-  from = "/okikaba/terms/"
-  to = "/okikaba-terms.html"
+  from = "/risey/terms/"
+  to = "/risey-terms.html"
   status = 200
   force = true
 [[redirects]]
-  from = "/zenikaba/privacy"
-  to = "/zenikaba-privacy.html"
+  from = "/centzo/privacy"
+  to = "/centzo-privacy.html"
   status = 200
   force = true
 [[redirects]]
-  from = "/zenikaba/privacy/"
-  to = "/zenikaba-privacy.html"
+  from = "/centzo/privacy/"
+  to = "/centzo-privacy.html"
   status = 200
   force = true
 [[redirects]]
-  from = "/zenikaba/terms"
-  to = "/zenikaba-terms.html"
+  from = "/centzo/terms"
+  to = "/centzo-terms.html"
   status = 200
   force = true
 [[redirects]]
-  from = "/zenikaba/terms/"
-  to = "/zenikaba-terms.html"
+  from = "/centzo/terms/"
+  to = "/centzo-terms.html"
   status = 200
   force = true
 [[redirects]]
-  from = "/tsumikaba/privacy"
-  to = "/tsumikaba-privacy.html"
+  from = "/stackzo/privacy"
+  to = "/stackzo-privacy.html"
   status = 200
   force = true
 [[redirects]]
-  from = "/tsumikaba/privacy/"
-  to = "/tsumikaba-privacy.html"
+  from = "/stackzo/privacy/"
+  to = "/stackzo-privacy.html"
   status = 200
   force = true
 [[redirects]]
-  from = "/tsumikaba/terms"
-  to = "/tsumikaba-terms.html"
+  from = "/stackzo/terms"
+  to = "/stackzo-terms.html"
   status = 200
   force = true
 [[redirects]]
-  from = "/tsumikaba/terms/"
-  to = "/tsumikaba-terms.html"
+  from = "/stackzo/terms/"
+  to = "/stackzo-terms.html"
   status = 200
   force = true
 # Nemukaba (AWS Marketplace only) legal pages.
 [[redirects]]
-  from = "/nemukaba/privacy"
-  to = "/nemukaba-privacy.html"
+  from = "/quellio/privacy"
+  to = "/quellio-privacy.html"
   status = 200
   force = true
 [[redirects]]
-  from = "/nemukaba/privacy/"
-  to = "/nemukaba-privacy.html"
+  from = "/quellio/privacy/"
+  to = "/quellio-privacy.html"
   status = 200
   force = true
 [[redirects]]
-  from = "/nemukaba/terms"
-  to = "/nemukaba-terms.html"
+  from = "/quellio/terms"
+  to = "/quellio-terms.html"
   status = 200
   force = true
 [[redirects]]
-  from = "/nemukaba/terms/"
-  to = "/nemukaba-terms.html"
+  from = "/quellio/terms/"
+  to = "/quellio-terms.html"
   status = 200
   force = true
-# Nemukaba free trial, reviews and refund pages, plus owner-only lists (lists are not linked anywhere).
+# Quellio free trial, reviews and refund pages, plus owner-only lists (lists are not linked anywhere).
 [[redirects]]
-  from = "/nemukaba/refund"
-  to = "/nemukaba-refund.html"
-  status = 200
-  force = true
-[[redirects]]
-  from = "/nemukaba/refund/"
-  to = "/nemukaba-refund.html"
+  from = "/quellio/refund"
+  to = "/quellio-refund.html"
   status = 200
   force = true
 [[redirects]]
-  from = "/nemukaba/refunds"
-  to = "/nemukaba-refund.html"
+  from = "/quellio/refund/"
+  to = "/quellio-refund.html"
   status = 200
   force = true
 [[redirects]]
-  from = "/nemukaba/reviews/admin"
-  to = "/nemukaba-reviews-admin.html"
+  from = "/quellio/refunds"
+  to = "/quellio-refund.html"
   status = 200
   force = true
 [[redirects]]
-  from = "/nemukaba/reviews/admin/"
-  to = "/nemukaba-reviews-admin.html"
+  from = "/quellio/reviews/admin"
+  to = "/quellio-reviews-admin.html"
   status = 200
   force = true
 [[redirects]]
-  from = "/nemukaba/reviews"
-  to = "/nemukaba-reviews.html"
+  from = "/quellio/reviews/admin/"
+  to = "/quellio-reviews-admin.html"
   status = 200
   force = true
 [[redirects]]
-  from = "/nemukaba/reviews/"
-  to = "/nemukaba-reviews.html"
+  from = "/quellio/reviews"
+  to = "/quellio-reviews.html"
   status = 200
   force = true
 [[redirects]]
-  from = "/nemukaba/trial/admin"
-  to = "/nemukaba-trial-admin.html"
+  from = "/quellio/reviews/"
+  to = "/quellio-reviews.html"
   status = 200
   force = true
 [[redirects]]
-  from = "/nemukaba/trial/admin/"
-  to = "/nemukaba-trial-admin.html"
+  from = "/quellio/trial/admin"
+  to = "/quellio-trial-admin.html"
   status = 200
   force = true
 [[redirects]]
-  from = "/nemukaba/trial"
-  to = "/nemukaba-trial.html"
+  from = "/quellio/trial/admin/"
+  to = "/quellio-trial-admin.html"
   status = 200
   force = true
 [[redirects]]
-  from = "/nemukaba/trial/"
-  to = "/nemukaba-trial.html"
+  from = "/quellio/trial"
+  to = "/quellio-trial.html"
   status = 200
   force = true
 [[redirects]]
-  from = "/nemukaba/security"
-  to = "/nemukaba-security.html"
+  from = "/quellio/trial/"
+  to = "/quellio-trial.html"
   status = 200
   force = true
 [[redirects]]
-  from = "/nemukaba/security/"
-  to = "/nemukaba-security.html"
+  from = "/quellio/security"
+  to = "/quellio-security.html"
+  status = 200
+  force = true
+[[redirects]]
+  from = "/quellio/security/"
+  to = "/quellio-security.html"
   status = 200
   force = true
 # Cloud & Security trust page.
@@ -282,23 +286,23 @@
   status = 200
   force = true
 [[redirects]]
-  from = "/mizukaba/privacy"
-  to = "/mizukaba-privacy.html"
+  from = "/glugly/privacy"
+  to = "/glugly-privacy.html"
   status = 200
   force = true
 [[redirects]]
-  from = "/mizukaba/privacy/"
-  to = "/mizukaba-privacy.html"
+  from = "/glugly/privacy/"
+  to = "/glugly-privacy.html"
   status = 200
   force = true
 [[redirects]]
-  from = "/mizukaba/terms"
-  to = "/mizukaba-terms.html"
+  from = "/glugly/terms"
+  to = "/glugly-terms.html"
   status = 200
   force = true
 [[redirects]]
-  from = "/mizukaba/terms/"
-  to = "/mizukaba-terms.html"
+  from = "/glugly/terms/"
+  to = "/glugly-terms.html"
   status = 200
   force = true
 
@@ -327,32 +331,32 @@
 
 [[redirects]]
   from = "/img/apps/kirikaba-v2-256.webp"
-  to = "/img/apps/kirikaba-v3-256.png"
+  to = "/img/apps/splizo-v3-256.png"
   status = 301
 
 [[redirects]]
   from = "/img/apps/kirikaba-v2-512.webp"
-  to = "/img/apps/kirikaba-v3-512.png"
+  to = "/img/apps/splizo-v3-512.png"
   status = 301
 
 [[redirects]]
   from = "/img/apps/kirikaba-v3-256.webp"
-  to = "/img/apps/kirikaba-v3-256.png"
+  to = "/img/apps/splizo-v3-256.png"
   status = 301
 
 [[redirects]]
   from = "/img/apps/kirikaba-v3-512.webp"
-  to = "/img/apps/kirikaba-v3-512.png"
+  to = "/img/apps/splizo-v3-512.png"
   status = 301
 
 [[redirects]]
   from = "/img/apps/kohikaba-v3-256.webp"
-  to = "/img/apps/kohikaba-v3-256.png"
+  to = "/img/apps/kofio-v3-256.png"
   status = 301
 
 [[redirects]]
   from = "/img/apps/kohikaba-v3-512.webp"
-  to = "/img/apps/kohikaba-v3-512.png"
+  to = "/img/apps/kofio-v3-512.png"
   status = 301
 
 [[redirects]]
@@ -387,62 +391,62 @@
 
 [[redirects]]
   from = "/img/apps/mizukaba-v3-256.webp"
-  to = "/img/apps/mizukaba-v3-256.png"
+  to = "/img/apps/glugly-v3-256.png"
   status = 301
 
 [[redirects]]
   from = "/img/apps/mizukaba-v3-512.webp"
-  to = "/img/apps/mizukaba-v3-512.png"
+  to = "/img/apps/glugly-v3-512.png"
   status = 301
 
 [[redirects]]
   from = "/img/apps/mochikaba-v2-256.webp"
-  to = "/img/apps/mochikaba-v3-256.png"
+  to = "/img/apps/hipplo-v3-256.png"
   status = 301
 
 [[redirects]]
   from = "/img/apps/mochikaba-v2-512.webp"
-  to = "/img/apps/mochikaba-v3-512.png"
+  to = "/img/apps/hipplo-v3-512.png"
   status = 301
 
 [[redirects]]
   from = "/img/apps/mochikaba-v3-256.webp"
-  to = "/img/apps/mochikaba-v3-256.png"
+  to = "/img/apps/hipplo-v3-256.png"
   status = 301
 
 [[redirects]]
   from = "/img/apps/mochikaba-v3-512.webp"
-  to = "/img/apps/mochikaba-v3-512.png"
+  to = "/img/apps/hipplo-v3-512.png"
   status = 301
 
 [[redirects]]
   from = "/img/apps/okikaba-v3-256.webp"
-  to = "/img/apps/okikaba-v3-256.png"
+  to = "/img/apps/risey-v3-256.png"
   status = 301
 
 [[redirects]]
   from = "/img/apps/okikaba-v3-512.webp"
-  to = "/img/apps/okikaba-v3-512.png"
+  to = "/img/apps/risey-v3-512.png"
   status = 301
 
 [[redirects]]
   from = "/img/apps/otonikki-v2-256.webp"
-  to = "/img/apps/otonikki-v3-256.png"
+  to = "/img/apps/bopzo-v3-256.png"
   status = 301
 
 [[redirects]]
   from = "/img/apps/otonikki-v2-512.webp"
-  to = "/img/apps/otonikki-v3-512.png"
+  to = "/img/apps/bopzo-v3-512.png"
   status = 301
 
 [[redirects]]
   from = "/img/apps/otonikki-v3-256.webp"
-  to = "/img/apps/otonikki-v3-256.png"
+  to = "/img/apps/bopzo-v3-256.png"
   status = 301
 
 [[redirects]]
   from = "/img/apps/otonikki-v3-512.webp"
-  to = "/img/apps/otonikki-v3-512.png"
+  to = "/img/apps/bopzo-v3-512.png"
   status = 301
 
 [[redirects]]
@@ -467,22 +471,22 @@
 
 [[redirects]]
   from = "/img/apps/tsumikaba-v3-256.webp"
-  to = "/img/apps/tsumikaba-v3-256.png"
+  to = "/img/apps/stackzo-v3-256.png"
   status = 301
 
 [[redirects]]
   from = "/img/apps/tsumikaba-v3-512.webp"
-  to = "/img/apps/tsumikaba-v3-512.png"
+  to = "/img/apps/stackzo-v3-512.png"
   status = 301
 
 [[redirects]]
   from = "/img/apps/zenikaba-v3-256.webp"
-  to = "/img/apps/zenikaba-v3-256.png"
+  to = "/img/apps/centzo-v3-256.png"
   status = 301
 
 [[redirects]]
   from = "/img/apps/zenikaba-v3-512.webp"
-  to = "/img/apps/zenikaba-v3-512.png"
+  to = "/img/apps/centzo-v3-512.png"
   status = 301
 
 [[redirects]]
@@ -507,57 +511,57 @@
 
 [[redirects]]
   from = "/img/nemukaba/nemukaba-costs-phone-v1.webp"
-  to = "/img/nemukaba/nemukaba-costs-phone-v1.jpg"
+  to = "/img/quellio/quellio-costs-phone-v1.jpg"
   status = 301
 
 [[redirects]]
   from = "/img/nemukaba/nemukaba-costs-v3.webp"
-  to = "/img/nemukaba/nemukaba-costs-v3.jpg"
+  to = "/img/quellio/quellio-costs-v3.jpg"
   status = 301
 
 [[redirects]]
   from = "/img/nemukaba/nemukaba-icon-256.webp"
-  to = "/img/nemukaba/nemukaba-icon-256.png"
+  to = "/img/quellio/quellio-icon-256.png"
   status = 301
 
 [[redirects]]
   from = "/img/nemukaba/nemukaba-icon-512.webp"
-  to = "/img/nemukaba/nemukaba-icon-512.png"
+  to = "/img/quellio/quellio-icon-512.png"
   status = 301
 
 [[redirects]]
   from = "/img/nemukaba/nemukaba-incident-phone-v1.webp"
-  to = "/img/nemukaba/nemukaba-incident-phone-v1.jpg"
+  to = "/img/quellio/quellio-incident-phone-v1.jpg"
   status = 301
 
 [[redirects]]
   from = "/img/nemukaba/nemukaba-incident-v3.webp"
-  to = "/img/nemukaba/nemukaba-incident-v3.jpg"
+  to = "/img/quellio/quellio-incident-v3.jpg"
   status = 301
 
 [[redirects]]
   from = "/img/nemukaba/nemukaba-not-sure-phone-v1.webp"
-  to = "/img/nemukaba/nemukaba-not-sure-phone-v1.jpg"
+  to = "/img/quellio/quellio-not-sure-phone-v1.jpg"
   status = 301
 
 [[redirects]]
   from = "/img/nemukaba/nemukaba-not-sure-v3.webp"
-  to = "/img/nemukaba/nemukaba-not-sure-v3.jpg"
+  to = "/img/quellio/quellio-not-sure-v3.jpg"
   status = 301
 
 [[redirects]]
   from = "/img/nemukaba/nemukaba-phone-v3.webp"
-  to = "/img/nemukaba/nemukaba-phone-v3.jpg"
+  to = "/img/quellio/quellio-phone-v3.jpg"
   status = 301
 
 [[redirects]]
   from = "/img/nemukaba/nemukaba-security-phone-v1.webp"
-  to = "/img/nemukaba/nemukaba-security-phone-v1.jpg"
+  to = "/img/quellio/quellio-security-phone-v1.jpg"
   status = 301
 
 [[redirects]]
   from = "/img/nemukaba/nemukaba-security-v3.webp"
-  to = "/img/nemukaba/nemukaba-security-v3.jpg"
+  to = "/img/quellio/quellio-security-v3.jpg"
   status = 301
 
 [[redirects]]
@@ -612,102 +616,102 @@
 
 [[redirects]]
   from = "/img/oss/masukaba-icon-v1-128.webp"
-  to = "/img/oss/masukaba-icon-v1-128.png"
+  to = "/img/oss/kodzy-icon-v1-128.png"
   status = 301
 
 [[redirects]]
   from = "/img/oss/masukaba-icon-v1-256.webp"
-  to = "/img/oss/masukaba-icon-v1-256.png"
+  to = "/img/oss/kodzy-icon-v1-256.png"
   status = 301
 
 [[redirects]]
   from = "/img/oss/masukaba-make-v1.webp"
-  to = "/img/oss/masukaba-make-v1.jpg"
+  to = "/img/oss/kodzy-make-v1.jpg"
   status = 301
 
 [[redirects]]
   from = "/img/oss/pasukaba-icon-v1-128.webp"
-  to = "/img/oss/pasukaba-icon-v1-128.png"
+  to = "/img/oss/idzy-icon-v1-128.png"
   status = 301
 
 [[redirects]]
   from = "/img/oss/pasukaba-icon-v1-256.webp"
-  to = "/img/oss/pasukaba-icon-v1-256.png"
+  to = "/img/oss/idzy-icon-v1-256.png"
   status = 301
 
 [[redirects]]
   from = "/img/oss/pasukaba-logo-v1.webp"
-  to = "/img/oss/pasukaba-logo-v1.jpg"
+  to = "/img/oss/idzy-sheet-v1.jpg"
   status = 301
 
 [[redirects]]
   from = "/img/oss/pasukaba-sheet-v1.webp"
-  to = "/img/oss/pasukaba-sheet-v1.jpg"
+  to = "/img/oss/idzy-sheet-v1.jpg"
   status = 301
 
 [[redirects]]
   from = "/img/shots/mizukaba-history-v1.webp"
-  to = "/img/shots/mizukaba-history-v1.jpg"
+  to = "/img/shots/glugly-history-v1.jpg"
   status = 301
 
 [[redirects]]
   from = "/img/shots/mizukaba-today-v1.webp"
-  to = "/img/shots/mizukaba-today-v1.jpg"
+  to = "/img/shots/glugly-today-v1.jpg"
   status = 301
 
 [[redirects]]
   from = "/img/shots/mochikaba-friends-v1.webp"
-  to = "/img/shots/mochikaba-friends-v1.jpg"
+  to = "/img/shots/hipplo-friends-v1.jpg"
   status = 301
 
 [[redirects]]
   from = "/img/shots/mochikaba-moods-v1.webp"
-  to = "/img/shots/mochikaba-moods-v1.jpg"
+  to = "/img/shots/hipplo-moods-v1.jpg"
   status = 301
 
 [[redirects]]
   from = "/img/shots/okikaba-list-v1.webp"
-  to = "/img/shots/okikaba-list-v1.jpg"
+  to = "/img/shots/risey-list-v1.jpg"
   status = 301
 
 [[redirects]]
   from = "/img/shots/okikaba-ringing-v1.webp"
-  to = "/img/shots/okikaba-ringing-v1.jpg"
+  to = "/img/shots/risey-ringing-v1.jpg"
   status = 301
 
 [[redirects]]
   from = "/img/shots/otonikki-now-v1.webp"
-  to = "/img/shots/otonikki-now-v1.jpg"
+  to = "/img/shots/bopzo-now-v1.jpg"
   status = 301
 
 [[redirects]]
   from = "/img/shots/otonikki-stats-v1.webp"
-  to = "/img/shots/otonikki-stats-v1.jpg"
+  to = "/img/shots/bopzo-stats-v1.jpg"
   status = 301
 
 [[redirects]]
   from = "/img/shots/tsumikaba-craft-v1.webp"
-  to = "/img/shots/tsumikaba-craft-v1.jpg"
+  to = "/img/shots/stackzo-craft-v1.jpg"
   status = 301
 
 [[redirects]]
   from = "/img/shots/tsumikaba-materials-v1.webp"
-  to = "/img/shots/tsumikaba-materials-v1.jpg"
+  to = "/img/shots/stackzo-materials-v1.jpg"
   status = 301
 
 [[redirects]]
   from = "/img/shots/zenikaba-dark-v1.webp"
-  to = "/img/shots/zenikaba-dark-v1.jpg"
+  to = "/img/shots/centzo-dark-v1.jpg"
   status = 301
 
 [[redirects]]
   from = "/img/shots/zenikaba-home-v1.webp"
-  to = "/img/shots/zenikaba-home-v1.jpg"
+  to = "/img/shots/centzo-home-v1.jpg"
   status = 301
 
 [[redirects]]
   from = "/img/shots/zenikaba-insights-v1.webp"
-  to = "/img/shots/zenikaba-insights-v1.jpg"
+  to = "/img/shots/centzo-insights-v1.jpg"
   status = 301
 
 [[redirects]]
@@ -750,6 +754,722 @@
   to = "/apple-touch-icon.png"
   status = 301
 
+
+# New app names (2026-12-19). Old addresses keep working: pages, legal pages, images and share cards
+# move to the new names with a permanent redirect.
+
+[[redirects]]
+  from = "/nemukaba"
+  to = "/quellio"
+  status = 301
+
+[[redirects]]
+  from = "/nemukaba.html"
+  to = "/quellio"
+  status = 301
+
+[[redirects]]
+  from = "/nemukaba/"
+  to = "/quellio"
+  status = 301
+
+[[redirects]]
+  from = "/tsumikaba"
+  to = "/stackzo"
+  status = 301
+
+[[redirects]]
+  from = "/tsumikaba.html"
+  to = "/stackzo"
+  status = 301
+
+[[redirects]]
+  from = "/tsumikaba/"
+  to = "/stackzo"
+  status = 301
+
+[[redirects]]
+  from = "/otonikki"
+  to = "/bopzo"
+  status = 301
+
+[[redirects]]
+  from = "/otonikki.html"
+  to = "/bopzo"
+  status = 301
+
+[[redirects]]
+  from = "/otonikki/"
+  to = "/bopzo"
+  status = 301
+
+[[redirects]]
+  from = "/kirikaba"
+  to = "/splizo"
+  status = 301
+
+[[redirects]]
+  from = "/kirikaba.html"
+  to = "/splizo"
+  status = 301
+
+[[redirects]]
+  from = "/kirikaba/"
+  to = "/splizo"
+  status = 301
+
+[[redirects]]
+  from = "/kohikaba"
+  to = "/kofio"
+  status = 301
+
+[[redirects]]
+  from = "/kohikaba.html"
+  to = "/kofio"
+  status = 301
+
+[[redirects]]
+  from = "/kohikaba/"
+  to = "/kofio"
+  status = 301
+
+[[redirects]]
+  from = "/okikaba"
+  to = "/risey"
+  status = 301
+
+[[redirects]]
+  from = "/okikaba.html"
+  to = "/risey"
+  status = 301
+
+[[redirects]]
+  from = "/okikaba/"
+  to = "/risey"
+  status = 301
+
+[[redirects]]
+  from = "/zenikaba"
+  to = "/centzo"
+  status = 301
+
+[[redirects]]
+  from = "/zenikaba.html"
+  to = "/centzo"
+  status = 301
+
+[[redirects]]
+  from = "/zenikaba/"
+  to = "/centzo"
+  status = 301
+
+[[redirects]]
+  from = "/mizukaba"
+  to = "/glugly"
+  status = 301
+
+[[redirects]]
+  from = "/mizukaba.html"
+  to = "/glugly"
+  status = 301
+
+[[redirects]]
+  from = "/mizukaba/"
+  to = "/glugly"
+  status = 301
+
+[[redirects]]
+  from = "/kohikaba/privacy"
+  to = "/kofio/privacy"
+  status = 301
+
+[[redirects]]
+  from = "/kohikaba/privacy/"
+  to = "/kofio/privacy"
+  status = 301
+
+[[redirects]]
+  from = "/okikaba/privacy"
+  to = "/risey/privacy"
+  status = 301
+
+[[redirects]]
+  from = "/okikaba/privacy/"
+  to = "/risey/privacy"
+  status = 301
+
+[[redirects]]
+  from = "/okikaba/terms"
+  to = "/risey/terms"
+  status = 301
+
+[[redirects]]
+  from = "/okikaba/terms/"
+  to = "/risey/terms"
+  status = 301
+
+[[redirects]]
+  from = "/zenikaba/privacy"
+  to = "/centzo/privacy"
+  status = 301
+
+[[redirects]]
+  from = "/zenikaba/privacy/"
+  to = "/centzo/privacy"
+  status = 301
+
+[[redirects]]
+  from = "/zenikaba/terms"
+  to = "/centzo/terms"
+  status = 301
+
+[[redirects]]
+  from = "/zenikaba/terms/"
+  to = "/centzo/terms"
+  status = 301
+
+[[redirects]]
+  from = "/tsumikaba/privacy"
+  to = "/stackzo/privacy"
+  status = 301
+
+[[redirects]]
+  from = "/tsumikaba/privacy/"
+  to = "/stackzo/privacy"
+  status = 301
+
+[[redirects]]
+  from = "/tsumikaba/terms"
+  to = "/stackzo/terms"
+  status = 301
+
+[[redirects]]
+  from = "/tsumikaba/terms/"
+  to = "/stackzo/terms"
+  status = 301
+
+[[redirects]]
+  from = "/nemukaba/privacy"
+  to = "/quellio/privacy"
+  status = 301
+
+[[redirects]]
+  from = "/nemukaba/privacy/"
+  to = "/quellio/privacy"
+  status = 301
+
+[[redirects]]
+  from = "/nemukaba/terms"
+  to = "/quellio/terms"
+  status = 301
+
+[[redirects]]
+  from = "/nemukaba/terms/"
+  to = "/quellio/terms"
+  status = 301
+
+[[redirects]]
+  from = "/nemukaba/security"
+  to = "/quellio/security"
+  status = 301
+
+[[redirects]]
+  from = "/nemukaba/security/"
+  to = "/quellio/security"
+  status = 301
+
+[[redirects]]
+  from = "/mizukaba/privacy"
+  to = "/glugly/privacy"
+  status = 301
+
+[[redirects]]
+  from = "/mizukaba/privacy/"
+  to = "/glugly/privacy"
+  status = 301
+
+[[redirects]]
+  from = "/mizukaba/terms"
+  to = "/glugly/terms"
+  status = 301
+
+[[redirects]]
+  from = "/mizukaba/terms/"
+  to = "/glugly/terms"
+  status = 301
+
+[[redirects]]
+  from = "/kohikaba-privacy.html"
+  to = "/kofio/privacy"
+  status = 301
+
+[[redirects]]
+  from = "/okikaba-privacy.html"
+  to = "/risey/privacy"
+  status = 301
+
+[[redirects]]
+  from = "/okikaba-terms.html"
+  to = "/risey/terms"
+  status = 301
+
+[[redirects]]
+  from = "/zenikaba-privacy.html"
+  to = "/centzo/privacy"
+  status = 301
+
+[[redirects]]
+  from = "/zenikaba-terms.html"
+  to = "/centzo/terms"
+  status = 301
+
+[[redirects]]
+  from = "/mizukaba-privacy.html"
+  to = "/glugly/privacy"
+  status = 301
+
+[[redirects]]
+  from = "/mizukaba-terms.html"
+  to = "/glugly/terms"
+  status = 301
+
+[[redirects]]
+  from = "/tsumikaba-privacy.html"
+  to = "/stackzo/privacy"
+  status = 301
+
+[[redirects]]
+  from = "/tsumikaba-terms.html"
+  to = "/stackzo/terms"
+  status = 301
+
+[[redirects]]
+  from = "/nemukaba-privacy.html"
+  to = "/quellio/privacy"
+  status = 301
+
+[[redirects]]
+  from = "/nemukaba-terms.html"
+  to = "/quellio/terms"
+  status = 301
+
+[[redirects]]
+  from = "/nemukaba-security.html"
+  to = "/quellio/security"
+  status = 301
+
+[[redirects]]
+  from = "/img/apps/kirikaba-v3-256.png"
+  to = "/img/apps/splizo-v3-256.png"
+  status = 301
+
+[[redirects]]
+  from = "/img/apps/kirikaba-v3-512.png"
+  to = "/img/apps/splizo-v3-512.png"
+  status = 301
+
+[[redirects]]
+  from = "/img/apps/kohikaba-v3-256.png"
+  to = "/img/apps/kofio-v3-256.png"
+  status = 301
+
+[[redirects]]
+  from = "/img/apps/kohikaba-v3-512.png"
+  to = "/img/apps/kofio-v3-512.png"
+  status = 301
+
+[[redirects]]
+  from = "/img/apps/mizukaba-v3-256.png"
+  to = "/img/apps/glugly-v3-256.png"
+  status = 301
+
+[[redirects]]
+  from = "/img/apps/mizukaba-v3-512.png"
+  to = "/img/apps/glugly-v3-512.png"
+  status = 301
+
+[[redirects]]
+  from = "/img/apps/okikaba-v3-256.png"
+  to = "/img/apps/risey-v3-256.png"
+  status = 301
+
+[[redirects]]
+  from = "/img/apps/okikaba-v3-512.png"
+  to = "/img/apps/risey-v3-512.png"
+  status = 301
+
+[[redirects]]
+  from = "/img/apps/otonikki-v3-256.png"
+  to = "/img/apps/bopzo-v3-256.png"
+  status = 301
+
+[[redirects]]
+  from = "/img/apps/otonikki-v3-512.png"
+  to = "/img/apps/bopzo-v3-512.png"
+  status = 301
+
+[[redirects]]
+  from = "/img/apps/tsumikaba-v3-256.png"
+  to = "/img/apps/stackzo-v3-256.png"
+  status = 301
+
+[[redirects]]
+  from = "/img/apps/tsumikaba-v3-512.png"
+  to = "/img/apps/stackzo-v3-512.png"
+  status = 301
+
+[[redirects]]
+  from = "/img/apps/zenikaba-v3-256.png"
+  to = "/img/apps/centzo-v3-256.png"
+  status = 301
+
+[[redirects]]
+  from = "/img/apps/zenikaba-v3-512.png"
+  to = "/img/apps/centzo-v3-512.png"
+  status = 301
+
+[[redirects]]
+  from = "/img/nemukaba/nemukaba-costs-phone-v1.jpg"
+  to = "/img/quellio/quellio-costs-phone-v1.jpg"
+  status = 301
+
+[[redirects]]
+  from = "/img/nemukaba/nemukaba-costs-v3.jpg"
+  to = "/img/quellio/quellio-costs-v3.jpg"
+  status = 301
+
+[[redirects]]
+  from = "/img/nemukaba/nemukaba-icon-256.png"
+  to = "/img/quellio/quellio-icon-256.png"
+  status = 301
+
+[[redirects]]
+  from = "/img/nemukaba/nemukaba-icon-512.png"
+  to = "/img/quellio/quellio-icon-512.png"
+  status = 301
+
+[[redirects]]
+  from = "/img/nemukaba/nemukaba-incident-phone-v1.jpg"
+  to = "/img/quellio/quellio-incident-phone-v1.jpg"
+  status = 301
+
+[[redirects]]
+  from = "/img/nemukaba/nemukaba-incident-v3.jpg"
+  to = "/img/quellio/quellio-incident-v3.jpg"
+  status = 301
+
+[[redirects]]
+  from = "/img/nemukaba/nemukaba-not-sure-phone-v1.jpg"
+  to = "/img/quellio/quellio-not-sure-phone-v1.jpg"
+  status = 301
+
+[[redirects]]
+  from = "/img/nemukaba/nemukaba-not-sure-v3.jpg"
+  to = "/img/quellio/quellio-not-sure-v3.jpg"
+  status = 301
+
+[[redirects]]
+  from = "/img/nemukaba/nemukaba-phone-v3.jpg"
+  to = "/img/quellio/quellio-phone-v3.jpg"
+  status = 301
+
+[[redirects]]
+  from = "/img/nemukaba/nemukaba-security-phone-v1.jpg"
+  to = "/img/quellio/quellio-security-phone-v1.jpg"
+  status = 301
+
+[[redirects]]
+  from = "/img/nemukaba/nemukaba-security-v3.jpg"
+  to = "/img/quellio/quellio-security-v3.jpg"
+  status = 301
+
+[[redirects]]
+  from = "/img/og/og-kirikaba-v1.jpg"
+  to = "/img/og/og-splizo-v1.jpg"
+  status = 301
+
+[[redirects]]
+  from = "/img/og/og-kohikaba-v1.jpg"
+  to = "/img/og/og-kofio-v1.jpg"
+  status = 301
+
+[[redirects]]
+  from = "/img/og/og-mizukaba-v1.jpg"
+  to = "/img/og/og-glugly-v1.jpg"
+  status = 301
+
+[[redirects]]
+  from = "/img/og/og-nemukaba-v1.jpg"
+  to = "/img/og/og-quellio-v1.jpg"
+  status = 301
+
+[[redirects]]
+  from = "/img/og/og-okikaba-v1.jpg"
+  to = "/img/og/og-risey-v1.jpg"
+  status = 301
+
+[[redirects]]
+  from = "/img/og/og-otonikki-v1.jpg"
+  to = "/img/og/og-bopzo-v1.jpg"
+  status = 301
+
+[[redirects]]
+  from = "/img/og/og-tsumikaba-v1.jpg"
+  to = "/img/og/og-stackzo-v1.jpg"
+  status = 301
+
+[[redirects]]
+  from = "/img/og/og-zenikaba-v1.jpg"
+  to = "/img/og/og-centzo-v1.jpg"
+  status = 301
+
+[[redirects]]
+  from = "/img/oss/masukaba-icon-v1-128.png"
+  to = "/img/oss/kodzy-icon-v1-128.png"
+  status = 301
+
+[[redirects]]
+  from = "/img/oss/masukaba-icon-v1-256.png"
+  to = "/img/oss/kodzy-icon-v1-256.png"
+  status = 301
+
+[[redirects]]
+  from = "/img/oss/masukaba-make-v1.jpg"
+  to = "/img/oss/kodzy-make-v1.jpg"
+  status = 301
+
+[[redirects]]
+  from = "/img/oss/pasukaba-icon-v1-128.png"
+  to = "/img/oss/idzy-icon-v1-128.png"
+  status = 301
+
+[[redirects]]
+  from = "/img/oss/pasukaba-icon-v1-256.png"
+  to = "/img/oss/idzy-icon-v1-256.png"
+  status = 301
+
+[[redirects]]
+  from = "/img/oss/pasukaba-sheet-v1.jpg"
+  to = "/img/oss/idzy-sheet-v1.jpg"
+  status = 301
+
+[[redirects]]
+  from = "/img/shots/mizukaba-history-v1.jpg"
+  to = "/img/shots/glugly-history-v1.jpg"
+  status = 301
+
+[[redirects]]
+  from = "/img/shots/mizukaba-today-v1.jpg"
+  to = "/img/shots/glugly-today-v1.jpg"
+  status = 301
+
+[[redirects]]
+  from = "/img/shots/okikaba-list-v1.jpg"
+  to = "/img/shots/risey-list-v1.jpg"
+  status = 301
+
+[[redirects]]
+  from = "/img/shots/okikaba-ringing-v1.jpg"
+  to = "/img/shots/risey-ringing-v1.jpg"
+  status = 301
+
+[[redirects]]
+  from = "/img/shots/otonikki-now-v1.jpg"
+  to = "/img/shots/bopzo-now-v1.jpg"
+  status = 301
+
+[[redirects]]
+  from = "/img/shots/otonikki-stats-v1.jpg"
+  to = "/img/shots/bopzo-stats-v1.jpg"
+  status = 301
+
+[[redirects]]
+  from = "/img/shots/tsumikaba-craft-v1.jpg"
+  to = "/img/shots/stackzo-craft-v1.jpg"
+  status = 301
+
+[[redirects]]
+  from = "/img/shots/tsumikaba-materials-v1.jpg"
+  to = "/img/shots/stackzo-materials-v1.jpg"
+  status = 301
+
+[[redirects]]
+  from = "/img/shots/zenikaba-dark-v1.jpg"
+  to = "/img/shots/centzo-dark-v1.jpg"
+  status = 301
+
+[[redirects]]
+  from = "/img/shots/zenikaba-home-v1.jpg"
+  to = "/img/shots/centzo-home-v1.jpg"
+  status = 301
+
+[[redirects]]
+  from = "/img/shots/zenikaba-insights-v1.jpg"
+  to = "/img/shots/centzo-insights-v1.jpg"
+  status = 301
+
+
+[[redirects]]
+  from = "/img/og/og-open-source-v1.jpg"
+  to = "/img/og/og-open-source-v4.jpg"
+  status = 301
+
+[[redirects]]
+  from = "/img/og/og-open-source-v2.jpg"
+  to = "/img/og/og-open-source-v4.jpg"
+  status = 301
+
+[[redirects]]
+  from = "/img/og/og-open-source-v3.jpg"
+  to = "/img/og/og-open-source-v4.jpg"
+  status = 301
+
+[[redirects]]
+  from = "/img/oss/pasukaba-logo-v1.jpg"
+  to = "/img/oss/idzy-sheet-v1.jpg"
+  status = 301
+
+
+# Fewer failed requests (2026-12-19): files browsers and crawlers ask for by habit.
+
+[[redirects]]
+  from = "/manifest.webmanifest"
+  to = "/site.webmanifest"
+  status = 301
+
+[[redirects]]
+  from = "/sitemap_index.xml"
+  to = "/sitemap.xml"
+  status = 301
+
+[[redirects]]
+  from = "/sitemap.txt"
+  to = "/sitemap.xml"
+  status = 301
+
+[[redirects]]
+  from = "/wp-sitemap.xml"
+  to = "/sitemap.xml"
+  status = 301
+
+[[redirects]]
+  from = "/logo.png"
+  to = "/img/apps/koolhippo-v3-512.png"
+  status = 301
+
+[[redirects]]
+  from = "/logo.svg"
+  to = "/favicon.svg"
+  status = 301
+
+[[redirects]]
+  from = "/kurotone/terms"
+  to = "/terms"
+  status = 301
+
+[[redirects]]
+  from = "/kiramote/privacy"
+  to = "/privacy"
+  status = 301
+
+[[redirects]]
+  from = "/kiramote/terms"
+  to = "/terms"
+  status = 301
+
+[[redirects]]
+  from = "/pochipad/privacy"
+  to = "/privacy"
+  status = 301
+
+[[redirects]]
+  from = "/pochipad/terms"
+  to = "/terms"
+  status = 301
+
+[[redirects]]
+  from = "/mochikaba/privacy"
+  to = "/privacy"
+  status = 301
+
+[[redirects]]
+  from = "/mochikaba/terms"
+  to = "/terms"
+  status = 301
+
+[[redirects]]
+  from = "/bopzo/privacy"
+  to = "/privacy"
+  status = 301
+
+[[redirects]]
+  from = "/bopzo/terms"
+  to = "/terms"
+  status = 301
+
+[[redirects]]
+  from = "/splizo/privacy"
+  to = "/privacy"
+  status = 301
+
+[[redirects]]
+  from = "/splizo/terms"
+  to = "/terms"
+  status = 301
+
+
+[[redirects]]
+  from = "/hipplo/privacy"
+  to = "/privacy"
+  status = 301
+
+[[redirects]]
+  from = "/hipplo/terms"
+  to = "/terms"
+  status = 301
+
+# Mochikaba -> Hipplo (2026-12-19).
+
+[[redirects]]
+  from = "/mochikaba"
+  to = "/hipplo"
+  status = 301
+
+[[redirects]]
+  from = "/mochikaba.html"
+  to = "/hipplo"
+  status = 301
+
+[[redirects]]
+  from = "/mochikaba/"
+  to = "/hipplo"
+  status = 301
+
+[[redirects]]
+  from = "/img/apps/mochikaba-v3-256.png"
+  to = "/img/apps/hipplo-v3-256.png"
+  status = 301
+
+[[redirects]]
+  from = "/img/apps/mochikaba-v3-512.png"
+  to = "/img/apps/hipplo-v3-512.png"
+  status = 301
+
+[[redirects]]
+  from = "/img/shots/mochikaba-friends-v1.jpg"
+  to = "/img/shots/hipplo-friends-v1.jpg"
+  status = 301
+
+[[redirects]]
+  from = "/img/shots/mochikaba-moods-v1.jpg"
+  to = "/img/shots/hipplo-moods-v1.jpg"
+  status = 301
+
+[[redirects]]
+  from = "/img/og/og-mochikaba-v1.jpg"
+  to = "/img/og/og-hipplo-v1.jpg"
+  status = 301
+
 [[headers]]
   for = "/fonts/*"
   [headers.values]
@@ -765,3 +1485,9 @@
   for = "/.well-known/security.txt"
   [headers.values]
     Content-Type = "text/plain; charset=utf-8"
+
+# Chrome's private prefetch proxy asks for this file before speeding up a visit from Google search.
+[[headers]]
+  for = "/.well-known/traffic-advice"
+  [headers.values]
+    Content-Type = "application/trafficadvice+json"

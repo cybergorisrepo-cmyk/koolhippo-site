@@ -81,7 +81,7 @@ def page(fname, title, desc, body, extra_ld=None, nav_current=None, canon_path=N
     graph += extra_ld or []
     jsonld = "" if fname == "404.html" or noindex else ld({"@context": "https://schema.org", "@graph": graph})
     foot_apps = "".join(f'<a href="/{a["id"]}.html">{a["name"]}</a>' for a in APPS)
-    TM_NAMES = ", ".join([a["name"] for a in APPS] + ["Masukaba", "Pasukaba"])
+    TM_NAMES = ", ".join([a["name"] for a in APPS] + ["Kodzy", "Idzy"])
     html = f"""<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -125,7 +125,7 @@ def page(fname, title, desc, body, extra_ld=None, nav_current=None, canon_path=N
     <div class="foot-cols">
       <div><h2 class="foot-h">Apps</h2><div class="foot-apps">{foot_apps}</div></div>
       <div><h2 class="foot-h">Company</h2><a href="/about.html">About KoolHippo</a><a href="/open-source.html">Open source</a><a href="/contact.html">Contact &amp; support</a><a href="/contact.html#accessibility">Accessibility</a></div>
-      <div><h2 class="foot-h">For business</h2><a href="/cloud-security">Cloud &amp; Security</a><a href="/nemukaba">Nemukaba</a><a href="/nemukaba/trial">Nemukaba free trial</a><a href="/nemukaba/refund">Nemukaba refunds</a></div>
+      <div><h2 class="foot-h">For business</h2><a href="/cloud-security">Cloud &amp; Security</a><a href="/quellio">Quellio</a><a href="/quellio/trial">Quellio free trial</a><a href="/quellio/refund">Quellio refunds</a></div>
       <div><h2 class="foot-h">Legal</h2><a href="/privacy.html">Privacy Policy</a><a href="/terms.html">Terms of Use</a></div>
       <div class="foot-follow"><h2 class="foot-h">Follow us</h2><div class="foot-social"><a href="https://www.youtube.com/@koolhippo" rel="me noopener">YouTube</a><a href="https://www.instagram.com/koolhippo.studio/" rel="me noopener">Instagram</a><a href="https://www.facebook.com/profile.php?id=61597189094221" rel="me noopener">Facebook</a><a href="https://x.com/koolhippostudio" rel="me noopener">X</a><a href="https://www.tiktok.com/@koolhippo.studio" rel="me noopener">TikTok</a><a href="https://www.threads.com/@koolhippo.studio" rel="me noopener">Threads</a><a href="{DISCORD}" rel="me noopener">Discord</a></div></div>
     </div>
@@ -144,9 +144,9 @@ def page(fname, title, desc, body, extra_ld=None, nav_current=None, canon_path=N
 
 
 # ---------- open source (free, public projects; licensed, so never "coming soon") ----------
-GH = "https://github.com/cybergorisrepo-cmyk/"
+GH = "https://github.com/KoolHippoLLC/"
 OSS = [
-    {"id": "masukaba", "name": "Masukaba", "jp": "マスカバ", "line": "Free QR codes that never expire.",
+    {"id": "kodzy", "kw": "QR Code Maker", "name": "Kodzy", "jp": None, "line": "Free QR codes that never expire.",
      "short": "A QR code maker for small businesses, schools and anyone else. It makes static codes only, so the code works without any server, account or subscription.",
      "license": "Apache-2.0", "license_name": "Apache License 2.0", "license_url": "https://www.apache.org/licenses/LICENSE-2.0",
      "plats": ["Windows", "macOS", "Linux"], "later": "Android coming to Google Play", "lang": ["Rust", "Kotlin"],
@@ -154,9 +154,9 @@ OSS = [
                "Works offline, with no ads, tracking or analytics",
                "Wi-Fi signs, menus, review cards and batch printing",
                "Checks a code scans before you print it"],
-     "download": GH + "masukaba/releases/latest/download/Masukaba-Windows.exe", "help": "https://cybergorisrepo-cmyk.github.io/masukaba/#g-win",
-     "shot": ("/img/oss/masukaba-make-v1.jpg", 1180, 780, "Masukaba making a QR code for a menu web address, with a Scans perfectly check")},
-    {"id": "pasukaba", "name": "Pasukaba", "jp": "パスカバ", "line": "Passport and ID photos at home. Free, forever.",
+     "download": GH + "kodzy/releases/latest/download/Masukaba-Windows.exe", "help": "https://koolhippollc.github.io/kodzy/#g-win",
+     "shot": ("/img/oss/kodzy-make-v1.jpg", 1180, 780, "Kodzy making a QR code for a menu web address, with a Scans perfectly check")},
+    {"id": "idzy", "kw": "Passport Photo Maker", "name": "Idzy", "jp": None, "line": "Passport and ID photos at home. Free, forever.",
      "short": "A passport and ID photo maker for families and travelers. It sizes the head for each document, checks the photo, and makes print sheets for home or any photo counter.",
      "license": "Apache-2.0", "license_name": "Apache License 2.0", "license_url": "https://www.apache.org/licenses/LICENSE-2.0",
      "plats": ["Windows"], "later": "Android, Mac and Linux later", "lang": ["Rust", "Kotlin"],
@@ -164,8 +164,8 @@ OSS = [
                "Photos never leave your computer",
                "U.S., Canada, UK, EU, Australia, Japan and more",
                "Never edits your face, as agencies require"],
-     "download": GH + "pasukaba/releases/latest/download/Pasukaba-Windows.exe", "help": GH + "pasukaba#download-windows",
-     "shot": ("/img/oss/pasukaba-sheet-v1.jpg", 1000, 640, "A print sheet made by Pasukaba: six 2 by 2 inch photos of our hippo mascot on 5 by 7 inch paper, with a ruler to check the print size")},
+     "download": GH + "idzy/releases/latest/download/Pasukaba-Windows.exe", "help": GH + "idzy#download-windows",
+     "shot": ("/img/oss/idzy-sheet-v1.jpg", 1000, 640, "A print sheet made by Idzy: six 2 by 2 inch photos of our hippo mascot on 5 by 7 inch paper, with a ruler to check the print size")},
     {"id": "cryptolab", "name": "CryptoLab", "jp": None, "line": "Learn cryptography by building it, then breaking it.",
      "short": "An open workbench for students, developers and defenders: hands-on labs from number theory to post-quantum standards, each showing how an idea is attacked and which vetted standard to use instead.",
      "license": "GPL-3.0-or-later", "license_name": "GNU GPL 3.0 or later", "license_url": "https://www.gnu.org/licenses/gpl-3.0.html",
@@ -199,7 +199,7 @@ def oss_ld():
 def open_source_page():
     cards = []
     for i, o in enumerate(OSS):
-        jp = f' <span class="jp" lang="ja">{o["jp"]}</span>' if o["jp"] else ""
+        jp_html = " " + jp(o)
         plats = "".join(f'<span class="pill">{x}</span>' for x in o["plats"])
         later = f'<span class="pill">{o["later"]}</span>' if o["later"] else ""
         feats = "".join(f"<li>{f}</li>" for f in o["feats"])
@@ -216,7 +216,7 @@ def open_source_page():
         cards.append(f"""<article class="oss-project{' flip' if i % 2 else ''}" id="{o['id']}" aria-labelledby="{o['id']}-h">
     <div class="oss-text">
       {oss_icon(o, 88)}
-      <h2 id="{o['id']}-h">{o['name']}{jp}</h2>
+      <h2 id="{o['id']}-h">{o['name']}{jp_html}</h2>
       <p class="tagline">{o['line']}</p>
       <p class="tags"><span class="pill lic">Free &middot; {o['license']}</span>{plats}{later}</p>
       <p>{o['short']}</p>
@@ -228,7 +228,7 @@ def open_source_page():
   </article>""")
     nl = "\n"
     page("open-source.html", "Open source",
-         "KoolHippo LLC supports the open-source community with free, public software: Masukaba, a QR code maker whose codes never expire; Pasukaba, a passport and ID photo maker; and CryptoLab, a cryptography learning workbench.",
+         "KoolHippo LLC supports the open-source community with free, public software: Kodzy, a QR code maker whose codes never expire; Idzy, a passport and ID photo maker; and CryptoLab, a cryptography learning workbench.",
          f"""<section class="wrap center oss-hero">
   <p class="eyebrow">Open source</p>
   <h1>Built in the open.<br><span class="grad">Free for everyone.</span></h1>
@@ -251,19 +251,20 @@ def open_source_page():
 <section class="wrap narrow oss-notes">
   <h2>Good to know</h2>
   <ul class="ticks">
-    <li>These projects are free to use, copy and change under their licenses: Masukaba and Pasukaba under the <a href="https://www.apache.org/licenses/LICENSE-2.0">Apache License 2.0</a>, CryptoLab under the <a href="https://www.gnu.org/licenses/gpl-3.0.html">GNU General Public License 3.0 or later</a>.</li>
+    <li>These projects are free to use, copy and change under their licenses: Kodzy and Idzy under the <a href="https://www.apache.org/licenses/LICENSE-2.0">Apache License 2.0</a>, CryptoLab under the <a href="https://www.gnu.org/licenses/gpl-3.0.html">GNU General Public License 3.0 or later</a>.</li>
     <li>They are provided as is, without warranty, as their licenses explain. Downloads are not code-signed yet, so your computer may show a warning the first time you open them.</li>
-    <li>Pasukaba helps you meet published photo size rules, but the agency that gets your photo decides if it is accepted. It is not made by, or affiliated with, any government agency.</li>
+    <li>Idzy helps you meet published photo size rules, but the agency that gets your photo decides if it is accepted. It is not made by, or affiliated with, any government agency.</li>
     <li>Have a question or idea? Open an issue on the project's GitHub page, or email <a href="mailto:{CONTACT}">{CONTACT}</a>.</li>
   </ul>
-  <p class="note">Copyright 2026 KoolHippo LLC (CryptoLab: KoolHippo LLC and CryptoLab contributors). The KoolHippo name, the hippo artwork and the Masukaba and Pasukaba names are trademarks of KoolHippo LLC and are not licensed under the open-source licenses. QR Code is a registered trademark of DENSO WAVE INCORPORATED. Windows is a trademark of Microsoft Corporation. GitHub is a trademark of GitHub, Inc. Other names belong to their owners.</p>
-</section>""", extra_ld=oss_ld(), og="og-open-source-v3.jpg",
-         og_alt="KoolHippo open source: Masukaba QR maker, Pasukaba passport photo maker and CryptoLab")
+  <p class="note">Copyright 2026 KoolHippo LLC (CryptoLab: KoolHippo LLC and CryptoLab contributors). The KoolHippo name, the hippo artwork and the Kodzy and Idzy names are trademarks of KoolHippo LLC and are not licensed under the open-source licenses. QR Code is a registered trademark of DENSO WAVE INCORPORATED. Windows is a trademark of Microsoft Corporation. GitHub is a trademark of GitHub, Inc. Other names belong to their owners.</p>
+</section>""", extra_ld=oss_ld(), og="og-open-source-v4.jpg",
+         og_alt="KoolHippo open source: Kodzy QR maker, Idzy passport photo maker and CryptoLab")
 
 
 # The public line-up. Internal tools (Hondana, Tax Desk, StockThumbs) are never listed here.
 APPS = [
     dict(id="kurotone", name="Kurotone", jp="黒トーン", plats=["Steam (PC)", "Android"], status="Coming soon",
+         demo="https://koolhippo.itch.io/kurotone-demo",
          line="Turn sketches and photos into manga-style art.",
          short="A manga-style art studio for clean ink lines, screentone and cel shading, with drawing practice built in.",
          cat="DesignApplication", os="Windows, Android",
@@ -287,7 +288,7 @@ APPS = [
                 "Window tools for games: borderless windows, ultrawide centering and cursor lock.",
                 "Designed to pause itself while full-screen games and anti-cheat software run.",
                 "Designed to need no drivers and no admin rights."]),
-    dict(id="mochikaba", name="Mochikaba", jp="モチカバ", plats=["Steam (Windows)"], status="Coming soon",
+    dict(id="hipplo", kw="Desktop Pet", name="Hipplo", jp=None, plats=["Steam (Windows)"], status="Coming soon",
          line="A tiny hippo friend for your desktop.",
          short="A cozy desktop pet. Feed it watermelon, play mini-games and keep each other company while you work.",
          cat="GameApplication", os="Windows",
@@ -295,7 +296,7 @@ APPS = [
                 "More animal friends, outfits and achievements unlocked by playing, never by paying or by random draws.",
                 "A gentle focus timer, a melon garden and the Melon Catch mini-game.",
                 "Designed to stay light on your PC and to hide while you play full-screen games."]),
-    dict(id="tsumikaba", name="Tsumikaba", jp=None, plats=["Steam (PC)"], status="Coming soon",
+    dict(id="stackzo", kw="Block Build Helper", name="Stackzo", jp=None, plats=["Steam (PC)"], status="Coming soon",
          line="Build anything, block by block, with a hippo buddy.",
          short="A cute build helper for Minecraft builds: exact block counts, layer-by-layer steps and block art from your pictures.",
          cat="DesignApplication", os="Windows, macOS, Linux",
@@ -303,7 +304,7 @@ APPS = [
                 "Layer-by-layer steps with a 3D view, plus where to find each block and how to craft it.",
                 "Turn any picture or screenshot into a block art plan with a shopping list.",
                 "Original starter builds, a toy-brick parts list, and one-tap sharing. No ads, no accounts, no tracking."]),
-    dict(id="otonikki", name="Otonikki", jp="おとにっき", plats=["Steam (PC)"], status="Coming soon",
+    dict(id="bopzo", kw="Music Player", name="Bopzo", jp=None, plats=["Steam (PC)"], status="Coming soon",
          line="Your music. Your year. Your diary.",
          short="A cute music player for the songs you own, with listening stats and a song diary.",
          cat="MultimediaApplication", os="Windows",
@@ -311,7 +312,7 @@ APPS = [
                 "Listening stats: top songs, artists and hours, plus a yearly recap card you can share.",
                 "A song diary for the moments behind the music, with cute stickers and buddy characters.",
                 "Your listening history stays on your device."]),
-    dict(id="kirikaba", name="Kirikaba", jp="キリカバ", plats=["Steam (Windows)"], status="In development",
+    dict(id="splizo", kw="Video Editor", name="Splizo", jp=None, plats=["Steam (Windows)"], status="In development",
          line="Edit videos faster, with optional AI help.",
          short="A friendly video editor for creators, with captions and an optional AI assistant you can switch off.",
          cat="MultimediaApplication", os="Windows",
@@ -321,7 +322,7 @@ APPS = [
                 "Export settings for popular video and social platforms."]),
     # Free Android apps (ad-supported). Each one has its own privacy policy at /<id>/privacy,
     # built from docs/app-legal/<id>-privacy.md (copied from the app's own repo).
-    dict(id="kohikaba", name="Kohikaba", jp="コーヒーカバ", plats=["Google Play (Android)"], status="Coming soon", phone=True,
+    dict(id="kofio", kw="Coffee Finder", name="Kofio", jp=None, plats=["Google Play (Android)"], status="Coming soon", phone=True,
          line="Find your next favorite cup.",
          short="A cute coffee finder for cafes, roasters and bean shops, from big chains to small independents.",
          cat="TravelApplication", os="Android",
@@ -329,7 +330,7 @@ APPS = [
                 "Search any city or ZIP code, see today's hours, Wi-Fi and outdoor seating, and get directions in one tap.",
                 "A coffee passport with stamps and badges, private notes, and walking coffee crawls.",
                 "Your location stays on your phone and is never given to advertisers. Free with one small banner."]),
-    dict(id="okikaba", name="Okikaba", jp="オキカバ", plats=["Google Play (Android)"], status="Coming soon", phone=True,
+    dict(id="risey", kw="Alarm Clock", name="Risey", jp=None, plats=["Google Play (Android)"], status="Coming soon", phone=True,
          line="The cute alarm clock that actually rings.",
          short="A free alarm clock with a sleepy hippo, gentle wake-ups and fun wake-up missions.",
          cat="UtilitiesApplication", os="Android",
@@ -337,7 +338,7 @@ APPS = [
                 "A “Will my alarm ring?” check that finds anything blocking your alarm, with one-tap fixes and a 10-second test.",
                 "Wake-up missions: quick math or “Boop the hippo” taps.",
                 "No ads while your alarm rings or for 30 minutes after you wake. A one-time purchase removes ads."]),
-    dict(id="zenikaba", name="Zenikaba", jp="ゼニカバ", plats=["Google Play (Android)"], status="Coming soon", phone=True,
+    dict(id="centzo", kw="Expense Tracker", name="Centzo", jp=None, plats=["Google Play (Android)"], status="Coming soon", phone=True,
          line="Track spending with a tiny hippo friend.",
          short="A cute, private expense tracker. Your money records stay on your phone, with no account and no bank login.",
          cat="FinanceApplication", os="Android",
@@ -345,7 +346,7 @@ APPS = [
                 "Insights: spending by category, the month so far and the last six months at a glance.",
                 "Private by design: records stay on your phone, with optional app lock, backup files and CSV export.",
                 "Free with one small labelled banner, and a one-time “Remove ads forever” purchase."]),
-    dict(id="mizukaba", name="Mizukaba", jp="ミズカバ", plats=["Google Play (Android)"], status="Coming soon", phone=True,
+    dict(id="glugly", kw="Water Reminder", name="Glugly", jp=None, plats=["Google Play (Android)"], status="Coming soon", phone=True,
          line="Sip, splash, smile.",
          short="A cute water reminder starring Kaba the hippo, whose little pool fills up every time you drink.",
          cat="HealthApplication", os="Android",
@@ -367,7 +368,10 @@ APP = {a["id"]: a for a in APPS}
 
 
 def jp(a):
-    return f'<span class="jp" lang="ja">{a["jp"]}</span>' if a.get("jp") else ""
+    """Small line beside an app name: the Japanese name, or the store keyword ("Glugly: Water Reminder")."""
+    if a.get("jp"):
+        return f'<span class="jp" lang="ja">{a["jp"]}</span>'
+    return f'<span class="jp kw"><span class="sr">: </span>{a["kw"]}</span>' if a.get("kw") else ""
 
 
 def icon(app_id, size, alt="", cls=""):
@@ -380,6 +384,16 @@ def tags(a):
     st = "dev" if a["status"] == "In development" else "soon"
     return (f'<p class="tags"><span class="pill {st}">{a["status"]}</span>'
             + "".join(f'<span class="pill">{p}</span>' for p in a["plats"]) + "</p>")
+
+
+def demo_html(a):
+    """Free test demo box (Kurotone on itch.io). Wording rules: "test demo", Windows, no security claims."""
+    if not a.get("demo"):
+        return ""
+    return (f'<div class="demo-box"><p><strong>Free test demo for Windows.</strong> An early build to try now and tell us what you think. '
+            f'Bugs are possible. Windows may show a warning because the demo is not code-signed yet: please keep your protection turned on, '
+            f'and report any problem in the demo&#8217;s comments.</p>'
+            f'<p class="cta"><a class="btn" href="{a["demo"]}">Try the free test demo<span class="sr"> of {a["name"]} on itch.io</span></a></p></div>')
 
 
 def app_grid():
@@ -439,75 +453,75 @@ LONG = {
                "For PC gamers it adds window tools: make games borderless, center them on ultrawide monitors and lock the cursor to the game window. It is designed to step aside while full-screen games and anti-cheat software run, and to need no drivers and no admin rights."],
         who="Couch and living-room PC users, ultrawide monitor owners and PC gamers.",
         shots=[]),
-    "mochikaba": dict(
-        title="Mochikaba: cute hippo desktop pet for Windows",
-        desc="Mochikaba by KoolHippo LLC is a cozy desktop pet for Windows: a tiny hippo friend with mini-games, a focus timer and animal friends you unlock by playing, never by paying. Coming soon to Steam.",
-        about=["Mochikaba is a tiny hippo who lives on your desktop and keeps you company while you work or play. Feed it watermelon, play the Melon Catch mini-game, grow a melon garden and dress it up in outfits.",
-               "More animal friends join as you play. Nothing is sold in random draws and nothing is locked behind payments. A gentle focus timer helps you work in short sessions, and Mochikaba is designed to stay light on your PC and hide during full-screen games."],
+    "hipplo": dict(
+        title="Hipplo: cute hippo desktop pet for Windows",
+        desc="Hipplo by KoolHippo LLC is a cozy desktop pet for Windows: a tiny hippo friend with mini-games, a focus timer and animal friends you unlock by playing, never by paying. Coming soon to Steam.",
+        about=["Hipplo is a tiny hippo who lives on your desktop and keeps you company while you work or play. Feed it watermelon, play the Melon Catch mini-game, grow a melon garden and dress it up in outfits.",
+               "More animal friends join as you play. Nothing is sold in random draws and nothing is locked behind payments. A gentle focus timer helps you work in short sessions, and Hipplo is designed to stay light on your PC and hide during full-screen games."],
         who="Anyone who wants a cute, calm companion on their desktop, and people who like focus timers.",
-        shots=[("/img/shots/mochikaba-moods-v1.jpg", 800, 380, "The Mochikaba hippo in seven moods and outfits: idle, a bow, a sleepy beanie, a crown while eating watermelon, a flower, sitting and cheering", ""),
-               ("/img/shots/mochikaba-friends-v1.jpg", 1140, 720, "Twenty-one Mochikaba animal friends, including a hippo, cat, dog, bunny, chick, capybara, axolotl, red panda, penguin and panda", "")],
+        shots=[("/img/shots/hipplo-moods-v1.jpg", 800, 380, "The Hipplo hippo in seven moods and outfits: idle, a bow, a sleepy beanie, a crown while eating watermelon, a flower, sitting and cheering", ""),
+               ("/img/shots/hipplo-friends-v1.jpg", 1140, 720, "Twenty-one Hipplo animal friends, including a hippo, cat, dog, bunny, chick, capybara, axolotl, red panda, penguin and panda", "")],
         shot_note="Work-in-progress art from the game in development. It will change before release."),
-    "tsumikaba": dict(
-        title="Tsumikaba: cute build helper for Minecraft builds",
-        desc="Tsumikaba by KoolHippo LLC is a cute build helper for Minecraft builds: exact block counts from build files, layer-by-layer steps, where to find and how to craft each block, and block art from your pictures. Coming soon to Steam.",
-        about=["Tsumikaba is a friendly build buddy for anyone who builds with blocks. Pick one of our original starter builds, open a build file, or choose a picture, and Tsumikaba tells you exactly what you need, where to find it, how to craft it and how to build it, layer by layer.",
-               "Turn the 3D view to see every side, tick off each layer as you go and rank up from New Builder to Master Builder. Tsumikaba has no ads, no accounts and no tracking: your files and pictures stay on your computer, and it only shares when you choose to."],
+    "stackzo": dict(
+        title="Stackzo: cute build helper for Minecraft builds",
+        desc="Stackzo by KoolHippo LLC is a cute build helper for Minecraft builds: exact block counts from build files, layer-by-layer steps, where to find and how to craft each block, and block art from your pictures. Coming soon to Steam.",
+        about=["Stackzo is a friendly build buddy for anyone who builds with blocks. Pick one of our original starter builds, open a build file, or choose a picture, and Stackzo tells you exactly what you need, where to find it, how to craft it and how to build it, layer by layer.",
+               "Turn the 3D view to see every side, tick off each layer as you go and rank up from New Builder to Master Builder. Stackzo has no ads, no accounts and no tracking: your files and pictures stay on your computer, and it only shares when you choose to."],
         who="Builders of every age, families building together, and parents looking for a calm, ad-free helper.",
-        shots=[("/img/shots/tsumikaba-materials-v1.jpg", 1280, 720, "Tsumikaba build plan for the Hippo Cottage starter build, with a 3D view and the list of blocks it is made of", ""),
-               ("/img/shots/tsumikaba-craft-v1.jpg", 1280, 720, "Tsumikaba showing where to find Spruce Stairs and how to craft them", "")],
+        shots=[("/img/shots/stackzo-materials-v1.jpg", 1280, 720, "Stackzo build plan for the Hippo Cottage starter build, with a 3D view and the list of blocks it is made of", ""),
+               ("/img/shots/stackzo-craft-v1.jpg", 1280, 720, "Stackzo showing where to find Spruce Stairs and how to craft them", "")],
         shot_note="Screens from the app in development, showing our own original starter builds. They may change before release.",
-        notice="Tsumikaba is an independent app made by KoolHippo LLC. NOT AN OFFICIAL MINECRAFT PRODUCT. NOT APPROVED BY OR ASSOCIATED WITH MOJANG OR MICROSOFT. Minecraft is a trademark of Mojang Synergies AB. Tsumikaba uses no game art; its toy-brick lists are not affiliated with any toy company.",
-        faq_extra=[("Is Tsumikaba made by Mojang or Microsoft?", "No. Tsumikaba is an independent app made by KoolHippo LLC. It is not an official Minecraft product and is not approved by or associated with Mojang or Microsoft."),
-                   ("Does Tsumikaba collect my data?", "No. There are no ads, no accounts and no tracking. Build files and pictures stay on your computer. The full details are in the Tsumikaba Privacy Policy.")]),
-    "otonikki": dict(
-        title="Otonikki: cute music player with listening stats",
-        desc="Otonikki by KoolHippo LLC is a cute offline music player for the songs you own, with listening stats, a yearly recap card and a song diary with stickers. Coming soon to Steam.",
-        about=["Otonikki plays the music files already on your computer, with no account and no streaming subscription. It keeps track of what you listen to, so you can see your top songs, artists and listening hours, and make a yearly recap card to share.",
+        notice="Stackzo is an independent app made by KoolHippo LLC. NOT AN OFFICIAL MINECRAFT PRODUCT. NOT APPROVED BY OR ASSOCIATED WITH MOJANG OR MICROSOFT. Minecraft is a trademark of Mojang Synergies AB. Stackzo uses no game art; its toy-brick lists are not affiliated with any toy company.",
+        faq_extra=[("Is Stackzo made by Mojang or Microsoft?", "No. Stackzo is an independent app made by KoolHippo LLC. It is not an official Minecraft product and is not approved by or associated with Mojang or Microsoft."),
+                   ("Does Stackzo collect my data?", "No. There are no ads, no accounts and no tracking. Build files and pictures stay on your computer. The full details are in the Stackzo Privacy Policy.")]),
+    "bopzo": dict(
+        title="Bopzo: cute music player with listening stats",
+        desc="Bopzo by KoolHippo LLC is a cute offline music player for the songs you own, with listening stats, a yearly recap card and a song diary with stickers. Coming soon to Steam.",
+        about=["Bopzo plays the music files already on your computer, with no account and no streaming subscription. It keeps track of what you listen to, so you can see your top songs, artists and listening hours, and make a yearly recap card to share.",
                "The song diary lets you write down the moments behind the music, decorated with cute stickers and buddy characters. Your listening history stays on your device."],
         who="People with their own music collections who want stats and memories without streaming.",
-        shots=[("/img/shots/otonikki-now-v1.jpg", 1280, 800, "Otonikki Now Playing screen with album art, an up-next queue and playback controls", ""),
-               ("/img/shots/otonikki-stats-v1.jpg", 1280, 800, "Otonikki listening stats with minutes listened, top songs and a weekly chart", "")],
+        shots=[("/img/shots/bopzo-now-v1.jpg", 1280, 800, "Bopzo Now Playing screen with album art, an up-next queue and playback controls", ""),
+               ("/img/shots/bopzo-stats-v1.jpg", 1280, 800, "Bopzo listening stats with minutes listened, top songs and a weekly chart", "")],
         shot_note="Screens from the app in development. They may change before release."),
-    "kirikaba": dict(
-        title="Kirikaba: easy video editor with optional AI help",
-        desc="Kirikaba by KoolHippo LLC is a friendly video editor for creators with local captions, audio and color tools, and an optional AI assistant you can switch off. In development for Steam.",
-        about=["Kirikaba is a video editor for creators who want to finish videos faster. Cut clips on a simple timeline, add music and titles, make captions on your own computer, and touch up audio and color.",
-               "An optional AI assistant can suggest cuts, hooks and titles. You approve every change, and the editor works fully with AI turned off. Kirikaba is planned to include export settings for popular video and social platforms."],
+    "splizo": dict(
+        title="Splizo: easy video editor with optional AI help",
+        desc="Splizo by KoolHippo LLC is a friendly video editor for creators with local captions, audio and color tools, and an optional AI assistant you can switch off. In development for Steam.",
+        about=["Splizo is a video editor for creators who want to finish videos faster. Cut clips on a simple timeline, add music and titles, make captions on your own computer, and touch up audio and color.",
+               "An optional AI assistant can suggest cuts, hooks and titles. You approve every change, and the editor works fully with AI turned off. Splizo is planned to include export settings for popular video and social platforms."],
         who="YouTubers, short-video creators, small businesses and anyone editing their own videos.",
         shots=[]),
-    "kohikaba": dict(
-        title="Kohikaba: cute coffee shop and roaster finder for Android",
-        desc="Kohikaba by KoolHippo LLC is a free Android app that finds cafes, coffee roasters and bean shops near you, with Indie only and Open now filters, a coffee passport and walking coffee crawls. Coming soon to Google Play.",
-        about=["Kohikaba finds coffee: cafes, roasters and bean shops, from big chains to small independent spots. Open the map to see what is nearby, filter to Indie only or Open now, or search any city or ZIP code before a trip.",
+    "kofio": dict(
+        title="Kofio: cute coffee shop and roaster finder for Android",
+        desc="Kofio by KoolHippo LLC is a free Android app that finds cafes, coffee roasters and bean shops near you, with Indie only and Open now filters, a coffee passport and walking coffee crawls. Coming soon to Google Play.",
+        about=["Kofio finds coffee: cafes, roasters and bean shops, from big chains to small independent spots. Open the map to see what is nearby, filter to Indie only or Open now, or search any city or ZIP code before a trip.",
                "Each place shows today's hours and handy details like Wi-Fi, outlets and outdoor seating, with directions in one tap. Collect stamps in your coffee passport, keep private notes on places you love, and plan a walking coffee crawl. Place data comes from OpenStreetMap, and your location stays on your phone."],
         who="Coffee lovers, remote workers looking for a good table, and travelers in a new town.",
         shots=[]),
-    "okikaba": dict(
-        title="Okikaba: cute Android alarm clock that actually rings",
-        desc="Okikaba by KoolHippo LLC is a free, cute Android alarm clock built to ring on time, with a sleepy hippo, wake-up missions and no ads while your alarm rings. Coming soon to Google Play.",
-        about=["Okikaba is an alarm clock with one job done well: waking you up on time. It is built to ring from deep sleep, after your phone restarts, and when the clock changes for time zones or daylight saving time. A “Will my alarm ring?” check finds settings that could block your alarm and fixes them in one tap.",
-               "A sleepy lavender hippo keeps mornings gentle, and wake-up missions like quick math or “Boop the hippo” make sure you are really up. Ads never appear while your alarm rings or for 30 minutes after you wake, and a one-time purchase removes them. Okikaba is planned in eight languages."],
+    "risey": dict(
+        title="Risey: cute Android alarm clock that actually rings",
+        desc="Risey by KoolHippo LLC is a free, cute Android alarm clock built to ring on time, with a sleepy hippo, wake-up missions and no ads while your alarm rings. Coming soon to Google Play.",
+        about=["Risey is an alarm clock with one job done well: waking you up on time. It is built to ring from deep sleep, after your phone restarts, and when the clock changes for time zones or daylight saving time. A “Will my alarm ring?” check finds settings that could block your alarm and fixes them in one tap.",
+               "A sleepy lavender hippo keeps mornings gentle, and wake-up missions like quick math or “Boop the hippo” make sure you are really up. Ads never appear while your alarm rings or for 30 minutes after you wake, and a one-time purchase removes them. Risey is planned in eight languages."],
         who="Heavy sleepers, early risers and anyone who has ever missed an alarm.",
-        shots=[], phones=[("/img/shots/okikaba-list-v1.jpg", "Okikaba alarm list with the sleepy hippo and the next alarm at 7:00 AM"),
-                          ("/img/shots/okikaba-ringing-v1.jpg", "Okikaba ringing screen with the hippo, a Snooze 9 min button and Dismiss")]),
-    "zenikaba": dict(
-        title="Zenikaba: cute, private expense tracker for Android",
-        desc="Zenikaba by KoolHippo LLC is a free, cute expense tracker for Android. Log spending in seconds, see where your money goes, and keep your records on your phone with no account or bank login. Coming soon to Google Play.",
-        about=["Zenikaba makes tracking money feel friendly. Log spending and income in a few taps, set a monthly goal, and a tiny hippo shows how the month is going. Insights show spending by category and the last six months at a glance.",
-               "Your records stay on your phone. There is no account, no sign-in and no bank connection. Add an app lock if you like, and save a backup file or a CSV export whenever you want. Zenikaba is planned in eight languages, with light and dark looks."],
+        shots=[], phones=[("/img/shots/risey-list-v1.jpg", "Risey alarm list with the sleepy hippo and the next alarm at 7:00 AM"),
+                          ("/img/shots/risey-ringing-v1.jpg", "Risey ringing screen with the hippo, a Snooze 9 min button and Dismiss")]),
+    "centzo": dict(
+        title="Centzo: cute, private expense tracker for Android",
+        desc="Centzo by KoolHippo LLC is a free, cute expense tracker for Android. Log spending in seconds, see where your money goes, and keep your records on your phone with no account or bank login. Coming soon to Google Play.",
+        about=["Centzo makes tracking money feel friendly. Log spending and income in a few taps, set a monthly goal, and a tiny hippo shows how the month is going. Insights show spending by category and the last six months at a glance.",
+               "Your records stay on your phone. There is no account, no sign-in and no bank connection. Add an app lock if you like, and save a backup file or a CSV export whenever you want. Centzo is planned in eight languages, with light and dark looks."],
         who="Anyone who wants a simple, private way to see where their money goes, without linking a bank.",
-        shots=[], phones=[("/img/shots/zenikaba-home-v1.jpg", "Zenikaba home screen showing money spent this month, a spending goal ring and recent expenses"),
-                          ("/img/shots/zenikaba-insights-v1.jpg", "Zenikaba insights screen with a spending by category chart"),
-                          ("/img/shots/zenikaba-dark-v1.jpg", "Zenikaba home screen in dark mode")]),
-    "mizukaba": dict(
-        title="Mizukaba: cute water reminder app for Android",
-        desc="Mizukaba by KoolHippo LLC is a free, cute water-drinking reminder for Android. Kaba the hippo's pool fills up as you drink, with gentle reminders, streaks and a 30-day calendar. Coming soon to Google Play.",
-        about=["Mizukaba helps you drink enough water, with a little help from Kaba the hippo. Kaba sits in a pool that fills up every time you log a drink, and changes mood with your pace, from sleepy and thirsty to happily splashing.",
-               "Gentle reminders arrive only while you are awake and step back after you drink. Streaks, a weekly chart and a 30-day calendar show your progress, and your drink history stays on your phone. Mizukaba is a wellness reminder, not a medical device, and gives no medical advice."],
+        shots=[], phones=[("/img/shots/centzo-home-v1.jpg", "Centzo home screen showing money spent this month, a spending goal ring and recent expenses"),
+                          ("/img/shots/centzo-insights-v1.jpg", "Centzo insights screen with a spending by category chart"),
+                          ("/img/shots/centzo-dark-v1.jpg", "Centzo home screen in dark mode")]),
+    "glugly": dict(
+        title="Glugly: cute water reminder app for Android",
+        desc="Glugly by KoolHippo LLC is a free, cute water-drinking reminder for Android. Kaba the hippo's pool fills up as you drink, with gentle reminders, streaks and a 30-day calendar. Coming soon to Google Play.",
+        about=["Glugly helps you drink enough water, with a little help from Kaba the hippo. Kaba sits in a pool that fills up every time you log a drink, and changes mood with your pace, from sleepy and thirsty to happily splashing.",
+               "Gentle reminders arrive only while you are awake and step back after you drink. Streaks, a weekly chart and a 30-day calendar show your progress, and your drink history stays on your phone. Glugly is a wellness reminder, not a medical device, and gives no medical advice."],
         who="Anyone who forgets to drink water during a busy day.",
-        shots=[], phones=[("/img/shots/mizukaba-today-v1.jpg", "Mizukaba today screen with Kaba the hippo floating in a pool and one-tap cup buttons"),
-                          ("/img/shots/mizukaba-history-v1.jpg", "Mizukaba history screen with streaks, a weekly chart and a 30-day calendar")]),
+        shots=[], phones=[("/img/shots/glugly-today-v1.jpg", "Glugly today screen with Kaba the hippo floating in a pool and one-tap cup buttons"),
+                          ("/img/shots/glugly-history-v1.jpg", "Glugly history screen with streaks, a weekly chart and a 30-day calendar")]),
 }
 
 APP_FAQ = [
@@ -526,10 +540,10 @@ PHONE_FAQ = [
 
 SITE_FAQ = [
     ("What is KoolHippo LLC?", "KoolHippo LLC is a small, independent software company in Alabama, United States, founded by Wesly Goris. We make cute, simple apps for your PC and your phone."),
-    ("What apps does KoolHippo make?", "For PC: Kurotone (manga-style art and drawing practice, also planned for Android), Kiramote (emote maker), Pochipad (gamepad desktop control), Mochikaba (hippo desktop pet), Tsumikaba (build helper for block builds), Otonikki (music player with listening stats) and Kirikaba (video editor with optional AI help). For Android phones: Kohikaba (coffee shop finder), Okikaba (alarm clock), Zenikaba (expense tracker) and Mizukaba (water reminder)."),
+    ("What apps does KoolHippo make?", "For PC: Kurotone (manga-style art and drawing practice, also planned for Android), Kiramote (emote maker), Pochipad (gamepad desktop control), Hipplo (hippo desktop pet), Stackzo (build helper for block builds), Bopzo (music player with listening stats) and Splizo (video editor with optional AI help). For Android phones: Kofio (coffee shop finder), Risey (alarm clock), Centzo (expense tracker) and Glugly (water reminder)."),
     ("Can I get KoolHippo apps yet?", "Not yet. All of our apps are in development. Store links for Steam and Google Play will appear on each app's page when it launches."),
     ("Do KoolHippo apps collect my data?", "Our apps are designed to keep your files and records on your device, and we do not sell personal data. Our PC apps have no ads. Our free Android apps show a small ad from Google AdMob, which may collect device information to show ads, and each one has its own privacy policy that explains it."),
-    ("Do KoolHippo apps use AI?", "Some apps may offer optional AI features, such as Kirikaba's editing assistant. They are off unless you turn them on, and we disclose AI use on each store page."),
+    ("Do KoolHippo apps use AI?", "Some apps may offer optional AI features, such as Splizo's editing assistant. They are off unless you turn them on, and we disclose AI use on each store page."),
     ("How do I contact KoolHippo?", "Email support@koolhippo.com. We answer support, business and press questions ourselves."),
     ("Does KoolHippo have a Discord server?", 'Yes! Join the KoolHippo Discord at <a href="/discord">koolhippo.com/discord</a> to chat with us, see early previews and share ideas for each app. It is free to join.'),
 ]
@@ -585,8 +599,8 @@ def app_pages():
             {"@type": "ListItem", "position": 1, "name": "Home", "item": SITE + "/"},
             {"@type": "ListItem", "position": 2, "name": "Apps", "item": SITE + "/apps"},
             {"@type": "ListItem", "position": 3, "name": a["name"], "item": f"{SITE}/{a['id']}"}]}
-        credit = ('<p class="note">Kohikaba place data &copy; OpenStreetMap contributors, available under the Open Database License (ODbL).</p>'
-                  if a["id"] == "kohikaba" else "")
+        credit = ('<p class="note">Kofio place data &copy; OpenStreetMap contributors, available under the Open Database License (ODbL).</p>'
+                  if a["id"] == "kofio" else "")
         page(f"{a['id']}.html", L["title"], L["desc"], f"""<section class="wrap app-page">
   <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> <span aria-hidden="true">/</span> <a href="/apps.html">Apps</a> <span aria-hidden="true">/</span> <span aria-current="page">{a['name']}</span></nav>
   <header class="app-hero">
@@ -597,6 +611,7 @@ def app_pages():
       {tags(a)}
     </div>
   </header>
+  {demo_html(a)}
   <div class="app-body">
     {about}
     <p><strong>Made for:</strong> {L['who']}</p>
@@ -636,16 +651,16 @@ def legal_pages():
             made.append(f"{a['id']}/{kind}")
     return made
 
-# ---------- Nemukaba: a business tool sold only on AWS Marketplace ----------
+# ---------- Quellio: a business tool sold only on AWS Marketplace ----------
 # Kept apart from the games and apps on purpose: it is not in APPS, the nav, the footer, the home page,
-# the apps list or llms.txt. Its own legal pages come from docs/nemukaba/*.md.
-NEMU_DIR = pathlib.Path(__file__).parent.parent / "docs" / "nemukaba"
-NEMU_PITCH = ("Nemukaba helps engineers investigate incidents across multiple clouds from one interface, "
+# the apps list or llms.txt. Its own legal pages come from docs/quellio/*.md.
+NEMU_DIR = pathlib.Path(__file__).parent.parent / "docs" / "quellio"
+NEMU_PITCH = ("Quellio helps engineers investigate incidents across multiple clouds from one interface, "
               "with AI-assisted explanations supported by operational evidence.")
 NEMU_HIGHLIGHTS = [
     ("Evidence first", "Every suggested cause links to the deploy, cloud change, log line or cost record behind it."),
     ("Everything on one timeline", "Deploys, Kubernetes rollouts, cloud changes and logs from around the alarm, side by side."),
-    ("A person decides", "Nemukaba suggests fixes and can draft them for review. It never changes your cloud on its own."),
+    ("A person decides", "Quellio suggests fixes and can draft them for review. It never changes your cloud on its own."),
 ]
 NEMU_TRUST = [
     ("Runs where you run it", "Your own cloud account, your own server with Docker or Kubernetes, or a Linux or Windows PC. Your data stays in your environment. It is never sent to KoolHippo."),
@@ -653,67 +668,67 @@ NEMU_TRUST = [
     ("AI only if you want it", "AI is off by default. If you turn it on, incident details go to the AI service you choose, under your own account, with secrets and personal data masked first."),
 ]
 NEMU_STEPS = [
-    ("Install", "Run Nemukaba in your own environment: Docker, Kubernetes, Linux or Windows."),
+    ("Install", "Run Quellio in your own environment: Docker, Kubernetes, Linux or Windows."),
     ("Connect", "Add a read-only cloud role, GitLab and your alert tools. Choose where alerts go."),
     ("Investigate", "When an alarm fires, open its card to see the likely causes, the evidence and a suggested next step."),
 ]
 NEMU_SHOTS = [
-    ("incident", 1280, 800, "A Nemukaba incident card ranking likely causes, with the evidence for each, a suggested fix and a Security Watch panel"),
-    ("not-sure", 1280, 889, "Nemukaba saying Not sure yet when the evidence is weak, with a list of what to check next"),
-    ("security", 1280, 800, "Nemukaba Security Watch listing risky cloud changes"),
-    ("costs", 1280, 800, "The Nemukaba cost view showing spend, a month-end estimate and a cost spike linked to changes"),
+    ("incident", 1280, 800, "A Quellio incident card ranking likely causes, with the evidence for each, a suggested fix and a Security Watch panel"),
+    ("not-sure", 1280, 889, "Quellio saying Not sure yet when the evidence is weak, with a list of what to check next"),
+    ("security", 1280, 800, "Quellio Security Watch listing risky cloud changes"),
+    ("costs", 1280, 800, "The Quellio cost view showing spend, a month-end estimate and a cost spike linked to changes"),
 ]
 NEMU_PHONE_CROPS = {"incident": (604, 472), "not-sure": (604, 258), "security": (612, 542), "costs": (514, 350)}
 NEMU_FAQ = [
-    ("What is Nemukaba?", "Nemukaba is incident investigation software for DevOps, SRE and platform teams. When a cloud alarm fires, it brings together the related deploys, cloud changes, logs, security warnings and cost data, and suggests the most likely causes with the evidence behind each one."),
-    ("Can I try Nemukaba?", "Yes. Nemukaba is free for 14 days, then a license is needed. Your data is never deleted. Install it, connect your cloud and get your free trial key at koolhippo.com/nemukaba/trial. One free trial per cloud, and no payment details needed."),
+    ("What is Quellio?", "Quellio is incident investigation software for DevOps, SRE and platform teams. When a cloud alarm fires, it brings together the related deploys, cloud changes, logs, security warnings and cost data, and suggests the most likely causes with the evidence behind each one."),
+    ("Can I try Quellio?", "Yes. Quellio is free for 14 days, then a license is needed. Your data is never deleted. Install it, connect your cloud and get your free trial key at koolhippo.com/quellio/trial. One free trial per cloud, and no payment details needed."),
     ("How much does it cost?", "It depends on your team and the clouds you connect, so we give each team a quote. Email us or use the Get a quote button. Orders are invoiced through our reseller Paddle.com, and every purchase can be refunded within 30 days."),
-    ("Where does Nemukaba run?", "In your own environment: your own cloud account, your own server with Docker or Kubernetes, or a Linux or Windows PC. Your data stays in your environment. It is never sent to KoolHippo. Alerts go only where you send them."),
+    ("Where does Quellio run?", "In your own environment: your own cloud account, your own server with Docker or Kubernetes, or a Linux or Windows PC. Your data stays in your environment. It is never sent to KoolHippo. Alerts go only where you send them."),
     ("What does it work with?", "AWS first, including Amazon CloudWatch alarms and AWS CloudTrail. It also works with Kubernetes, GitLab, and alerts from tools such as Prometheus Alertmanager and Grafana. Microsoft Azure and Google Cloud support is in preview."),
-    ("Does it replace our monitoring tools?", "No. Nemukaba works alongside the monitoring you already have. It helps your team investigate the alarms those tools raise."),
-    ("What access does Nemukaba need?", "Read-only access to your cloud, through an IAM role you create, so it never needs your access keys. GitLab connects with a token you create. Read-only by default. Allow merge requests only if you want drafted fixes, and a person always approves them."),
-    ("Does Nemukaba use AI?", "Only if you turn it on. AI is off by default, and the built-in rules suggest likely causes without it. If you turn on AI, incident details go to the AI service you choose under your own account, with secrets and personal data masked first. AI suggestions can be wrong, so your team reviews them."),
-    ("Does Nemukaba sell or share my data?", "No. Your data stays in your environment. It is never sent to KoolHippo. Nemukaba has no ads, trackers or telemetry. See the Nemukaba Privacy Policy for details."),
+    ("Does it replace our monitoring tools?", "No. Quellio works alongside the monitoring you already have. It helps your team investigate the alarms those tools raise."),
+    ("What access does Quellio need?", "Read-only access to your cloud, through an IAM role you create, so it never needs your access keys. GitLab connects with a token you create. Read-only by default. Allow merge requests only if you want drafted fixes, and a person always approves them."),
+    ("Does Quellio use AI?", "Only if you turn it on. AI is off by default, and the built-in rules suggest likely causes without it. If you turn on AI, incident details go to the AI service you choose under your own account, with secrets and personal data masked first. AI suggestions can be wrong, so your team reviews them."),
+    ("Does Quellio sell or share my data?", "No. Your data stays in your environment. It is never sent to KoolHippo. Quellio has no ads, trackers or telemetry. See the Quellio Privacy Policy for details."),
     ("How do I get help?", f"Email {CONTACT}. A real person at KoolHippo LLC answers, usually within two business days."),
 ]
 
-def nemukaba_pages():
+def quellio_pages():
     import md
     made = []
     kinds = (("privacy", "Privacy Policy"), ("terms", "Terms of Use"), ("refund", "Refund Policy"), ("security", "Security"))
     for kind, label in kinds:
-        title, body = md.convert((NEMU_DIR / f"nemukaba-{kind}.md").read_text(encoding="utf-8"))
-        page(f"nemukaba-{kind}.html", f"Nemukaba {label}", f"{"How Nemukaba keeps your AWS account and data safe" if kind == "security" else label + " for Nemukaba"}, incident investigation software by KoolHippo LLC.",
+        title, body = md.convert((NEMU_DIR / f"quellio-{kind}.md").read_text(encoding="utf-8"))
+        page(f"quellio-{kind}.html", f"Quellio {label}", f"{"How Quellio keeps your AWS account and data safe" if kind == "security" else label + " for Quellio"}, incident investigation software by KoolHippo LLC.",
              f"""<section class="wrap narrow legal">
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> <span aria-hidden="true">/</span> <a href="/nemukaba">Nemukaba</a> <span aria-hidden="true">/</span> <span aria-current="page">{label}</span></nav>
-  <div class="legal-head"><img src="/img/nemukaba/nemukaba-icon-256.png" width="56" height="56" alt=""><h1>{title}</h1></div>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> <span aria-hidden="true">/</span> <a href="/quellio">Quellio</a> <span aria-hidden="true">/</span> <span aria-current="page">{label}</span></nav>
+  <div class="legal-head"><img src="/img/quellio/quellio-icon-256.png" width="56" height="56" alt=""><h1>{title}</h1></div>
 {body}
-  <p class="meta">See also: {" &middot; ".join(f'<a href="/nemukaba/{k}">Nemukaba {l}</a>' for k, l in kinds if k != kind)} &middot; Questions: <a href="mailto:{CONTACT}">{CONTACT}</a></p>
-</section>""", nav_current="", canon_path=f"/nemukaba/{kind}")
-        made.append(f"nemukaba/{kind}")
-    icon_img = ('<img class="nemu-icon" src="/img/nemukaba/nemukaba-icon-256.png" srcset="/img/nemukaba/nemukaba-icon-512.png 2x" '
+  <p class="meta">See also: {" &middot; ".join(f'<a href="/quellio/{k}">Quellio {l}</a>' for k, l in kinds if k != kind)} &middot; Questions: <a href="mailto:{CONTACT}">{CONTACT}</a></p>
+</section>""", nav_current="", canon_path=f"/quellio/{kind}")
+        made.append(f"quellio/{kind}")
+    icon_img = ('<img class="nemu-icon" src="/img/quellio/quellio-icon-256.png" srcset="/img/quellio/quellio-icon-512.png 2x" '
                 'width="128" height="128" alt="" fetchpriority="high">')
     # Phones get a close-up crop of the same screen, so the text stays readable at 320-430px wide.
     def shot(n, w, h, alt, lazy=True):
         pw, ph = NEMU_PHONE_CROPS[n]
-        return (f'<figure class="shot"><picture><source media="(max-width:40em)" srcset="/img/nemukaba/nemukaba-{n}-phone-v1.jpg" '
-                f'width="{pw}" height="{ph}"><img src="/img/nemukaba/nemukaba-{n}-v3.jpg" width="{w}" height="{h}"'
+        return (f'<figure class="shot"><picture><source media="(max-width:40em)" srcset="/img/quellio/quellio-{n}-phone-v1.jpg" '
+                f'width="{pw}" height="{ph}"><img src="/img/quellio/quellio-{n}-v3.jpg" width="{w}" height="{h}"'
                 f'{" loading=\"lazy\"" if lazy else ""} decoding="async" alt="{alt}"></picture></figure>')
     highlights = "".join(f'<li><h3>{h}</h3><p>{t}</p></li>' for h, t in NEMU_HIGHLIGHTS)
     trust = "".join(f'<li><h3>{h}</h3><p>{t}</p></li>' for h, t in NEMU_TRUST)
     steps = "".join(f'<li><h3>{h}</h3><p>{t}</p></li>' for h, t in NEMU_STEPS)
-    trial = "/nemukaba/trial"
-    quote = f"mailto:{CONTACT}?subject=Nemukaba%20quote&body=Company%3A%0ATeam%20size%3A%0AClouds%20to%20connect%20(AWS%2C%20Azure%2C%20Google%20Cloud%2C%20OpenShift%2FKubernetes)%3A%0A"
-    desc = ("Nemukaba by KoolHippo LLC helps engineers investigate cloud incidents from one place. It suggests likely causes "
+    trial = "/quellio/trial"
+    quote = f"mailto:{CONTACT}?subject=Quellio%20quote&body=Company%3A%0ATeam%20size%3A%0AClouds%20to%20connect%20(AWS%2C%20Azure%2C%20Google%20Cloud%2C%20OpenShift%2FKubernetes)%3A%0A"
+    desc = ("Quellio by KoolHippo LLC helps engineers investigate cloud incidents from one place. It suggests likely causes "
             "with the evidence behind them. Runs in your own environment. In development.")
-    ld_app = {"@type": "SoftwareApplication", "name": "Nemukaba", "applicationCategory": "DeveloperApplication",
-              "operatingSystem": "Linux, Windows, Docker, Kubernetes", "url": SITE + "/nemukaba", "description": desc,
-              "image": SITE + "/img/nemukaba/nemukaba-icon-512.png", "publisher": {"@id": SITE + "/#org"}}
-    page("nemukaba.html", "Nemukaba: cloud incidents, explained", desc, f"""<section class="nemu-hero">
+    ld_app = {"@type": "SoftwareApplication", "name": "Quellio", "applicationCategory": "DeveloperApplication",
+              "operatingSystem": "Linux, Windows, Docker, Kubernetes", "url": SITE + "/quellio", "description": desc,
+              "image": SITE + "/img/quellio/quellio-icon-512.png", "publisher": {"@id": SITE + "/#org"}}
+    page("quellio.html", "Quellio: cloud incidents, explained", desc, f"""<section class="nemu-hero">
   <div class="wrap center">
-    <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> <span aria-hidden="true">/</span> <a href="/cloud-security">Cloud &amp; Security</a> <span aria-hidden="true">/</span> <span aria-current="page">Nemukaba</span></nav>
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> <span aria-hidden="true">/</span> <a href="/cloud-security">Cloud &amp; Security</a> <span aria-hidden="true">/</span> <span aria-current="page">Quellio</span></nav>
     {icon_img}
-    <h1>Nemukaba</h1>
+    <h1>Quellio</h1>
     <p class="nemu-headline">Know why it broke.</p>
     <p class="lead">{NEMU_PITCH}</p>
     <p class="cta"><a class="btn light" href="{trial}">Start free trial</a><a class="btn ghost" href="{quote}">Get a quote</a></p>
@@ -724,9 +739,9 @@ def nemukaba_pages():
 
 <section class="tile white" aria-labelledby="why-h">
   <div class="wrap center">
-    <p class="eyebrow">Why Nemukaba</p>
+    <p class="eyebrow">Why Quellio</p>
     <h2 id="why-h" class="tile-title small">One alarm. Every clue.</h2>
-    <p class="tile-sub">An alarm tells you something is wrong, but not why. Nemukaba puts the recent deploys, cloud changes, logs and costs next to it, so your on-call engineer starts with answers to check, not five consoles.</p>
+    <p class="tile-sub">An alarm tells you something is wrong, but not why. Quellio puts the recent deploys, cloud changes, logs and costs next to it, so your on-call engineer starts with answers to check, not five consoles.</p>
     <ul class="nemu-grid">{highlights}</ul>
   </div>
 </section>
@@ -736,7 +751,7 @@ def nemukaba_pages():
     <div class="split-text">
       <p class="eyebrow">Investigation</p>
       <h2 id="inv-h" class="tile-title small">Honest about what it knows.</h2>
-      <p class="tile-sub">Nemukaba ranks the likely causes and shows how strong the evidence is for each one. When the evidence is weak, it says &ldquo;Not sure yet&rdquo; and lists what to check next.</p>
+      <p class="tile-sub">Quellio ranks the likely causes and shows how strong the evidence is for each one. When the evidence is weak, it says &ldquo;Not sure yet&rdquo; and lists what to check next.</p>
       <p class="caption">Built-in rules work without AI. AI explanations are off until you turn them on.</p>
     </div>
     {shot(*NEMU_SHOTS[1])}
@@ -775,7 +790,7 @@ def nemukaba_pages():
       <p class="tile-sub">Engineers get the full evidence, timeline and logs. IT managers get impact, cost, trends and printable reports, without raw logs.</p>
       <p class="caption">Role-based access is enforced on the server, with a tamper-evident audit log.</p>
     </div>
-    <div class="phones"><figure class="phone"><img src="/img/nemukaba/nemukaba-phone-v3.jpg" width="540" height="919" loading="lazy" decoding="async" alt="The Nemukaba manager overview on a phone"></figure></div>
+    <div class="phones"><figure class="phone"><img src="/img/quellio/quellio-phone-v3.jpg" width="540" height="919" loading="lazy" decoding="async" alt="The Quellio manager overview on a phone"></figure></div>
   </div>
 </section>
 
@@ -784,7 +799,7 @@ def nemukaba_pages():
     <p class="eyebrow">Privacy and control</p>
     <h2 id="trust-h" class="tile-title small">Your cloud. Your data. Your call.</h2>
     <ul class="nemu-grid">{trust}</ul>
-    <p class="links nemu-links"><a href="/nemukaba/security">How Nemukaba keeps you safe</a><a href="/nemukaba/privacy">Privacy Policy</a></p>
+    <p class="links nemu-links"><a href="/quellio/security">How Quellio keeps you safe</a><a href="/quellio/privacy">Privacy Policy</a></p>
   </div>
 </section>
 
@@ -803,7 +818,7 @@ def nemukaba_pages():
     <h2 id="cta-h">Try it on your own cloud.</h2>
     <p class="lead">Free for 14 days, then a license is needed. Your data is never deleted. No payment details to start.</p>
     <p class="cta"><a class="btn light" href="{trial}">Start free trial</a><a class="btn ghost" href="{quote}">Get a quote</a></p>
-    <p class="nemu-links links"><a href="/nemukaba/reviews">Read reviews</a></p>
+    <p class="nemu-links links"><a href="/quellio/reviews">Read reviews</a></p>
   </div>
 </section>
 
@@ -812,14 +827,14 @@ def nemukaba_pages():
   <section class="support card" id="support" aria-labelledby="support-h">
     <h2 id="support-h">Help and support</h2>
     <p>Questions, or something not working? Email us and a real person at KoolHippo LLC will answer, usually within two business days.</p>
-    <p><a class="btn" href="mailto:{CONTACT}?subject=Nemukaba%20support">Email Nemukaba support</a></p>
-    <ul class="ticks"><li>Found a security problem? Email <a href="mailto:security@koolhippo.com">security@koolhippo.com</a>. See <a href="/nemukaba/security">how Nemukaba keeps you safe</a>.</li><li>Please never send passwords, access keys or tokens by email.</li></ul>
-    <p class="support-links"><a href="/nemukaba/privacy">Nemukaba Privacy Policy</a><a href="/nemukaba/terms">Nemukaba Terms of Use</a><a href="/nemukaba/refund">Refund Policy</a><a href="/nemukaba/security">Nemukaba Security</a><a href="/contact.html#accessibility">Accessibility</a></p>
+    <p><a class="btn" href="mailto:{CONTACT}?subject=Quellio%20support">Email Quellio support</a></p>
+    <ul class="ticks"><li>Found a security problem? Email <a href="mailto:security@koolhippo.com">security@koolhippo.com</a>. See <a href="/quellio/security">how Quellio keeps you safe</a>.</li><li>Please never send passwords, access keys or tokens by email.</li></ul>
+    <p class="support-links"><a href="/quellio/privacy">Quellio Privacy Policy</a><a href="/quellio/terms">Quellio Terms of Use</a><a href="/quellio/refund">Refund Policy</a><a href="/quellio/security">Quellio Security</a><a href="/contact.html#accessibility">Accessibility</a></p>
   </section>
-  <p class="shot-note">Screens from Nemukaba in development, using its built-in practice data. They may change before release.</p>
-  <p class="note">Nemukaba is made and sold by KoolHippo LLC, Madison, AL. Orders are processed by our reseller Paddle.com, the Merchant of Record. Features may change between versions. Nemukaba is a trademark of KoolHippo LLC. AWS and Amazon Web Services are trademarks of Amazon.com, Inc. or its affiliates. Kubernetes, GitLab, Docker, Linux, Windows, Microsoft Azure, Microsoft Teams, Google Cloud and Slack are trademarks of their respective owners. KoolHippo LLC is not affiliated with, endorsed by or sponsored by these companies.</p>
+  <p class="shot-note">Screens from Quellio in development, using its built-in practice data. They may change before release.</p>
+  <p class="note">Quellio is made and sold by KoolHippo LLC, Madison, AL. Orders are processed by our reseller Paddle.com, the Merchant of Record. Features may change between versions. Quellio is a trademark of KoolHippo LLC. AWS and Amazon Web Services are trademarks of Amazon.com, Inc. or its affiliates. Kubernetes, GitLab, Docker, Linux, Windows, Microsoft Azure, Microsoft Teams, Google Cloud and Slack are trademarks of their respective owners. KoolHippo LLC is not affiliated with, endorsed by or sponsored by these companies.</p>
 </section>""", extra_ld=[ld_app, faq_ld(NEMU_FAQ)], nav_current="cloud-security.html",
-         og="og-nemukaba-v1.jpg", og_alt="Nemukaba by KoolHippo LLC: know why it broke. Cloud incident investigation, in development.")
+         og="og-quellio-v1.jpg", og_alt="Quellio by KoolHippo LLC: know why it broke. Cloud incident investigation, in development.")
     return made
 
 # ---------- Cloud & Security: business tools for AWS cloud and security teams ----------
@@ -829,15 +844,15 @@ def nemukaba_pages():
 # competitors; say "helps meet" and "coming to AWS Marketplace". Other tools stay off the site until their legal review.
 CLOUD_DIR = pathlib.Path(__file__).parent.parent / "docs" / "cloud-security"
 CLOUD_TOOLS = [
-    dict(id="nemukaba", name="Nemukaba", line="Incident investigation for cloud teams",
-         icon='<img src="/img/nemukaba/nemukaba-icon-256.png" srcset="/img/nemukaba/nemukaba-icon-512.png 2x" width="88" height="88" alt="" loading="lazy" decoding="async">',
-         intro="When an alarm fires, Nemukaba gathers the alarms, logs, recent deploys and cloud changes, and suggests in plain English what most likely happened and what to check next, with the evidence behind it.",
+    dict(id="quellio", name="Quellio", line="Incident investigation for cloud teams",
+         icon='<img src="/img/quellio/quellio-icon-256.png" srcset="/img/quellio/quellio-icon-512.png 2x" width="88" height="88" alt="" loading="lazy" decoding="async">',
+         intro="When an alarm fires, Quellio gathers the alarms, logs, recent deploys and cloud changes, and suggests in plain English what most likely happened and what to check next, with the evidence behind it.",
          feats=["Built for AWS: Amazon CloudWatch alarms, AWS CloudTrail and cost data, plus Kubernetes and GitLab",
                 "Security Watch flags risky changes like open ports, new admin rights and logging turned off",
                 "Every suggestion shows its evidence, and a person approves every fix",
                 "Cost tracking, spike alerts and suggested ways to save",
                 "Read-only access by default, with a tamper-evident audit log"],
-         links=[("/nemukaba", "About Nemukaba"), ("/nemukaba/trial", "Start free trial")]),
+         links=[("/quellio", "About Quellio"), ("/quellio/trial", "Start free trial")]),
 ]
 CLOUD_POINTS = [
     ("Runs in your own environment", "Your AWS account, your servers or your own computers. Your data stays in your environment. It is never sent to KoolHippo."),
@@ -851,12 +866,12 @@ def cloud_security_pages():
     import md
     title, body = md.convert((CLOUD_DIR / "cloud-security-trust.md").read_text(encoding="utf-8"))
     page("cloud-security-trust.html", "Cloud & Security Trust",
-         "How KoolHippo cloud and security tools, including Nemukaba, keep your data in your own environment.",
+         "How KoolHippo cloud and security tools, including Quellio, keep your data in your own environment.",
          f"""<section class="wrap narrow legal">
   <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> <span aria-hidden="true">/</span> <a href="/cloud-security">Cloud &amp; Security</a> <span aria-hidden="true">/</span> <span aria-current="page">Trust</span></nav>
   <div class="legal-head"><img src="/img/apps/koolhippo-v3-256.png" width="56" height="56" alt=""><h1>{title}</h1></div>
 {body}
-  <p class="meta">See also: <a href="/cloud-security">Cloud &amp; Security</a> &middot; <a href="/nemukaba/security">Nemukaba security</a> &middot; Questions: <a href="mailto:{CONTACT}">{CONTACT}</a></p>
+  <p class="meta">See also: <a href="/cloud-security">Cloud &amp; Security</a> &middot; <a href="/quellio/security">Quellio security</a> &middot; Questions: <a href="mailto:{CONTACT}">{CONTACT}</a></p>
 </section>""", nav_current="cloud-security.html", canon_path="/cloud-security/trust")
     cards = ""
     for t in CLOUD_TOOLS:
@@ -871,7 +886,7 @@ def cloud_security_pages():
   </section>
 """
     points = "".join(f"<li><strong>{h}.</strong> {t}</li>" for h, t in CLOUD_POINTS)
-    desc = "KoolHippo Cloud & Security: tools for AWS cloud and security teams that run in your own environment. Nemukaba explains AWS alarms, security changes and costs. Your data is never sent to KoolHippo."
+    desc = "KoolHippo Cloud & Security: tools for AWS cloud and security teams that run in your own environment. Quellio explains AWS alarms, security changes and costs. Your data is never sent to KoolHippo."
     page("cloud-security.html", "Cloud & Security for AWS teams", desc, f"""<section class="wrap app-page">
   <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> <span aria-hidden="true">/</span> <span aria-current="page">Cloud &amp; Security</span></nav>
   <header class="app-hero">
@@ -894,19 +909,19 @@ def cloud_security_pages():
     <p class="cta"><a class="btn" href="/cloud-security/trust">How we keep you safe</a><a class="btn ghost" href="mailto:{CONTACT}?subject=Cloud%20%26%20Security%20packet">Ask for the security packet</a></p>
   </section>
   <p class="note">KoolHippo LLC &middot; Madison, AL &middot; <a href="mailto:{CONTACT}">{CONTACT}</a></p>
-  <p class="note">Nemukaba is free for 14 days, then a license is needed; ask us for a quote. Features may change between versions. They help you meet your own security requirements; your organization decides whether they fit its rules. Nemukaba is a trademark of KoolHippo LLC. AWS, Amazon CloudWatch and AWS CloudTrail are trademarks of Amazon.com, Inc. or its affiliates; Kubernetes and GitLab are trademarks of their owners. KoolHippo LLC is not affiliated with or endorsed by these companies.</p>
+  <p class="note">Quellio is free for 14 days, then a license is needed; ask us for a quote. Features may change between versions. They help you meet your own security requirements; your organization decides whether they fit its rules. Quellio is a trademark of KoolHippo LLC. AWS, Amazon CloudWatch and AWS CloudTrail are trademarks of Amazon.com, Inc. or its affiliates; Kubernetes and GitLab are trademarks of their owners. KoolHippo LLC is not affiliated with or endorsed by these companies.</p>
 </section>""", nav_current="cloud-security.html")
 
 
-# ---------- Nemukaba free trial key page (/nemukaba/trial) + owner-only list (/nemukaba/trial/admin) ----------
+# ---------- Quellio free trial key page (/quellio/trial) + owner-only list (/quellio/trial/admin) ----------
 # Owner decisions 2026-12-18: free 14-day trial, one per cloud, key made by the trial-only signing service (a Cloudflare
-# Worker in the nemukaba repo, tools/trial-key-worker). The app stays offline. NOT LIVE until the owner says OK.
+# Worker in the quellio repo, tools/trial-key-worker). The app stays offline. NOT LIVE until the owner says OK.
 # Wording rules: no prices, no certification/compliance claims, AI "suggests", never "data never leaves your AWS
 # account", "Red Hat(R) OpenShift(R)" on first mention and no Red Hat logos, publisher KoolHippo LLC.
 # TRIAL_API is the signing service's address. Change it here only: it feeds the form and both pages' CSP.
-TRIAL_API = "https://nemukaba-trial.koolhippo.workers.dev"
+TRIAL_API = "https://nemukaba-trial.koolhippo.workers.dev"  # service name kept on purpose (already set up under this name)
 TRIAL_STEPS = [
-    ("Install and connect", "Install Nemukaba and connect your cloud: an AWS account, a Microsoft Azure subscription, "
+    ("Install and connect", "Install Quellio and connect your cloud: an AWS account, a Microsoft Azure subscription, "
      "a Google Cloud project, or a Red Hat&reg; OpenShift&reg; or Kubernetes cluster."),
     ("Copy your trial code", "Open <strong>Settings &gt; Plan</strong> and copy the trial code. It is a scrambled form of your "
      "cloud ID. Your account number is not sent."),
@@ -915,19 +930,19 @@ TRIAL_STEPS = [
 ]
 
 
-def nemukaba_trial_pages():
+def quellio_trial_pages():
     steps = "".join(f"<li><h3>{h}</h3><p>{t}</p></li>" for h, t in TRIAL_STEPS)
-    talk = f"mailto:{CONTACT}?subject=Nemukaba%20trial%20question"
-    buy = f"mailto:{CONTACT}?subject=Buy%20a%20Nemukaba%20license"
+    talk = f"mailto:{CONTACT}?subject=Quellio%20trial%20question"
+    buy = f"mailto:{CONTACT}?subject=Buy%20a%20Quellio%20license"
     crumbs = ('<nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> <span aria-hidden="true">/</span> '
-              '<a href="/nemukaba">Nemukaba</a> <span aria-hidden="true">/</span> <span aria-current="page">Free trial</span></nav>')
-    desc = ("Get a free 14-day trial key for Nemukaba, incident investigation software by KoolHippo LLC. "
+              '<a href="/quellio">Quellio</a> <span aria-hidden="true">/</span> <span aria-current="page">Free trial</span></nav>')
+    desc = ("Get a free 14-day trial key for Quellio, incident investigation software by KoolHippo LLC. "
             "One trial per cloud. No payment details needed.")
-    page("nemukaba-trial.html", "Nemukaba free 14-day trial", desc, f"""<section class="trial-hero">
+    page("quellio-trial.html", "Quellio free 14-day trial", desc, f"""<section class="trial-hero">
   <div class="wrap center">
     {crumbs}
-    <img class="nemu-icon" src="/img/nemukaba/nemukaba-icon-256.png" srcset="/img/nemukaba/nemukaba-icon-512.png 2x" width="128" height="128" alt="" fetchpriority="high">
-    <h1>Try Nemukaba free for 14 days.</h1>
+    <img class="nemu-icon" src="/img/quellio/quellio-icon-256.png" srcset="/img/quellio/quellio-icon-512.png 2x" width="128" height="128" alt="" fetchpriority="high">
+    <h1>Try Quellio free for 14 days.</h1>
     <p class="lead">Get your free trial key in about a minute. No payment details, and nothing to cancel.</p>
     <p class="cta"><a class="btn light" href="#get-key">Get my trial key</a><a class="btn ghost" href="#how-h">How it works</a></p>
   </div>
@@ -959,21 +974,21 @@ def nemukaba_trial_pages():
         <div class="field">
           <label for="t-code">Trial code</label>
           <textarea id="t-code" name="code" rows="2" spellcheck="false" autocapitalize="off" autocomplete="off" maxlength="400" required aria-describedby="t-code-help" placeholder="NKT1."></textarea>
-          <p class="help" id="t-code-help">From Nemukaba: <strong>Settings &gt; Plan</strong>. It starts with NKT1.</p>
+          <p class="help" id="t-code-help">From Quellio: <strong>Settings &gt; Plan</strong>. It starts with NKT1.</p>
         </div>
         <div class="field check">
           <input id="t-agree" name="agree" type="checkbox" required>
-          <label for="t-agree">I agree to the <a href="#trial-terms">trial terms</a> and the <a href="/nemukaba/terms">Nemukaba Terms of Use</a>.</label>
+          <label for="t-agree">I agree to the <a href="#trial-terms">trial terms</a> and the <a href="/quellio/terms">Quellio Terms of Use</a>.</label>
         </div>
         <p class="trial-msg" id="trial-msg" role="alert" hidden></p>
         <button class="btn" type="submit" id="trial-submit">Get my free trial key</button>
-        <p class="help">By sending this form you share your work email, company name and trial code with KoolHippo LLC. See the <a href="/nemukaba/privacy">Nemukaba Privacy Policy</a>.</p>
+        <p class="help">By sending this form you share your work email, company name and trial code with KoolHippo LLC. See the <a href="/quellio/privacy">Quellio Privacy Policy</a>.</p>
       </form>
 
       <div class="trial-done" id="trial-done" hidden tabindex="-1">
         <p class="eyebrow">Your trial key</p>
         <h3 id="done-h">You're all set.</h3>
-        <p>Paste this key into <strong>Settings &gt; Plan</strong> in Nemukaba. It works until <strong id="trial-expires"></strong>.</p>
+        <p>Paste this key into <strong>Settings &gt; Plan</strong> in Quellio. It works until <strong id="trial-expires"></strong>.</p>
         <label class="sr" for="trial-key">Trial key</label>
         <textarea id="trial-key" class="trial-key" rows="5" readonly spellcheck="false"></textarea>
         <p class="cta left"><button class="btn" type="button" id="trial-copy">Copy key</button></p>
@@ -994,14 +1009,14 @@ def nemukaba_trial_pages():
           <li>One free trial per cloud: an AWS account, Azure subscription, Google Cloud project or cluster.</li>
           <li>The trial lasts 14 days from the day your key is made. After that, a license is needed.</li>
           <li>We don't ask for payment details, so nothing is ever charged when the trial ends.</li>
-          <li>The <a href="/nemukaba/terms">Nemukaba Terms of Use</a> apply during the trial.</li>
+          <li>The <a href="/quellio/terms">Quellio Terms of Use</a> apply during the trial.</li>
         </ul>
       </section>
       <section class="card" aria-labelledby="private-h">
         <h2 id="private-h">What we see</h2>
         <ul class="ticks">
           <li>The trial code is a scrambled form of your cloud ID. Your account number is not sent.</li>
-          <li>Nemukaba checks the key inside the app. It works offline and never calls KoolHippo.</li>
+          <li>Quellio checks the key inside the app. It works offline and never calls KoolHippo.</li>
           <li>We keep your work email, company name, trial code and the date, so each cloud gets one trial and we can answer you. We never sell them.</li>
         </ul>
       </section>
@@ -1015,14 +1030,14 @@ def nemukaba_trial_pages():
     <p>No trial code yet, or something not working? Email us and a real person at KoolHippo LLC will answer, usually within two business days.</p>
     <p><a class="btn" href="{talk}">Email {CONTACT}</a></p>
     <ul class="ticks"><li>Please never send passwords, access keys or tokens by email. Your trial code is safe to share.</li></ul>
-    <p class="support-links"><a href="/nemukaba">About Nemukaba</a><a href="/nemukaba/privacy">Privacy Policy</a><a href="/nemukaba/terms">Terms of Use</a><a href="/nemukaba/security">Security</a></p>
+    <p class="support-links"><a href="/quellio">About Quellio</a><a href="/quellio/privacy">Privacy Policy</a><a href="/quellio/terms">Terms of Use</a><a href="/quellio/security">Security</a></p>
   </section>
-  <p class="note">Nemukaba is made and published by KoolHippo LLC, Madison, AL. It is in development; features may change. Nemukaba is a trademark of KoolHippo LLC. AWS is a trademark of Amazon.com, Inc. or its affiliates. Microsoft Azure is a trademark of the Microsoft group of companies. Google Cloud is a trademark of Google LLC. Red Hat and OpenShift are trademarks or registered trademarks of Red Hat, Inc. or its subsidiaries in the United States and other countries. Kubernetes is a registered trademark of The Linux Foundation. KoolHippo LLC is not affiliated with, endorsed by or sponsored by these companies.</p>
-</section>""", nav_current="cloud-security.html", canon_path="/nemukaba/trial",
-         og="og-nemukaba-v1.jpg", og_alt="Nemukaba by KoolHippo LLC: free 14-day trial.",
-         script="/js/nemukaba-trial-v1.js", connect=TRIAL_API)
+  <p class="note">Quellio is made and published by KoolHippo LLC, Madison, AL. It is in development; features may change. Quellio is a trademark of KoolHippo LLC. AWS is a trademark of Amazon.com, Inc. or its affiliates. Microsoft Azure is a trademark of the Microsoft group of companies. Google Cloud is a trademark of Google LLC. Red Hat and OpenShift are trademarks or registered trademarks of Red Hat, Inc. or its subsidiaries in the United States and other countries. Kubernetes is a registered trademark of The Linux Foundation. KoolHippo LLC is not affiliated with, endorsed by or sponsored by these companies.</p>
+</section>""", nav_current="cloud-security.html", canon_path="/quellio/trial",
+         og="og-quellio-v1.jpg", og_alt="Quellio by KoolHippo LLC: free 14-day trial.",
+         script="/js/quellio-trial-v1.js", connect=TRIAL_API)
 
-    page("nemukaba-trial-admin.html", "Nemukaba trials (owner only)", "Private list of Nemukaba trial keys given.", f"""<section class="wrap trial-admin">
+    page("quellio-trial-admin.html", "Quellio trials (owner only)", "Private list of Quellio trial keys given.", f"""<section class="wrap trial-admin">
   <h1>Trials given</h1>
   <p class="lead">Owner only. Type the admin token to load the list. The token stays in this tab only and is never saved.</p>
   <form id="admin-form" class="trial-form admin-form card" data-api="{TRIAL_API}" novalidate>
@@ -1040,35 +1055,35 @@ def nemukaba_trial_pages():
       <tbody id="admin-rows"></tbody>
     </table>
   </div>
-</section>""", nav_current="", canon_path="/nemukaba/trial/admin", noindex=True,
-         script="/js/nemukaba-trial-admin-v1.js", connect=TRIAL_API)
-    return ["nemukaba/trial"]
+</section>""", nav_current="", canon_path="/quellio/trial/admin", noindex=True,
+         script="/js/quellio-trial-admin-v1.js", connect=TRIAL_API)
+    return ["quellio/trial"]
 
 
-# ---------- Nemukaba reviews (/nemukaba/reviews) + owner approval list (/nemukaba/reviews/admin) ----------
+# ---------- Quellio reviews (/quellio/reviews) + owner approval list (/quellio/reviews/admin) ----------
 # Owner rules 2026-12-18 (US FTC rule on fake reviews): real reviews only, every review waits for the owner's approval,
 # never hide a review because it is negative, label early testers and any free license or payment, no sample reviews.
 # The reviews service lives in tools/reviews-worker (NOT LIVE until the owner says OK).
-REVIEWS_API = "https://nemukaba-reviews.koolhippo.workers.dev"
+REVIEWS_API = "https://nemukaba-reviews.koolhippo.workers.dev"  # service name kept on purpose
 REVIEW_SIZES = [("1-10", "1 to 10 people"), ("11-50", "11 to 50"), ("51-200", "51 to 200"), ("201-1000", "201 to 1,000"),
                 ("1001-5000", "1,001 to 5,000"), ("5000+", "More than 5,000")]
 
 
-def nemukaba_review_pages():
+def quellio_review_pages():
     crumbs = ('<nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> <span aria-hidden="true">/</span> '
-              '<a href="/nemukaba">Nemukaba</a> <span aria-hidden="true">/</span> <span aria-current="page">Reviews</span></nav>')
+              '<a href="/quellio">Quellio</a> <span aria-hidden="true">/</span> <span aria-current="page">Reviews</span></nav>')
     sizes = "".join(f'<option value="{v}">{l}</option>' for v, l in REVIEW_SIZES)
     stars = "".join(
         f'<input type="radio" id="r-star-{n}" name="rating" value="{n}" required><label for="r-star-{n}" title="{n} star{"s" if n > 1 else ""}">'
         f'<span class="sr">{n} star{"s" if n > 1 else ""}</span><span aria-hidden="true">&#9733;</span></label>' for n in range(5, 0, -1))
     filters = "".join(f'<button type="button" class="chip" data-filter="{n}" aria-pressed="false">{n}&#9733;</button>' for n in range(5, 0, -1))
-    desc = "Honest reviews of Nemukaba from the people who use and test it, good and bad. Every review is from a real user."
-    page("nemukaba-reviews.html", "Nemukaba reviews", desc, f"""<section class="trial-hero">
+    desc = "Honest reviews of Quellio from the people who use and test it, good and bad. Every review is from a real user."
+    page("quellio-reviews.html", "Quellio reviews", desc, f"""<section class="trial-hero">
   <div class="wrap center">
     {crumbs}
-    <h1>What people say about Nemukaba.</h1>
-    <p class="lead">Honest reviews from the people who use and test Nemukaba. We show the low ratings too.</p>
-    <p class="cta"><a class="btn light" href="#write">Write a review</a><a class="btn ghost" href="/nemukaba/trial">Start free trial</a></p>
+    <h1>What people say about Quellio.</h1>
+    <p class="lead">Honest reviews from the people who use and test Quellio. We show the low ratings too.</p>
+    <p class="cta"><a class="btn light" href="#write">Write a review</a><a class="btn ghost" href="/quellio/trial">Start free trial</a></p>
   </div>
 </section>
 
@@ -1077,9 +1092,9 @@ def nemukaba_review_pages():
     <h2 id="list-h" class="sr">Reviews</h2>
     <noscript><p class="trial-msg">Reviews need JavaScript to load. You can still email us at <a href="mailto:{CONTACT}">{CONTACT}</a>.</p></noscript>
     <div class="rev-empty card" id="rev-empty">
-      <h3>Be the first to review Nemukaba.</h3>
-      <p>No reviews yet. Try Nemukaba free for 14 days, then tell everyone what you really think.</p>
-      <p class="cta left"><a class="btn" href="/nemukaba/trial">Start free trial</a><a class="btn ghost" href="#write">Write a review</a></p>
+      <h3>Be the first to review Quellio.</h3>
+      <p>No reviews yet. Try Quellio free for 14 days, then tell everyone what you really think.</p>
+      <p class="cta left"><a class="btn" href="/quellio/trial">Start free trial</a><a class="btn ghost" href="#write">Write a review</a></p>
     </div>
     <div class="rev-summary" id="rev-summary" hidden>
       <div class="rev-score"><span class="rev-avg" id="rev-avg"></span><span class="rev-stars" id="rev-avg-stars" aria-hidden="true"></span><span class="rev-count" id="rev-count"></span></div>
@@ -1128,7 +1143,7 @@ def nemukaba_review_pages():
           <textarea id="r-better" name="better" rows="4" maxlength="1500"></textarea>
         </div>
         <fieldset class="field">
-          <legend>How did you use Nemukaba?</legend>
+          <legend>How did you use Quellio?</legend>
           <div class="radio-list">
             <label><input type="radio" name="relation" value="customer" checked> I'm a customer</label>
             <label><input type="radio" name="relation" value="trial"> I used the free trial</label>
@@ -1156,11 +1171,11 @@ def nemukaba_review_pages():
         </div>
         <div class="field check">
           <input id="r-used" name="used" type="checkbox" required>
-          <label for="r-used">I have actually used Nemukaba, and I agree that this review, my name (or "Anonymous"), role and company size can be shown publicly on koolhippo.com.</label>
+          <label for="r-used">I have actually used Quellio, and I agree that this review, my name (or "Anonymous"), role and company size can be shown publicly on koolhippo.com.</label>
         </div>
         <p class="trial-msg" id="review-msg" role="alert" hidden></p>
         <button class="btn" type="submit" id="review-submit">Send my review</button>
-        <p class="help">See the <a href="/nemukaba/privacy">Nemukaba Privacy Policy</a>.</p>
+        <p class="help">See the <a href="/quellio/privacy">Quellio Privacy Policy</a>.</p>
       </form>
       <div class="trial-done" id="review-done" hidden tabindex="-1">
         <h3>Thank you!</h3>
@@ -1171,7 +1186,7 @@ def nemukaba_review_pages():
       <section class="card" aria-labelledby="rules-h">
         <h2 id="rules-h">How reviews work</h2>
         <ul class="ticks">
-          <li>Only people who have used Nemukaba can write a review.</li>
+          <li>Only people who have used Quellio can write a review.</li>
           <li>We read each review before it goes up. We remove only spam, abuse, private details or fake reviews, never a review because it is negative.</li>
           <li>Early testers and pilot teams are labelled "Early tester". If someone got a free license or was paid, we say so.</li>
           <li>We never write, buy or pay for reviews, and we never use made-up names or sample reviews.</li>
@@ -1183,16 +1198,16 @@ def nemukaba_review_pages():
 </section>
 
 <section class="wrap narrow">
-  <p class="note">Reviews are the opinions of their writers, not of KoolHippo LLC. Nemukaba is made and published by KoolHippo LLC, Madison, AL. Nemukaba suggests likely causes; your team decides. Questions about a review: <a href="mailto:{CONTACT}">{CONTACT}</a>. Nemukaba is a trademark of KoolHippo LLC.</p>
-</section>""", nav_current="cloud-security.html", canon_path="/nemukaba/reviews",
-         og="og-nemukaba-v1.jpg", og_alt="Nemukaba reviews by real users.",
-         script="/js/nemukaba-reviews-v1.js", connect=REVIEWS_API)
+  <p class="note">Reviews are the opinions of their writers, not of KoolHippo LLC. Quellio is made and published by KoolHippo LLC, Madison, AL. Quellio suggests likely causes; your team decides. Questions about a review: <a href="mailto:{CONTACT}">{CONTACT}</a>. Quellio is a trademark of KoolHippo LLC.</p>
+</section>""", nav_current="cloud-security.html", canon_path="/quellio/reviews",
+         og="og-quellio-v1.jpg", og_alt="Quellio reviews by real users.",
+         script="/js/quellio-reviews-v1.js", connect=REVIEWS_API)
 
     reasons = "".join(f'<option value="{v}">{l}</option>' for v, l in [
         ("spam", "Spam"), ("abuse", "Abuse or hate"), ("private_data", "Private data (keys, names, account numbers)"),
         ("not_a_real_user", "Not a real user / fake"), ("undisclosed_staff_or_family", "Staff or family, not disclosed"),
         ("duplicate", "Duplicate")])
-    page("nemukaba-reviews-admin.html", "Nemukaba reviews (owner only)", "Private approval list for Nemukaba reviews.", f"""<section class="wrap trial-admin">
+    page("quellio-reviews-admin.html", "Quellio reviews (owner only)", "Private approval list for Quellio reviews.", f"""<section class="wrap trial-admin">
   <h1>Reviews to approve</h1>
   <p class="lead">Owner only. Type the admin token to load the list. The token stays in this tab only and is never saved.</p>
   <p class="rev-rule"><strong>Rule:</strong> approve every real review, good or bad. Hide only spam, abuse, private data, fake or undisclosed staff/family reviews. Never hide a review because it is negative (US FTC rule).</p>
@@ -1207,9 +1222,9 @@ def nemukaba_review_pages():
   <template id="reason-options">{reasons}</template>
   <p class="admin-count" id="radmin-count" hidden></p>
   <ol class="rev-items admin-items" id="radmin-items"></ol>
-</section>""", nav_current="", canon_path="/nemukaba/reviews/admin", noindex=True,
-         script="/js/nemukaba-reviews-admin-v1.js", connect=REVIEWS_API)
-    return ["nemukaba/reviews"]
+</section>""", nav_current="", canon_path="/quellio/reviews/admin", noindex=True,
+         script="/js/quellio-reviews-admin-v1.js", connect=REVIEWS_API)
+    return ["quellio/reviews"]
 
 
 def build():
@@ -1221,19 +1236,20 @@ def build():
     k = APP
 
     page("index.html", "Home",
-         "KoolHippo LLC is an independent Alabama software studio making cute, simple apps for your PC and phone: Kurotone, Kiramote, Pochipad, Mochikaba, Tsumikaba, Otonikki, Kirikaba, Kohikaba, Okikaba, Zenikaba and Mizukaba.",
+         "KoolHippo LLC is an independent Alabama software studio making cute, simple apps for your PC and phone: Kurotone, Kiramote, Pochipad, Hipplo, Stackzo, Bopzo, Splizo, Kofio, Risey, Centzo and Glugly.",
          f"""<section class="hero">
   <div class="wrap center">
     <div class="hero-art" aria-hidden="true">{HERO_ART}</div>
     <h1>Small apps.<br><span class="grad">Big smiles.</span></h1>
     <p class="lead">KoolHippo LLC makes cute, simple apps for your PC and your phone.</p>
     <p class="cta"><a class="btn" href="#lineup">Meet the apps</a><a class="btn ghost" href="/about.html">About us</a></p>
+    <p class="hero-news"><a href="{APP['kurotone']['demo']}"><span class="news-tag">New</span> Try the free Kurotone test demo for Windows</a></p>
     <nav aria-label="Our apps"><ul class="icon-row">{icon_row}</ul></nav>
     <p class="icon-row-note">{len(APPS)} apps on the way. All in development.</p>
   </div>
   <figure class="showcase"><img src="/img/showcase-v1-1320.png" srcset="/img/showcase-v1-1320.png 1320w, /img/showcase-v1.png 2640w"
     sizes="(min-width:100em) 60vw, (min-width:75em) 72rem, 100vw" width="1320" height="720" decoding="async"
-    alt="A peek at KoolHippo apps in development: Okikaba's alarm screen, Kurotone manga styles, the Mochikaba hippo, the Kiramote emote editor, and Zenikaba and Mizukaba on phones">
+    alt="A peek at KoolHippo apps in development: Risey's alarm screen, Kurotone manga styles, the Hipplo hippo, the Kiramote emote editor, and Centzo and Glugly on phones">
     <figcaption>Real screens from our apps in development.</figcaption></figure>
 </section>
 
@@ -1257,8 +1273,8 @@ def build():
       <p class="eyebrow">Planned for Steam and Android</p>
       <h2 class="tile-title">Kurotone</h2>
       <p class="tile-sub">{k['kurotone']['line']}</p>
-      <p class="links"><a href="/kurotone.html">Learn more<span class="sr"> about Kurotone</span></a><span class="soon-tag">Coming soon</span></p>
-      <p class="caption">16 one-click styles planned, from clean anime lines to screentone and speed lines.</p>
+      <p class="links"><a href="/kurotone.html">Learn more<span class="sr"> about Kurotone</span></a><a href="{APP['kurotone']['demo']}">Try the free test demo<span class="sr"> of Kurotone</span></a><span class="soon-tag">Coming soon</span></p>
+      <p class="caption">16 one-click styles planned, from clean anime lines to screentone and speed lines. The free test demo for Windows is an early build: bugs are possible, and Windows may show a warning because it is not code-signed yet.</p>
     </div>
     <figure class="shot shot-styles"><img src="/img/kurotone-styles.jpg" width="956" height="672" loading="lazy" decoding="async"
       alt="Four Kurotone styles applied to the same still life: screentone, cel shading, focus lines and clean anime lines"></figure>
@@ -1318,10 +1334,10 @@ def build():
     <h2 class="tile-title small" id="next-h">Cozy, musical, quick and blocky.</h2>
     <p class="tile-sub">Four more apps in the works for your desktop.</p>
     <div class="next-grid four">
-{next_card(k['mochikaba'], 'mint')}
-{next_card(k['tsumikaba'], 'sky')}
-{next_card(k['otonikki'], 'peach')}
-{next_card(k['kirikaba'], 'night')}
+{next_card(k['hipplo'], 'mint')}
+{next_card(k['stackzo'], 'sky')}
+{next_card(k['bopzo'], 'peach')}
+{next_card(k['splizo'], 'night')}
     </div>
   </div>
 </section>
@@ -1332,10 +1348,10 @@ def build():
     <h2 class="tile-title small" id="phone-h">Little helpers for every day.</h2>
     <p class="tile-sub">Four free Android apps on the way to Google Play. Your data stays on your phone.</p>
     <div class="next-grid four">
-{next_card(k['kohikaba'], 'latte')}
-{next_card(k['okikaba'], 'peach')}
-{next_card(k['zenikaba'], 'mint')}
-{next_card(k['mizukaba'], 'sky')}
+{next_card(k['kofio'], 'latte')}
+{next_card(k['risey'], 'peach')}
+{next_card(k['centzo'], 'mint')}
+{next_card(k['glugly'], 'sky')}
     </div>
   </div>
 </section>
@@ -1380,7 +1396,7 @@ def build():
     <li><strong>PC apps on Steam</strong> for creative people: drawing, emotes, music, video editing and a cozy desktop pet. See <a href="/apps.html">Apps</a>.</li>
     <li><strong>Free Android apps on Google Play</strong> for everyday life: a coffee finder, an alarm clock, an expense tracker and a water reminder.</li>
     <li><strong>Games on Roblox</strong>, made with the same cute, friendly style.</li>
-    <li><strong>Nemukaba</strong>, a cloud operations helper for businesses that explains AWS alarms. It is coming to AWS Marketplace, with Microsoft Azure and Google Cloud support planned. See <a href="/nemukaba">Nemukaba</a>.</li>
+    <li><strong>Quellio</strong>, a cloud operations helper for businesses that explains AWS alarms. It is coming to AWS Marketplace, with Microsoft Azure and Google Cloud support planned. See <a href="/quellio">Quellio</a>.</li>
   </ul>
   <h2>How we work</h2>
   <ul class="ticks">
@@ -1414,24 +1430,24 @@ def build():
       {tags(a)}
       <p>{a['short']}</p>
       <ul class="ticks">{feats}</ul>
-      <p><a class="more-link" href="/{a['id']}.html">More about {a['name']}<span aria-hidden="true"> &#8250;</span></a></p>
+      <p><a class="more-link" href="/{a['id']}.html">More about {a['name']}<span aria-hidden="true"> &#8250;</span></a>{f' <a class="more-link" href="' + a['demo'] + '">Try the free test demo<span class="sr"> of ' + a['name'] + '</span><span aria-hidden="true"> &#8250;</span></a>' if a.get('demo') else ''}</p>
     </div>
   </article>""")
     jump = "".join(f'<li><a href="#{a["id"]}">{icon(a["id"], 32)}{a["name"]}</a></li>' for a in APPS)
     nl = "\n"
     page("apps.html", "Apps",
-         "Apps in development at KoolHippo LLC: Kurotone, Kiramote, Pochipad, Mochikaba, Tsumikaba, Otonikki and Kirikaba for Steam, and Kohikaba, Okikaba, Zenikaba and Mizukaba for Android on Google Play.",
+         "Apps in development at KoolHippo LLC: Kurotone, Kiramote, Pochipad, Hipplo, Stackzo, Bopzo and Splizo for Steam, and Kofio, Risey, Centzo and Glugly for Android on Google Play.",
          f"""<section class="wrap apps-page">
   <h1>Our apps</h1>
   <p class="lead">All of our apps are in development and not available yet. Store links will appear here when each one launches.</p>
   <nav aria-label="Jump to an app"><ul class="jump">{jump}</ul></nav>
 {nl.join(details)}
-  <p class="note">Names, features and platforms may change before release. We have not announced prices or release dates. Where an app uses AI, such as Kirikaba's optional assistant or AI-assisted translations, we will say so on its store page, as Steam requires. Tsumikaba is not an official Minecraft product and is not approved by or associated with Mojang or Microsoft; Minecraft is a trademark of Mojang Synergies AB. Other product names belong to their owners.</p>
+  <p class="note">Names, features and platforms may change before release. We have not announced prices or release dates. Where an app uses AI, such as Splizo's optional assistant or AI-assisted translations, we will say so on its store page, as Steam requires. Stackzo is not an official Minecraft product and is not approved by or associated with Mojang or Microsoft; Minecraft is a trademark of Mojang Synergies AB. Other product names belong to their owners.</p>
 </section>""", extra_ld=software_ld())
     app_pages()
     open_source_page()
     legal_made = legal_pages()
-    nemu_made = nemukaba_pages() + nemukaba_trial_pages() + nemukaba_review_pages()
+    nemu_made = quellio_pages() + quellio_trial_pages() + quellio_review_pages()
     cloud_security_pages()
 
     SUPPORT_ROWS = "".join(
@@ -1486,7 +1502,7 @@ def build():
   logs (such as IP address, browser type and the pages requested) to keep the site running and secure.</p>
   <p><strong>Our apps.</strong> Our apps are designed to work on your device. Files you open or create stay on your
   device unless you choose to share or export them. We do not sell personal data. Our PC apps do not include advertising.</p>
-  <p><strong>Free Android apps and ads.</strong> Our free Android apps (Kohikaba, Okikaba, Zenikaba and Mizukaba) show ads from Google AdMob.
+  <p><strong>Free Android apps and ads.</strong> Our free Android apps (Kofio, Risey, Centzo and Glugly) show ads from Google AdMob.
   Google's ad software in those apps may collect your device's advertising ID, IP address (which can suggest an approximate location),
   device and app information, and how you interact with ads, to show and measure ads and prevent fraud. Where the law requires, the app asks for
   your consent first, and you can change your choice any time in the app's privacy choices. What you type or save in these apps, such as alarms,
@@ -1538,7 +1554,7 @@ def build():
   processed in the United States.</p>
 
   <h2>9. AI features</h2>
-  <p>Some of our apps may offer optional AI features, such as Kirikaba's editing assistant. These features are off unless you
+  <p>Some of our apps may offer optional AI features, such as Splizo's editing assistant. These features are off unless you
   turn them on. When you use one, the content you choose to send goes to the AI provider you set up, under that provider's terms
   and privacy policy. The app shows clearly when AI is turned on. Everything else in the app works with AI turned off.</p>
 
@@ -1611,7 +1627,7 @@ def build():
 
     (OUT / "favicon.svg").write_bytes(BRAND_SVG.read_bytes())
     
-    apps_txt = "\n".join(f"- [{a['name']}]({SITE}/{a['id']}): {a['short']} Status: {a['status']}. Planned for {', '.join(a['plats'])}." for a in APPS)
+    apps_txt = "\n".join(f"- [{a['name']}]({SITE}/{a['id']}): {a['short']} Status: {a['status']}. Planned for {', '.join(a['plats'])}.{' Free test demo for Windows: ' + a['demo'] if a.get('demo') else ''}" for a in APPS)
     (OUT / "llms.txt").write_text(f"""# KoolHippo LLC
 
 > KoolHippo LLC is a small, independent software company in Alabama, United States, founded by Wesly Goris. It makes cute, simple apps for PC (Steam) and Android phones (Google Play). All apps are in development and not available yet.
@@ -1646,7 +1662,7 @@ def build():
     (OUT / "robots.txt").write_text("User-agent: *\nAllow: /\nSitemap: https://koolhippo.com/sitemap.xml\n")
     urls = "".join(f"<url><loc>{clean_url(f)}</loc><lastmod>2026-12-12</lastmod></url>" for f in [n for n, _ in NAV] + [a["id"] + ".html" for a in APPS]) + "".join(
         f"<url><loc>{SITE}/{m}</loc><lastmod>2026-12-12</lastmod></url>" for m in legal_made) + "".join(
-        f"<url><loc>{SITE}/{m}</loc><lastmod>2026-12-15</lastmod></url>" for m in ["nemukaba"] + nemu_made)
+        f"<url><loc>{SITE}/{m}</loc><lastmod>2026-12-15</lastmod></url>" for m in ["quellio"] + nemu_made)
     (OUT / "sitemap.xml").write_text(f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{urls}</urlset>\n')
 
 

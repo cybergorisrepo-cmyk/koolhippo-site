@@ -412,6 +412,7 @@ main section.wrap{padding-top:3rem;padding-bottom:3rem}
 .oss-list{display:grid;gap:5rem;padding-top:3rem;padding-bottom:5.5rem}
 .oss-project{display:grid;gap:2.25rem;align-items:center}
 .oss-text h2{margin:.9rem 0 .2rem;font-size:clamp(2rem,4vw,3rem);letter-spacing:-.035em}
+.oss-text h2 .jp{font-size:1rem;font-weight:500;letter-spacing:0;margin-left:.35rem}
 .oss-text .tagline{font-size:clamp(1.15rem,2vw,1.4rem);font-weight:600;margin:0 0 .4rem}
 .oss-text>p:not(.tagline):not(.tags):not(.cta){color:var(--muted)}
 .oss-icon{display:block;border-radius:22%;box-shadow:0 .5rem 1.4rem rgba(29,27,46,.14)}
@@ -454,7 +455,7 @@ main section.wrap{padding-top:3rem;padding-bottom:3rem}
 .oss-more figcaption{color:var(--muted);font-size:.9rem;font-weight:600;margin-top:.6rem}
 @media (hover:none){.oss-more a:hover{transform:none}}
 
-/* ---------- Nemukaba product page (business): calm, product-first, lots of space ---------- */
+/* ---------- Quellio product page (business): calm, product-first, lots of space ---------- */
 .nemu-hero{background:radial-gradient(70rem 34rem at 50% 0%,#2c2f6e 0%,#181a3d 55%,#0f0e17 100%);color:#f5f4fa;padding:2rem 0 0;overflow:hidden}
 .nemu-hero .crumbs{text-align:left;margin:0 0 2.5rem}
 .nemu-hero .crumbs,.nemu-hero .crumbs a{color:#aaa6be}
@@ -494,18 +495,18 @@ main section.wrap{padding-top:3rem;padding-bottom:3rem}
 .nemu-split .shot{width:100%}
 .nemu-split .tile-sub{font-size:clamp(1.1rem,1.8vw,1.35rem)}
 @media (min-width:64em){.nemu-split{grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:3.5rem}.nemu-split.flip{grid-template-columns:minmax(0,7fr) minmax(0,5fr)}}
-/* Nemukaba: line the side-by-side sections up with the rest of the page */
+/* Quellio: line the side-by-side sections up with the rest of the page */
 .wrap.wide.nemu-split{--wrap:80rem}
 /* big monitors and TVs: screenshots grow with the text (up to 1.5x their size) */
 @media (min-width:100em){.nemu-hero .shot{max-width:min(100%,80rem,1920px)}}
-/* phones: Nemukaba close-ups sit inside the margins as rounded cards */
+/* phones: Quellio close-ups sit inside the margins as rounded cards */
 @media (max-width:40em){
   .nemu-hero .shot,.nemu-split .shot{margin-left:0;margin-right:0}
   .nemu-hero .shot img,.nemu-split .shot img{border-radius:1rem;border:1px solid rgba(29,27,46,.08);box-shadow:0 1rem 2.5rem rgba(29,27,46,.16)!important}
   .tile.dark .nemu-split .shot img,.nemu-hero .shot img{border-color:rgba(255,255,255,.12);box-shadow:0 1rem 2.5rem rgba(0,0,0,.45)!important}
 }
 
-/* ---------- Nemukaba free trial key page + owner list ---------- */
+/* ---------- Quellio free trial key page + owner list ---------- */
 [hidden]{display:none!important}
 .trial-hero{background:radial-gradient(70rem 30rem at 50% 0%,#2c2f6e 0%,#181a3d 55%,#0f0e17 100%);color:#f5f4fa;padding:2rem 0 4.5rem}
 .trial-hero .crumbs{text-align:left;margin:0 0 2rem}
@@ -551,7 +552,7 @@ button.btn:focus-visible,.trial-form input:focus-visible{outline:3px solid var(-
 @media (max-width:40em){.trial-hero{padding-bottom:3rem}.trial-form button.btn{white-space:normal}}
 @media (forced-colors:active){.trial-msg.is-error,.trial-form input,.trial-form textarea{border:1px solid CanvasText}}
 
-/* ---------- Nemukaba reviews ---------- */
+/* ---------- Quellio reviews ---------- */
 .trial-form select{display:block;width:100%;font:inherit;font-size:1rem;color:var(--ink);background:#fff;border:1.5px solid #d6d1ec;border-radius:.8rem;padding:.75rem .9rem}
 .trial-form select:focus{outline:none;border-color:var(--purple);box-shadow:0 0 0 .2rem rgba(91,75,214,.2)}
 .trial-form fieldset{border:0;padding:0;min-width:0}
@@ -600,3 +601,15 @@ button.btn:focus-visible,.trial-form input:focus-visible{outline:3px solid var(-
 .rev-actions select{font:inherit;padding:.6rem .8rem;border-radius:.8rem;border:1.5px solid #d6d1ec;max-width:100%}
 .admin-items .status-pending{border-color:#c9bfff;box-shadow:0 0 0 2px #ece9ff}
 @media (forced-colors:active){.star-input input:checked~label{color:Highlight}.bar-fill{background:CanvasText}}
+/* free test demo box on an app page (Kurotone on itch.io) */
+.demo-box{margin:1.5rem 0 0;padding:1.1rem 1.25rem;border:1px solid var(--line);border-radius:1.1rem;background:var(--soft);max-width:44rem}
+.demo-box p{margin:0 0 .8rem}
+.demo-box .cta{margin:0}
+.app-detail .more-link+.more-link{margin-left:1.25rem}
+.demo-box .cta{text-align:left}
+.app-detail .more-link{display:inline-block}
+/* home: small "New" link under the hero buttons (Kurotone test demo) */
+.hero-news{margin:1.1rem 0 0}
+.hero-news a{display:inline-flex;align-items:center;gap:.55rem;padding:.4rem 1rem .4rem .45rem;border:1px solid var(--line);border-radius:999px;background:#fff;color:var(--ink);font-weight:600;font-size:.95rem;text-decoration:none;max-width:100%}
+.hero-news a:hover{border-color:#cfc8f3}
+.news-tag{background:var(--ink);color:#fff;border-radius:999px;padding:.15rem .6rem;font-size:.75rem;font-weight:700;letter-spacing:.04em;flex:none}
