@@ -58,23 +58,28 @@ ORG = {"@type": "Organization", "@id": SITE + "/#org", "name": "KoolHippo LLC",
        "description": "Independent Alabama software company making cute, simple apps for artists, creators and players."}
 
 
-def page(fname, title, desc, body, extra_ld=None, nav_current=None, canon_path=None, og=None, og_alt=None):
-    """og: share-card file name under /img/og/ (1200x630), shown when the page is linked on social media."""
+def page(fname, title, desc, body, extra_ld=None, nav_current=None, canon_path=None, og=None, og_alt=None,
+         script=None, connect=None, noindex=False):
+    """og: share-card file name under /img/og/ (1200x630), shown when the page is linked on social media.
+    script: one same-site script file (e.g. /js/x-v1.js). Only pages that pass one may run scripts; every other
+    page keeps a CSP that blocks all scripts. connect: the one outside address that script may call."""
     nav_current = nav_current or fname
     url = SITE + canon_path if canon_path else clean_url(fname)
     # Menu links are hidden on small screens by class, never by href: Netlify rewrites /about.html to /about live.
     links = "".join(
         f'<a class="nav-{f[:-5]}" href="/{"" if f == "index.html" else f}"{" aria-current=\"page\"" if f == nav_current else ""}>{n}</a>'
         for f, n in NAV)
-    NOINDEX = '\n<meta name="robots" content="noindex">' if fname == "404.html" else ""
+    NOINDEX = '\n<meta name="robots" content="noindex">' if fname == "404.html" or noindex else ""
+    js_csp = (" script-src 'self';" + (f" connect-src {connect};" if connect else "")) if script else ""
+    js_tag = f'\n<script src="{script}" defer></script>' if script else ""
     full_title = "KoolHippo LLC | Cute, simple apps from Alabama" if fname == "index.html" else f"{title} | KoolHippo LLC"
-    canon = "" if fname == "404.html" else f'\n<link rel="canonical" href="{url}">'
+    canon = "" if fname == "404.html" or noindex else f'\n<link rel="canonical" href="{url}">'
     graph = [ORG]
     if fname == "index.html":
         graph.append({"@type": "WebSite", "@id": SITE + "/#site", "url": SITE + "/", "name": "KoolHippo",
                       "publisher": {"@id": SITE + "/#org"}, "inLanguage": "en-US"})
     graph += extra_ld or []
-    jsonld = "" if fname == "404.html" else ld({"@context": "https://schema.org", "@graph": graph})
+    jsonld = "" if fname == "404.html" or noindex else ld({"@context": "https://schema.org", "@graph": graph})
     foot_apps = "".join(f'<a href="/{a["id"]}.html">{a["name"]}</a>' for a in APPS)
     TM_NAMES = ", ".join([a["name"] for a in APPS] + ["Kodzy", "Idzy"])
     html = f"""<!DOCTYPE html>
@@ -82,7 +87,7 @@ def page(fname, title, desc, body, extra_ld=None, nav_current=None, canon_path=N
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self' data:; font-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';{js_csp} style-src 'self'; img-src 'self' data:; font-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>{full_title}</title>
 <meta name="description" content="{desc}">{canon}
@@ -90,7 +95,7 @@ def page(fname, title, desc, body, extra_ld=None, nav_current=None, canon_path=N
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta name="theme-color" content="#ffffff">{NOINDEX}
 <link rel="preload" href="/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/style.css?v={CSS_VER}">
+<link rel="stylesheet" href="/style.css?v={CSS_VER}">{js_tag}
 <meta property="og:site_name" content="KoolHippo LLC">
 <meta property="og:title" content="{full_title}">
 <meta property="og:description" content="{desc}">
@@ -120,7 +125,7 @@ def page(fname, title, desc, body, extra_ld=None, nav_current=None, canon_path=N
     <div class="foot-cols">
       <div><h2 class="foot-h">Apps</h2><div class="foot-apps">{foot_apps}</div></div>
       <div><h2 class="foot-h">Company</h2><a href="/about.html">About KoolHippo</a><a href="/open-source.html">Open source</a><a href="/contact.html">Contact &amp; support</a><a href="/contact.html#accessibility">Accessibility</a></div>
-      <div><h2 class="foot-h">For business</h2><a href="/cloud-security">Cloud &amp; Security</a></div>
+      <div><h2 class="foot-h">For business</h2><a href="/cloud-security">Cloud &amp; Security</a><a href="/quellio">Quellio</a><a href="/quellio/trial">Quellio free trial</a><a href="/quellio/refund">Quellio refunds</a></div>
       <div><h2 class="foot-h">Legal</h2><a href="/privacy.html">Privacy Policy</a><a href="/terms.html">Terms of Use</a></div>
       <div class="foot-follow"><h2 class="foot-h">Follow us</h2><div class="foot-social"><a href="https://www.youtube.com/@koolhippo" rel="me noopener">YouTube</a><a href="https://www.instagram.com/koolhippo.studio/" rel="me noopener">Instagram</a><a href="https://www.facebook.com/profile.php?id=61597189094221" rel="me noopener">Facebook</a><a href="https://x.com/koolhippostudio" rel="me noopener">X</a><a href="https://www.tiktok.com/@koolhippo.studio" rel="me noopener">TikTok</a><a href="https://www.threads.com/@koolhippo.studio" rel="me noopener">Threads</a><a href="{DISCORD}" rel="me noopener">Discord</a></div></div>
     </div>
@@ -676,8 +681,8 @@ NEMU_SHOTS = [
 NEMU_PHONE_CROPS = {"incident": (604, 472), "not-sure": (604, 258), "security": (612, 542), "costs": (514, 350)}
 NEMU_FAQ = [
     ("What is Quellio?", "Quellio is incident investigation software for DevOps, SRE and platform teams. When a cloud alarm fires, it brings together the related deploys, cloud changes, logs, security warnings and cost data, and suggests the most likely causes with the evidence behind each one."),
-    ("Is Quellio available now?", "Not yet. Quellio is in development and not on sale. We are inviting a small number of U.S. teams to try it early. Email us if your team would like to be one of them."),
-    ("How much will it cost?", "Pricing will be announced at launch."),
+    ("Can I try Quellio?", "Yes. Quellio is free for 14 days, then a license is needed. Your data is never deleted. Install it, connect your cloud and get your free trial key at koolhippo.com/quellio/trial. One free trial per cloud, and no payment details needed."),
+    ("How much does it cost?", "It depends on your team and the clouds you connect, so we give each team a quote. Email us or use the Get a quote button. Orders are invoiced through our reseller Paddle.com, and every purchase can be refunded within 30 days."),
     ("Where does Quellio run?", "In your own environment: your own cloud account, your own server with Docker or Kubernetes, or a Linux or Windows PC. Your data stays in your environment. It is never sent to KoolHippo. Alerts go only where you send them."),
     ("What does it work with?", "AWS first, including Amazon CloudWatch alarms and AWS CloudTrail. It also works with Kubernetes, GitLab, and alerts from tools such as Prometheus Alertmanager and Grafana. Microsoft Azure and Google Cloud support is in preview."),
     ("Does it replace our monitoring tools?", "No. Quellio works alongside the monitoring you already have. It helps your team investigate the alarms those tools raise."),
@@ -690,7 +695,7 @@ NEMU_FAQ = [
 def quellio_pages():
     import md
     made = []
-    kinds = (("privacy", "Privacy Policy"), ("terms", "Terms of Use"), ("security", "Security"))
+    kinds = (("privacy", "Privacy Policy"), ("terms", "Terms of Use"), ("refund", "Refund Policy"), ("security", "Security"))
     for kind, label in kinds:
         title, body = md.convert((NEMU_DIR / f"quellio-{kind}.md").read_text(encoding="utf-8"))
         page(f"quellio-{kind}.html", f"Quellio {label}", f"{"How Quellio keeps your AWS account and data safe" if kind == "security" else label + " for Quellio"}, incident investigation software by KoolHippo LLC.",
@@ -712,7 +717,8 @@ def quellio_pages():
     highlights = "".join(f'<li><h3>{h}</h3><p>{t}</p></li>' for h, t in NEMU_HIGHLIGHTS)
     trust = "".join(f'<li><h3>{h}</h3><p>{t}</p></li>' for h, t in NEMU_TRUST)
     steps = "".join(f'<li><h3>{h}</h3><p>{t}</p></li>' for h, t in NEMU_STEPS)
-    pilot = f"mailto:{CONTACT}?subject=Quellio%20early%20access"
+    trial = "/quellio/trial"
+    quote = f"mailto:{CONTACT}?subject=Quellio%20quote&body=Company%3A%0ATeam%20size%3A%0AClouds%20to%20connect%20(AWS%2C%20Azure%2C%20Google%20Cloud%2C%20OpenShift%2FKubernetes)%3A%0A"
     desc = ("Quellio by KoolHippo LLC helps engineers investigate cloud incidents from one place. It suggests likely causes "
             "with the evidence behind them. Runs in your own environment. In development.")
     ld_app = {"@type": "SoftwareApplication", "name": "Quellio", "applicationCategory": "DeveloperApplication",
@@ -725,8 +731,8 @@ def quellio_pages():
     <h1>Quellio</h1>
     <p class="nemu-headline">Know why it broke.</p>
     <p class="lead">{NEMU_PITCH}</p>
-    <p class="cta"><a class="btn light" href="{pilot}">Request early access</a><a class="btn ghost" href="#how">See how it works</a></p>
-    <p class="nemu-status">In development. Not on sale yet.</p>
+    <p class="cta"><a class="btn light" href="{trial}">Start free trial</a><a class="btn ghost" href="{quote}">Get a quote</a></p>
+    <p class="nemu-status">Free for 14 days, then a license is needed. Your data is never deleted.</p>
     {shot(*NEMU_SHOTS[0], lazy=False)}
   </div>
 </section>
@@ -809,9 +815,10 @@ def quellio_pages():
 <section class="nemu-cta" aria-labelledby="cta-h">
   <div class="wrap center">
     {icon_img.replace(' fetchpriority="high"', ' loading="lazy"')}
-    <h2 id="cta-h">Be one of the first teams.</h2>
-    <p class="lead">We are inviting a small number of U.S. DevOps, SRE and platform teams to try Quellio early and tell us what works.</p>
-    <p class="cta"><a class="btn light" href="{pilot}">Request early access</a></p>
+    <h2 id="cta-h">Try it on your own cloud.</h2>
+    <p class="lead">Free for 14 days, then a license is needed. Your data is never deleted. No payment details to start.</p>
+    <p class="cta"><a class="btn light" href="{trial}">Start free trial</a><a class="btn ghost" href="{quote}">Get a quote</a></p>
+    <p class="nemu-links links"><a href="/quellio/reviews">Read reviews</a></p>
   </div>
 </section>
 
@@ -822,10 +829,10 @@ def quellio_pages():
     <p>Questions, or something not working? Email us and a real person at KoolHippo LLC will answer, usually within two business days.</p>
     <p><a class="btn" href="mailto:{CONTACT}?subject=Quellio%20support">Email Quellio support</a></p>
     <ul class="ticks"><li>Found a security problem? Email <a href="mailto:security@koolhippo.com">security@koolhippo.com</a>. See <a href="/quellio/security">how Quellio keeps you safe</a>.</li><li>Please never send passwords, access keys or tokens by email.</li></ul>
-    <p class="support-links"><a href="/quellio/privacy">Quellio Privacy Policy</a><a href="/quellio/terms">Quellio Terms of Use</a><a href="/quellio/security">Quellio Security</a><a href="/contact.html#accessibility">Accessibility</a></p>
+    <p class="support-links"><a href="/quellio/privacy">Quellio Privacy Policy</a><a href="/quellio/terms">Quellio Terms of Use</a><a href="/quellio/refund">Refund Policy</a><a href="/quellio/security">Quellio Security</a><a href="/contact.html#accessibility">Accessibility</a></p>
   </section>
   <p class="shot-note">Screens from Quellio in development, using its built-in practice data. They may change before release.</p>
-  <p class="note">Quellio is made by KoolHippo LLC, Madison, AL. It is in development and not on sale yet. Features may change before release. Quellio is a trademark of KoolHippo LLC. AWS and Amazon Web Services are trademarks of Amazon.com, Inc. or its affiliates. Kubernetes, GitLab, Docker, Linux, Windows, Microsoft Azure, Microsoft Teams, Google Cloud and Slack are trademarks of their respective owners. KoolHippo LLC is not affiliated with, endorsed by or sponsored by these companies.</p>
+  <p class="note">Quellio is made and sold by KoolHippo LLC, Madison, AL. Orders are processed by our reseller Paddle.com, the Merchant of Record. Features may change between versions. Quellio is a trademark of KoolHippo LLC. AWS and Amazon Web Services are trademarks of Amazon.com, Inc. or its affiliates. Kubernetes, GitLab, Docker, Linux, Windows, Microsoft Azure, Microsoft Teams, Google Cloud and Slack are trademarks of their respective owners. KoolHippo LLC is not affiliated with, endorsed by or sponsored by these companies.</p>
 </section>""", extra_ld=[ld_app, faq_ld(NEMU_FAQ)], nav_current="cloud-security.html",
          og="og-quellio-v1.jpg", og_alt="Quellio by KoolHippo LLC: know why it broke. Cloud incident investigation, in development.")
     return made
@@ -845,7 +852,7 @@ CLOUD_TOOLS = [
                 "Every suggestion shows its evidence, and a person approves every fix",
                 "Cost tracking, spike alerts and suggested ways to save",
                 "Read-only access by default, with a tamper-evident audit log"],
-         links=[("/quellio", "About Quellio"), ("/quellio/security", "Quellio security")]),
+         links=[("/quellio", "About Quellio"), ("/quellio/trial", "Start free trial")]),
 ]
 CLOUD_POINTS = [
     ("Runs in your own environment", "Your AWS account, your servers or your own computers. Your data stays in your environment. It is never sent to KoolHippo."),
@@ -872,7 +879,7 @@ def cloud_security_pages():
         links = "".join(f'<a class="btn{" ghost" if i else ""}" href="{u}">{l}</a>' for i, (u, l) in enumerate(t["links"]))
         cards += f"""  <section class="card" id="{t['id']}" aria-labelledby="{t['id']}-h">
     <div class="app-hero">{t['icon']}<div><h2 id="{t['id']}-h">{t['name']}</h2><p class="tagline">{t['line']}</p>
-      <p class="tags"><span class="pill soon">Coming soon</span><span class="pill">In development</span></p></div></div>
+      <p class="tags"><span class="pill soon">Free 14-day trial</span><span class="pill">Get a quote</span></p></div></div>
     <p>{t['intro']}</p>
     <ul class="ticks">{feats}</ul>
     <p class="cta">{links}</p>
@@ -902,8 +909,322 @@ def cloud_security_pages():
     <p class="cta"><a class="btn" href="/cloud-security/trust">How we keep you safe</a><a class="btn ghost" href="mailto:{CONTACT}?subject=Cloud%20%26%20Security%20packet">Ask for the security packet</a></p>
   </section>
   <p class="note">KoolHippo LLC &middot; Madison, AL &middot; <a href="mailto:{CONTACT}">{CONTACT}</a></p>
-  <p class="note">These tools are in development and not on sale yet. Features may change before release. They help you meet your own security requirements; your organization decides whether they fit its rules. Quellio is a trademark of KoolHippo LLC. AWS, Amazon CloudWatch and AWS CloudTrail are trademarks of Amazon.com, Inc. or its affiliates; Kubernetes and GitLab are trademarks of their owners. KoolHippo LLC is not affiliated with or endorsed by these companies.</p>
+  <p class="note">Quellio is free for 14 days, then a license is needed; ask us for a quote. Features may change between versions. They help you meet your own security requirements; your organization decides whether they fit its rules. Quellio is a trademark of KoolHippo LLC. AWS, Amazon CloudWatch and AWS CloudTrail are trademarks of Amazon.com, Inc. or its affiliates; Kubernetes and GitLab are trademarks of their owners. KoolHippo LLC is not affiliated with or endorsed by these companies.</p>
 </section>""", nav_current="cloud-security.html")
+
+
+# ---------- Quellio free trial key page (/quellio/trial) + owner-only list (/quellio/trial/admin) ----------
+# Owner decisions 2026-12-18: free 14-day trial, one per cloud, key made by the trial-only signing service (a Cloudflare
+# Worker in the quellio repo, tools/trial-key-worker). The app stays offline. NOT LIVE until the owner says OK.
+# Wording rules: no prices, no certification/compliance claims, AI "suggests", never "data never leaves your AWS
+# account", "Red Hat(R) OpenShift(R)" on first mention and no Red Hat logos, publisher KoolHippo LLC.
+# TRIAL_API is the signing service's address. Change it here only: it feeds the form and both pages' CSP.
+TRIAL_API = "https://nemukaba-trial.koolhippo.workers.dev"  # service name kept on purpose (already set up under this name)
+TRIAL_STEPS = [
+    ("Install and connect", "Install Quellio and connect your cloud: an AWS account, a Microsoft Azure subscription, "
+     "a Google Cloud project, or a Red Hat&reg; OpenShift&reg; or Kubernetes cluster."),
+    ("Copy your trial code", "Open <strong>Settings &gt; Plan</strong> and copy the trial code. It is a scrambled form of your "
+     "cloud ID. Your account number is not sent."),
+    ("Get your key", "Fill in the form below. Your 14-day trial key appears right away, and we email you a copy."),
+    ("Paste it in", "Paste the key into <strong>Settings &gt; Plan</strong>. That's it: the trial starts."),
+]
+
+
+def quellio_trial_pages():
+    steps = "".join(f"<li><h3>{h}</h3><p>{t}</p></li>" for h, t in TRIAL_STEPS)
+    talk = f"mailto:{CONTACT}?subject=Quellio%20trial%20question"
+    buy = f"mailto:{CONTACT}?subject=Buy%20a%20Quellio%20license"
+    crumbs = ('<nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> <span aria-hidden="true">/</span> '
+              '<a href="/quellio">Quellio</a> <span aria-hidden="true">/</span> <span aria-current="page">Free trial</span></nav>')
+    desc = ("Get a free 14-day trial key for Quellio, incident investigation software by KoolHippo LLC. "
+            "One trial per cloud. No payment details needed.")
+    page("quellio-trial.html", "Quellio free 14-day trial", desc, f"""<section class="trial-hero">
+  <div class="wrap center">
+    {crumbs}
+    <img class="nemu-icon" src="/img/quellio/quellio-icon-256.png" srcset="/img/quellio/quellio-icon-512.png 2x" width="128" height="128" alt="" fetchpriority="high">
+    <h1>Try Quellio free for 14 days.</h1>
+    <p class="lead">Get your free trial key in about a minute. No payment details, and nothing to cancel.</p>
+    <p class="cta"><a class="btn light" href="#get-key">Get my trial key</a><a class="btn ghost" href="#how-h">How it works</a></p>
+  </div>
+</section>
+
+<section class="tile white trial-how" aria-labelledby="how-h">
+  <div class="wrap center">
+    <p class="eyebrow">How it works</p>
+    <h2 id="how-h" class="tile-title small">Four steps to your key.</h2>
+    <ol class="nemu-grid nemu-steps">{steps}</ol>
+  </div>
+</section>
+
+<section class="tile light" id="get-key" aria-labelledby="form-h">
+  <div class="wrap trial-wrap">
+    <div class="trial-panel card">
+      <h2 id="form-h">Get your trial key</h2>
+      <noscript><p class="trial-msg is-error">This form needs JavaScript. You can also email <a href="{talk}">{CONTACT}</a> with your trial code, and we will send you a key.</p></noscript>
+      <form id="trial-form" class="trial-form" data-api="{TRIAL_API}" novalidate>
+        <div class="field">
+          <label for="t-email">Work email</label>
+          <input id="t-email" name="email" type="email" autocomplete="email" inputmode="email" maxlength="254" required aria-describedby="t-email-help">
+          <p class="help" id="t-email-help">We send a copy of your key here.</p>
+        </div>
+        <div class="field">
+          <label for="t-company">Company name</label>
+          <input id="t-company" name="company" type="text" autocomplete="organization" maxlength="120" required>
+        </div>
+        <div class="field">
+          <label for="t-code">Trial code</label>
+          <textarea id="t-code" name="code" rows="2" spellcheck="false" autocapitalize="off" autocomplete="off" maxlength="400" required aria-describedby="t-code-help" placeholder="NKT1."></textarea>
+          <p class="help" id="t-code-help">From Quellio: <strong>Settings &gt; Plan</strong>. It starts with NKT1.</p>
+        </div>
+        <div class="field check">
+          <input id="t-agree" name="agree" type="checkbox" required>
+          <label for="t-agree">I agree to the <a href="#trial-terms">trial terms</a> and the <a href="/quellio/terms">Quellio Terms of Use</a>.</label>
+        </div>
+        <p class="trial-msg" id="trial-msg" role="alert" hidden></p>
+        <button class="btn" type="submit" id="trial-submit">Get my free trial key</button>
+        <p class="help">By sending this form you share your work email, company name and trial code with KoolHippo LLC. See the <a href="/quellio/privacy">Quellio Privacy Policy</a>.</p>
+      </form>
+
+      <div class="trial-done" id="trial-done" hidden tabindex="-1">
+        <p class="eyebrow">Your trial key</p>
+        <h3 id="done-h">You're all set.</h3>
+        <p>Paste this key into <strong>Settings &gt; Plan</strong> in Quellio. It works until <strong id="trial-expires"></strong>.</p>
+        <label class="sr" for="trial-key">Trial key</label>
+        <textarea id="trial-key" class="trial-key" rows="5" readonly spellcheck="false"></textarea>
+        <p class="cta left"><button class="btn" type="button" id="trial-copy">Copy key</button></p>
+        <p class="help" id="trial-mailed">We emailed a copy to <strong id="trial-email"></strong>. Keep it somewhere safe.</p>
+      </div>
+
+      <div class="trial-used" id="trial-used" hidden tabindex="-1">
+        <h3>This cloud already had its free trial.</h3>
+        <p>Each cloud gets one free trial. We would love to help you keep going: talk to us about a longer look, or buy a license.</p>
+        <p class="cta left"><a class="btn" href="{talk}">Talk to us</a><a class="btn ghost" href="{buy}">Buy a license</a></p>
+      </div>
+    </div>
+
+    <aside class="trial-side" aria-label="About the trial">
+      <section class="card" id="trial-terms" aria-labelledby="terms-h">
+        <h2 id="terms-h">Trial terms</h2>
+        <ul class="ticks">
+          <li>One free trial per cloud: an AWS account, Azure subscription, Google Cloud project or cluster.</li>
+          <li>The trial lasts 14 days from the day your key is made. After that, a license is needed.</li>
+          <li>We don't ask for payment details, so nothing is ever charged when the trial ends.</li>
+          <li>The <a href="/quellio/terms">Quellio Terms of Use</a> apply during the trial.</li>
+        </ul>
+      </section>
+      <section class="card" aria-labelledby="private-h">
+        <h2 id="private-h">What we see</h2>
+        <ul class="ticks">
+          <li>The trial code is a scrambled form of your cloud ID. Your account number is not sent.</li>
+          <li>Quellio checks the key inside the app. It works offline and never calls KoolHippo.</li>
+          <li>We keep your work email, company name, trial code and the date, so each cloud gets one trial and we can answer you. We never sell them.</li>
+        </ul>
+      </section>
+    </aside>
+  </div>
+</section>
+
+<section class="wrap narrow">
+  <section class="support card" aria-labelledby="help-h">
+    <h2 id="help-h">Need a hand?</h2>
+    <p>No trial code yet, or something not working? Email us and a real person at KoolHippo LLC will answer, usually within two business days.</p>
+    <p><a class="btn" href="{talk}">Email {CONTACT}</a></p>
+    <ul class="ticks"><li>Please never send passwords, access keys or tokens by email. Your trial code is safe to share.</li></ul>
+    <p class="support-links"><a href="/quellio">About Quellio</a><a href="/quellio/privacy">Privacy Policy</a><a href="/quellio/terms">Terms of Use</a><a href="/quellio/security">Security</a></p>
+  </section>
+  <p class="note">Quellio is made and published by KoolHippo LLC, Madison, AL. It is in development; features may change. Quellio is a trademark of KoolHippo LLC. AWS is a trademark of Amazon.com, Inc. or its affiliates. Microsoft Azure is a trademark of the Microsoft group of companies. Google Cloud is a trademark of Google LLC. Red Hat and OpenShift are trademarks or registered trademarks of Red Hat, Inc. or its subsidiaries in the United States and other countries. Kubernetes is a registered trademark of The Linux Foundation. KoolHippo LLC is not affiliated with, endorsed by or sponsored by these companies.</p>
+</section>""", nav_current="cloud-security.html", canon_path="/quellio/trial",
+         og="og-quellio-v1.jpg", og_alt="Quellio by KoolHippo LLC: free 14-day trial.",
+         script="/js/quellio-trial-v1.js", connect=TRIAL_API)
+
+    page("quellio-trial-admin.html", "Quellio trials (owner only)", "Private list of Quellio trial keys given.", f"""<section class="wrap trial-admin">
+  <h1>Trials given</h1>
+  <p class="lead">Owner only. Type the admin token to load the list. The token stays in this tab only and is never saved.</p>
+  <form id="admin-form" class="trial-form admin-form card" data-api="{TRIAL_API}" novalidate>
+    <div class="field">
+      <label for="a-token">Admin token</label>
+      <input id="a-token" name="token" type="password" autocomplete="current-password" minlength="32" required>
+    </div>
+    <p class="cta left"><button class="btn" type="submit">Show trials</button><button class="btn ghost" type="button" id="admin-csv" hidden>Download CSV</button></p>
+    <p class="trial-msg" id="admin-msg" role="alert" hidden></p>
+  </form>
+  <p class="admin-count" id="admin-count" hidden></p>
+  <div class="table-wrap admin-table" id="admin-wrap" hidden>
+    <table>
+      <thead><tr><th scope="col">Date</th><th scope="col">Company</th><th scope="col">Email</th><th scope="col">Trial code</th><th scope="col">Ends</th><th scope="col">Key id</th></tr></thead>
+      <tbody id="admin-rows"></tbody>
+    </table>
+  </div>
+</section>""", nav_current="", canon_path="/quellio/trial/admin", noindex=True,
+         script="/js/quellio-trial-admin-v1.js", connect=TRIAL_API)
+    return ["quellio/trial"]
+
+
+# ---------- Quellio reviews (/quellio/reviews) + owner approval list (/quellio/reviews/admin) ----------
+# Owner rules 2026-12-18 (US FTC rule on fake reviews): real reviews only, every review waits for the owner's approval,
+# never hide a review because it is negative, label early testers and any free license or payment, no sample reviews.
+# The reviews service lives in tools/reviews-worker (NOT LIVE until the owner says OK).
+REVIEWS_API = "https://nemukaba-reviews.koolhippo.workers.dev"  # service name kept on purpose
+REVIEW_SIZES = [("1-10", "1 to 10 people"), ("11-50", "11 to 50"), ("51-200", "51 to 200"), ("201-1000", "201 to 1,000"),
+                ("1001-5000", "1,001 to 5,000"), ("5000+", "More than 5,000")]
+
+
+def quellio_review_pages():
+    crumbs = ('<nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> <span aria-hidden="true">/</span> '
+              '<a href="/quellio">Quellio</a> <span aria-hidden="true">/</span> <span aria-current="page">Reviews</span></nav>')
+    sizes = "".join(f'<option value="{v}">{l}</option>' for v, l in REVIEW_SIZES)
+    stars = "".join(
+        f'<input type="radio" id="r-star-{n}" name="rating" value="{n}" required><label for="r-star-{n}" title="{n} star{"s" if n > 1 else ""}">'
+        f'<span class="sr">{n} star{"s" if n > 1 else ""}</span><span aria-hidden="true">&#9733;</span></label>' for n in range(5, 0, -1))
+    filters = "".join(f'<button type="button" class="chip" data-filter="{n}" aria-pressed="false">{n}&#9733;</button>' for n in range(5, 0, -1))
+    desc = "Honest reviews of Quellio from the people who use and test it, good and bad. Every review is from a real user."
+    page("quellio-reviews.html", "Quellio reviews", desc, f"""<section class="trial-hero">
+  <div class="wrap center">
+    {crumbs}
+    <h1>What people say about Quellio.</h1>
+    <p class="lead">Honest reviews from the people who use and test Quellio. We show the low ratings too.</p>
+    <p class="cta"><a class="btn light" href="#write">Write a review</a><a class="btn ghost" href="/quellio/trial">Start free trial</a></p>
+  </div>
+</section>
+
+<section class="tile white rev-list-tile" aria-labelledby="list-h">
+  <div class="wrap" id="reviews" data-api="{REVIEWS_API}">
+    <h2 id="list-h" class="sr">Reviews</h2>
+    <noscript><p class="trial-msg">Reviews need JavaScript to load. You can still email us at <a href="mailto:{CONTACT}">{CONTACT}</a>.</p></noscript>
+    <div class="rev-empty card" id="rev-empty">
+      <h3>Be the first to review Quellio.</h3>
+      <p>No reviews yet. Try Quellio free for 14 days, then tell everyone what you really think.</p>
+      <p class="cta left"><a class="btn" href="/quellio/trial">Start free trial</a><a class="btn ghost" href="#write">Write a review</a></p>
+    </div>
+    <div class="rev-summary" id="rev-summary" hidden>
+      <div class="rev-score"><span class="rev-avg" id="rev-avg"></span><span class="rev-stars" id="rev-avg-stars" aria-hidden="true"></span><span class="rev-count" id="rev-count"></span></div>
+      <ul class="rev-bars" id="rev-bars"></ul>
+    </div>
+    <div class="rev-filters" id="rev-filters" role="group" aria-label="Show reviews by rating" hidden>
+      <button type="button" class="chip" data-filter="all" aria-pressed="true">All</button>{filters}
+    </div>
+    <p class="rev-showing" id="rev-showing" aria-live="polite" hidden></p>
+    <ol class="rev-items" id="rev-items"></ol>
+  </div>
+</section>
+
+<section class="tile light" id="write" aria-labelledby="write-h">
+  <div class="wrap trial-wrap">
+    <div class="trial-panel card">
+      <h2 id="write-h">Write a review</h2>
+      <form id="review-form" class="trial-form" data-api="{REVIEWS_API}" novalidate>
+        <fieldset class="field">
+          <legend>Your rating</legend>
+          <div class="star-input">{stars}</div>
+        </fieldset>
+        <div class="field">
+          <label for="r-name">Name to show</label>
+          <input id="r-name" name="name" type="text" autocomplete="name" maxlength="60" aria-describedby="r-name-help">
+          <p class="help" id="r-name-help">Shown with your review. Leave it empty, or tick the box, to show "Anonymous".</p>
+        </div>
+        <div class="field check">
+          <input id="r-anon" name="anonymous" type="checkbox">
+          <label for="r-anon">Post as Anonymous</label>
+        </div>
+        <div class="field">
+          <label for="r-role">Your role</label>
+          <input id="r-role" name="role" type="text" maxlength="80" required placeholder="For example: DevOps engineer">
+        </div>
+        <div class="field">
+          <label for="r-size">Company size</label>
+          <select id="r-size" name="size" required><option value="">Choose one</option>{sizes}</select>
+        </div>
+        <div class="field">
+          <label for="r-liked">What did you like?</label>
+          <textarea id="r-liked" name="liked" rows="4" maxlength="1500"></textarea>
+        </div>
+        <div class="field">
+          <label for="r-better">What could be better?</label>
+          <textarea id="r-better" name="better" rows="4" maxlength="1500"></textarea>
+        </div>
+        <fieldset class="field">
+          <legend>How did you use Quellio?</legend>
+          <div class="radio-list">
+            <label><input type="radio" name="relation" value="customer" checked> I'm a customer</label>
+            <label><input type="radio" name="relation" value="trial"> I used the free trial</label>
+            <label><input type="radio" name="relation" value="tester"> I'm an early tester</label>
+            <label><input type="radio" name="relation" value="pilot"> I'm in the pilot program</label>
+          </div>
+        </fieldset>
+        <fieldset class="field">
+          <legend>Did KoolHippo give you anything for this review or for testing?</legend>
+          <div class="radio-list">
+            <label><input type="radio" name="incentive" value="none" checked> No</label>
+            <label><input type="radio" name="incentive" value="free_license"> Yes, a free license</label>
+            <label><input type="radio" name="incentive" value="paid"> Yes, I was paid</label>
+          </div>
+          <p class="help">We show this next to your review. It never changes whether your review is shown.</p>
+        </fieldset>
+        <div class="field check">
+          <input id="r-staff" name="staff" type="checkbox">
+          <label for="r-staff">I work for KoolHippo LLC or I'm family of someone who does</label>
+        </div>
+        <div class="field">
+          <label for="r-email">Email (optional, never shown)</label>
+          <input id="r-email" name="email" type="email" autocomplete="email" maxlength="254" aria-describedby="r-email-help">
+          <p class="help" id="r-email-help">Only so we can check you are a real user or ask a question.</p>
+        </div>
+        <div class="field check">
+          <input id="r-used" name="used" type="checkbox" required>
+          <label for="r-used">I have actually used Quellio, and I agree that this review, my name (or "Anonymous"), role and company size can be shown publicly on koolhippo.com.</label>
+        </div>
+        <p class="trial-msg" id="review-msg" role="alert" hidden></p>
+        <button class="btn" type="submit" id="review-submit">Send my review</button>
+        <p class="help">See the <a href="/quellio/privacy">Quellio Privacy Policy</a>.</p>
+      </form>
+      <div class="trial-done" id="review-done" hidden tabindex="-1">
+        <h3>Thank you!</h3>
+        <p>Your review is in. We read every review before it goes up, usually within a few business days. We show critical reviews as well as good ones.</p>
+      </div>
+    </div>
+    <aside class="trial-side" aria-label="How reviews work">
+      <section class="card" aria-labelledby="rules-h">
+        <h2 id="rules-h">How reviews work</h2>
+        <ul class="ticks">
+          <li>Only people who have used Quellio can write a review.</li>
+          <li>We read each review before it goes up. We remove only spam, abuse, private details or fake reviews, never a review because it is negative.</li>
+          <li>Early testers and pilot teams are labelled "Early tester". If someone got a free license or was paid, we say so.</li>
+          <li>We never write, buy or pay for reviews, and we never use made-up names or sample reviews.</li>
+          <li>Reviews from KoolHippo staff or their family are labelled as such.</li>
+        </ul>
+      </section>
+    </aside>
+  </div>
+</section>
+
+<section class="wrap narrow">
+  <p class="note">Reviews are the opinions of their writers, not of KoolHippo LLC. Quellio is made and published by KoolHippo LLC, Madison, AL. Quellio suggests likely causes; your team decides. Questions about a review: <a href="mailto:{CONTACT}">{CONTACT}</a>. Quellio is a trademark of KoolHippo LLC.</p>
+</section>""", nav_current="cloud-security.html", canon_path="/quellio/reviews",
+         og="og-quellio-v1.jpg", og_alt="Quellio reviews by real users.",
+         script="/js/quellio-reviews-v1.js", connect=REVIEWS_API)
+
+    reasons = "".join(f'<option value="{v}">{l}</option>' for v, l in [
+        ("spam", "Spam"), ("abuse", "Abuse or hate"), ("private_data", "Private data (keys, names, account numbers)"),
+        ("not_a_real_user", "Not a real user / fake"), ("undisclosed_staff_or_family", "Staff or family, not disclosed"),
+        ("duplicate", "Duplicate")])
+    page("quellio-reviews-admin.html", "Quellio reviews (owner only)", "Private approval list for Quellio reviews.", f"""<section class="wrap trial-admin">
+  <h1>Reviews to approve</h1>
+  <p class="lead">Owner only. Type the admin token to load the list. The token stays in this tab only and is never saved.</p>
+  <p class="rev-rule"><strong>Rule:</strong> approve every real review, good or bad. Hide only spam, abuse, private data, fake or undisclosed staff/family reviews. Never hide a review because it is negative (US FTC rule).</p>
+  <form id="radmin-form" class="trial-form admin-form card" data-api="{REVIEWS_API}" novalidate>
+    <div class="field">
+      <label for="ra-token">Admin token</label>
+      <input id="ra-token" name="token" type="password" autocomplete="current-password" minlength="32" required>
+    </div>
+    <p class="cta left"><button class="btn" type="submit">Show reviews</button></p>
+    <p class="trial-msg" id="radmin-msg" role="alert" hidden></p>
+  </form>
+  <template id="reason-options">{reasons}</template>
+  <p class="admin-count" id="radmin-count" hidden></p>
+  <ol class="rev-items admin-items" id="radmin-items"></ol>
+</section>""", nav_current="", canon_path="/quellio/reviews/admin", noindex=True,
+         script="/js/quellio-reviews-admin-v1.js", connect=REVIEWS_API)
+    return ["quellio/reviews"]
 
 
 def build():
@@ -1126,7 +1447,7 @@ def build():
     app_pages()
     open_source_page()
     legal_made = legal_pages()
-    nemu_made = quellio_pages()
+    nemu_made = quellio_pages() + quellio_trial_pages() + quellio_review_pages()
     cloud_security_pages()
 
     SUPPORT_ROWS = "".join(

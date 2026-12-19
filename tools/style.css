@@ -455,7 +455,7 @@ main section.wrap{padding-top:3rem;padding-bottom:3rem}
 .oss-more figcaption{color:var(--muted);font-size:.9rem;font-weight:600;margin-top:.6rem}
 @media (hover:none){.oss-more a:hover{transform:none}}
 
-/* ---------- Nemukaba product page (business): calm, product-first, lots of space ---------- */
+/* ---------- Quellio product page (business): calm, product-first, lots of space ---------- */
 .nemu-hero{background:radial-gradient(70rem 34rem at 50% 0%,#2c2f6e 0%,#181a3d 55%,#0f0e17 100%);color:#f5f4fa;padding:2rem 0 0;overflow:hidden}
 .nemu-hero .crumbs{text-align:left;margin:0 0 2.5rem}
 .nemu-hero .crumbs,.nemu-hero .crumbs a{color:#aaa6be}
@@ -495,16 +495,112 @@ main section.wrap{padding-top:3rem;padding-bottom:3rem}
 .nemu-split .shot{width:100%}
 .nemu-split .tile-sub{font-size:clamp(1.1rem,1.8vw,1.35rem)}
 @media (min-width:64em){.nemu-split{grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:3.5rem}.nemu-split.flip{grid-template-columns:minmax(0,7fr) minmax(0,5fr)}}
-/* Nemukaba: line the side-by-side sections up with the rest of the page */
+/* Quellio: line the side-by-side sections up with the rest of the page */
 .wrap.wide.nemu-split{--wrap:80rem}
 /* big monitors and TVs: screenshots grow with the text (up to 1.5x their size) */
 @media (min-width:100em){.nemu-hero .shot{max-width:min(100%,80rem,1920px)}}
-/* phones: Nemukaba close-ups sit inside the margins as rounded cards */
+/* phones: Quellio close-ups sit inside the margins as rounded cards */
 @media (max-width:40em){
   .nemu-hero .shot,.nemu-split .shot{margin-left:0;margin-right:0}
   .nemu-hero .shot img,.nemu-split .shot img{border-radius:1rem;border:1px solid rgba(29,27,46,.08);box-shadow:0 1rem 2.5rem rgba(29,27,46,.16)!important}
   .tile.dark .nemu-split .shot img,.nemu-hero .shot img{border-color:rgba(255,255,255,.12);box-shadow:0 1rem 2.5rem rgba(0,0,0,.45)!important}
 }
+
+/* ---------- Quellio free trial key page + owner list ---------- */
+[hidden]{display:none!important}
+.trial-hero{background:radial-gradient(70rem 30rem at 50% 0%,#2c2f6e 0%,#181a3d 55%,#0f0e17 100%);color:#f5f4fa;padding:2rem 0 4.5rem}
+.trial-hero .crumbs{text-align:left;margin:0 0 2rem}
+.trial-hero .crumbs,.trial-hero .crumbs a{color:#aaa6be}
+.trial-hero .crumbs [aria-current]{color:#f5f4fa}
+.trial-hero h1{font-size:clamp(2.2rem,5.6vw,4rem);margin:.1em 0 .3em}
+.trial-hero .lead{color:#cfcce6}
+.trial-hero .btn.ghost{color:#f5f4fa;border-color:rgba(255,255,255,.3)}
+.trial-how .nemu-grid{margin-top:2.25rem}
+.trial-wrap{display:grid;gap:1.5rem;align-items:start}
+@media (min-width:64em){.trial-wrap{grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:2rem}}
+.trial-panel{padding:clamp(1.5rem,3vw,2.5rem);box-shadow:0 1.5rem 3rem rgba(29,27,46,.08)}
+.trial-panel h2,.trial-side h2{margin:0 0 1rem;font-size:clamp(1.4rem,2.6vw,1.9rem)}
+.trial-side{display:grid;gap:1.25rem}
+.trial-side .card{padding:1.5rem}
+.trial-side .ticks{margin:0}
+.trial-form .field{margin:0 0 1.15rem}
+.trial-form label{display:block;font-weight:600;margin:0 0 .35rem}
+.trial-form input[type=email],.trial-form input[type=text],.trial-form input[type=password],.trial-form textarea,.trial-key{display:block;width:100%;font:inherit;font-size:1rem;color:var(--ink);background:#fff;border:1.5px solid #d6d1ec;border-radius:.8rem;padding:.75rem .9rem;transition:border-color .2s,box-shadow .2s}
+.trial-form textarea,.trial-key{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;font-size:.92rem;resize:vertical;overflow-wrap:anywhere;word-break:break-all}
+.trial-form input:focus,.trial-form textarea:focus,.trial-key:focus{outline:none;border-color:var(--purple);box-shadow:0 0 0 .2rem rgba(91,75,214,.2)}
+.trial-form [aria-invalid=true]{border-color:#b3261e}
+.trial-form .help{color:var(--muted);font-size:.88rem;margin:.35rem 0 0}
+.trial-form .check{display:flex;gap:.7rem;align-items:flex-start}
+.trial-form .check input{width:1.3rem;height:1.3rem;margin:.2rem 0 0;flex:none;accent-color:var(--purple)}
+.trial-form .check label{font-weight:500;margin:0}
+.trial-form .btn,.trial-done .btn,.trial-used .btn{cursor:pointer;font-family:inherit}
+.trial-form button.btn{width:100%;padding:.9rem 1.5rem;font-size:1.02rem;margin:.25rem 0 .5rem}
+.trial-form button.btn:disabled{opacity:.6;cursor:progress;transform:none;box-shadow:none}
+button.btn:focus-visible,.trial-form input:focus-visible{outline:3px solid var(--purple);outline-offset:3px}
+.trial-msg{border-radius:.8rem;padding:.8rem 1rem;margin:0 0 1rem;background:var(--soft)}
+.trial-msg.is-error{background:#fdecee;color:#8a1c2b;border:1px solid #f4c7cd}
+.cta.left{justify-content:flex-start}
+.trial-done h3,.trial-used h3{font-size:clamp(1.3rem,2.4vw,1.7rem);margin:.2rem 0 .5rem}
+.trial-done:focus,.trial-used:focus{outline:none}
+.trial-key{background:var(--soft);margin:1rem 0 0}
+.trial-done .help,.trial-used .help{color:var(--muted);font-size:.9rem}
+.trial-admin{padding-top:2rem;padding-bottom:4rem}
+.admin-form{max-width:36rem;margin:1.5rem 0}
+.admin-form button.btn{width:auto;margin:0}
+.admin-count{font-weight:600}
+.admin-table td.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;font-size:.85rem;overflow-wrap:anywhere;word-break:break-all}
+@media (max-width:40em){.trial-hero{padding-bottom:3rem}.trial-form button.btn{white-space:normal}}
+@media (forced-colors:active){.trial-msg.is-error,.trial-form input,.trial-form textarea{border:1px solid CanvasText}}
+
+/* ---------- Quellio reviews ---------- */
+.trial-form select{display:block;width:100%;font:inherit;font-size:1rem;color:var(--ink);background:#fff;border:1.5px solid #d6d1ec;border-radius:.8rem;padding:.75rem .9rem}
+.trial-form select:focus{outline:none;border-color:var(--purple);box-shadow:0 0 0 .2rem rgba(91,75,214,.2)}
+.trial-form fieldset{border:0;padding:0;min-width:0}
+.trial-form legend{font-weight:600;margin:0 0 .45rem;padding:0}
+.radio-list{display:grid;gap:.4rem}
+.radio-list label{display:flex;gap:.6rem;align-items:center;font-weight:500;margin:0}
+.radio-list input{width:1.15rem;height:1.15rem;margin:0;accent-color:var(--purple);flex:none}
+.star-input{display:inline-flex;flex-direction:row-reverse;gap:.15rem}
+.star-input input{position:absolute;opacity:0;width:1px;height:1px}
+.star-input label{font-size:2.2rem;line-height:1;color:#d6d1ec;cursor:pointer;margin:0;padding:.1rem;transition:color .15s,transform .15s}
+.star-input label:hover,.star-input label:hover~label,.star-input input:checked~label{color:#f0a020}
+.star-input input:focus-visible+label{outline:3px solid var(--purple);outline-offset:2px;border-radius:.4rem}
+.rev-list-tile{padding-top:4rem}
+.rev-empty{text-align:left;max-width:44rem;margin:0 auto}
+.rev-empty h3{font-size:clamp(1.4rem,2.6vw,1.9rem);margin:0 0 .4rem}
+.rev-summary{display:grid;gap:1.5rem;align-items:center;margin:0 0 1.5rem}
+@media (min-width:48em){.rev-summary{grid-template-columns:auto minmax(0,26rem)}}
+.rev-score{display:grid;gap:.15rem}
+.rev-avg{font-size:clamp(3rem,7vw,4.5rem);font-weight:800;letter-spacing:-.04em;line-height:1}
+.rev-stars{color:#e8940c;letter-spacing:.08em;font-size:1.25rem}
+.rev-count{color:var(--muted)}
+.rev-bars{list-style:none;margin:0;padding:0;display:grid;gap:.35rem}
+.rev-bars li{display:grid;grid-template-columns:2.4rem 1fr 2rem;gap:.6rem;align-items:center;font-size:.92rem}
+.bar-track{height:.6rem;background:var(--soft);border-radius:999px;overflow:hidden}
+.bar-fill{display:block;height:100%;background:linear-gradient(90deg,#7c6cf0,#f48fb8);border-radius:999px}
+.bar-count{color:var(--muted);text-align:right}
+.rev-filters{display:flex;flex-wrap:wrap;gap:.5rem;margin:0 0 1rem}
+.chip{font:inherit;font-size:.92rem;padding:.45rem .95rem;border-radius:999px;border:1.5px solid var(--line);background:#fff;color:var(--ink);cursor:pointer}
+.chip[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.chip:focus-visible{outline:3px solid var(--purple);outline-offset:2px}
+.rev-showing{color:var(--muted);font-size:.92rem}
+.rev-items{list-style:none;padding:0;margin:0;display:grid;gap:1rem}
+@media (min-width:64em){.rev-items:not(.admin-items){grid-template-columns:repeat(2,minmax(0,1fr))}}
+.rev-item{padding:1.4rem 1.5rem}
+.rev-head{display:flex;flex-wrap:wrap;gap:.5rem 1rem;align-items:center;justify-content:space-between}
+.rev-date{color:var(--muted);font-size:.88rem}
+.rev-who{margin:.4rem 0;color:var(--muted)}
+.rev-who strong{color:var(--ink)}
+.rev-tags{display:flex;flex-wrap:wrap;gap:.4rem;margin:.3rem 0 .6rem}
+.rev-tags .pill.tag-tester{background:#ece9ff;color:#3f32a8}
+.rev-tags .pill.tag-disclose{background:#fff1de;color:#7a4a00}
+.rev-h{font-size:.95rem;margin:.8rem 0 .2rem}
+.rev-text{margin:0;white-space:pre-line;overflow-wrap:anywhere}
+.rev-rule{background:#fff1de;border:1px solid #f2d3a6;border-radius:1rem;padding:1rem 1.2rem;max-width:48rem}
+.rev-actions{align-items:center}
+.rev-actions select{font:inherit;padding:.6rem .8rem;border-radius:.8rem;border:1.5px solid #d6d1ec;max-width:100%}
+.admin-items .status-pending{border-color:#c9bfff;box-shadow:0 0 0 2px #ece9ff}
+@media (forced-colors:active){.star-input input:checked~label{color:Highlight}.bar-fill{background:CanvasText}}
 /* free test demo box on an app page (Kurotone on itch.io) */
 .demo-box{margin:1.5rem 0 0;padding:1.1rem 1.25rem;border:1px solid var(--line);border-radius:1.1rem;background:var(--soft);max-width:44rem}
 .demo-box p{margin:0 0 .8rem}

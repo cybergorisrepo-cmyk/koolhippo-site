@@ -1,6 +1,6 @@
 # Quellio Privacy Policy
 
-**Last updated:** 2026-12-15 · **Publisher:** KoolHippo LLC, Alabama, USA · support@koolhippo.com
+**Last updated:** 2026-12-18 · **Publisher:** KoolHippo LLC, Alabama, USA · support@koolhippo.com
 
 Quellio is not released yet. We will update this policy and its date before launch if anything changes.
 
@@ -30,14 +30,30 @@ QUELLIO reads from (and only from) the services you connect with credentials you
 DigitalOcean, Kubernetes, GitLab. It sends to the services you turn on: Slack, Microsoft Teams, your email server,
 Amazon Bedrock or Anthropic. Each of those handles data under your agreement with it.
 
-## 3. Support email
+## 3. Support email and free trial requests
 If you email support@koolhippo.com, we use your message only to help you and improve QUELLIO. We keep support emails
 for **up to 2 years**, or delete them sooner if you ask. Please do not send secrets or raw logs; if you must share a log,
 remove secrets first.
 
+When you ask for a free trial key at [koolhippo.com/quellio/trial](/quellio/trial), we receive your work email, company
+name and trial code. The trial code is a scrambled form of your cloud ID; your account number is not sent. We use these
+only to give each cloud one free trial, to email you your key and to answer you. We never sell them or use them for
+ads. You can ask us to delete your email and company name at any time; we keep the scrambled code so the same cloud
+does not get a second trial.
+
+If you buy a license on koolhippo.com, our reseller **Paddle.com** (the Merchant of Record) processes your order,
+payment, taxes and refunds under its own privacy notice. We receive your name, email, company, country and order
+details, never your full card details, and use them only to deliver your license key, send invoices, handle refunds
+and answer you. We keep order records as long as tax law requires.
+
+## 3a. Reviews
+If you write a review at [koolhippo.com/quellio/reviews](/quellio/reviews), we show your review, rating, role,
+company size and the name you chose (or "Anonymous"). The email you may add is never shown; we use it only to check you
+are a real user. Ask us any time to remove your review.
+
 ## 4. Your rights
 You control all data in your environment and can export or delete it any time (Settings > Back up, or the database
-itself). For the support emails we hold, you can ask us to see, correct or delete them; we answer within 45 days. This
+itself). For the support emails and trial requests we hold, you can ask us to see, correct or delete them; we answer within 45 days. This
 applies wherever you are, including under the Alabama Personal Data Protection Act (from May 1, 2027), other US state
 laws and the EU/UK GDPR.
 
@@ -45,7 +61,7 @@ laws and the EU/UK GDPR.
 QUELLIO is business software and is not meant for children under 13.
 
 ## 6. Security and breaches
-See the [Quellio Security page](/quellio/security). If we ever learn of a breach affecting personal information we hold (support emails), we will tell you
+See the [Quellio Security page](/quellio/security). If we ever learn of a breach affecting personal information we hold (support emails and trial requests), we will tell you
 and the authorities as the law requires (for Alabama, within 45 days).
 
 ## 7. Changes

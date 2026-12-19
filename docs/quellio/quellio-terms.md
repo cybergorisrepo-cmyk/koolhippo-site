@@ -1,6 +1,6 @@
 # Quellio Terms of Use (End User License Agreement)
 
-**Last updated:** 2026-12-15 (draft, pending one-time Alabama lawyer review before the first paid sale)
+**Last updated:** 2026-12-18 (draft, pending one-time Alabama lawyer review before the first paid sale)
 **Publisher:** KoolHippo LLC, an Alabama limited liability company, USA ("KoolHippo", "we", "us") · support@koolhippo.com
 
 This agreement ("EULA") is between KoolHippo LLC and the company or organization that installs, buys or uses
@@ -14,7 +14,7 @@ contract (for example the Standard Contract for AWS Marketplace) or sign a priva
 differs from this EULA.
 
 ## 1. License
-We give you a non-exclusive, non-transferable license, for the term you paid for (or for free for the Free edition), to
+We give you a non-exclusive, non-transferable license, for the term you paid for (or free of charge during a free trial), to
 install and use the Software in environments you control, for your internal business operations, within the limits of
 your plan (for example number of connected cloud accounts). We keep all other rights. The Software is licensed, not sold.
 
@@ -39,10 +39,21 @@ does not change your cloud on its own: fixes are drafts (for example a draft mer
 review, test and approve. **You are responsible for any action you take**, including merging, rolling back, deleting
 resources or acting on cost-saving tips. Savings figures are estimates from public list prices.
 
-## 5. Fees, renewals and refunds
-Prices are those shown in the marketplace listing, private offer or order. Subscriptions renew as the marketplace or
-order states and can be cancelled there. Taxes are handled by the marketplace or added as the law requires. Refunds follow
-the marketplace's policy or your order.
+## 5. Free trial, orders, renewals and refunds
+- **Free trial.** QUELLIO is free for 14 days, then a license is needed. Your data is never deleted. The trial key is
+  free, needs no payment details and is tied to the cloud you connect (one free trial per cloud). See
+  [koolhippo.com/quellio/trial](/quellio/trial).
+- **Buying on koolhippo.com.** Our order process is conducted by our online reseller **Paddle.com**. **Paddle.com is
+  the Merchant of Record for all our orders.** Paddle provides all customer service inquiries about payments and
+  handles returns. Paddle's [Buyer Terms](https://www.paddle.com/legal/checkout-buyer-terms) also apply to your
+  purchase. You contract with KoolHippo LLC for the Software.
+- **Prices and quotes.** Prices are given in your quote, invoice or order, in US dollars. Taxes are added where the law
+  requires. Subscriptions renew as your order states until cancelled; you can cancel any time and your license stays
+  active until the end of the period you paid for. We tell you at least 30 days before a new price applies to a
+  renewal.
+- **Refunds.** See the [Quellio Refund Policy](/quellio/refund).
+- **Marketplaces.** If you buy through a cloud marketplace or private offer, the marketplace handles billing,
+  renewals and refunds under its own terms.
 
 ## 6. Support and updates
 We provide support by email (support@koolhippo.com) on business days, best effort unless your order says otherwise. We may
@@ -71,7 +82,7 @@ CORRECT, OR THAT IT WILL BE ERROR-FREE OR UNINTERRUPTED.
 TO THE FULLEST EXTENT THE LAW ALLOWS: (a) NEITHER PARTY IS LIABLE FOR INDIRECT, INCIDENTAL, SPECIAL, CONSEQUENTIAL OR
 PUNITIVE DAMAGES, OR FOR LOST PROFITS, REVENUE, DATA, DOWNTIME OR CLOUD CHARGES, EVEN IF TOLD THEY WERE POSSIBLE; AND
 (b) KOOLHIPPO'S TOTAL LIABILITY FOR ALL CLAIMS ABOUT THE SOFTWARE IS LIMITED TO THE FEES YOU PAID FOR IT IN THE 12 MONTHS
-BEFORE THE CLAIM (OR US $100 FOR THE FREE EDITION). These limits do not apply to liability that cannot be limited by law,
+BEFORE THE CLAIM (OR US $100 FOR A FREE TRIAL). These limits do not apply to liability that cannot be limited by law,
 such as for fraud or wilful misconduct.
 
 ## 12. Indemnity
