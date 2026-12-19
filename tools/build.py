@@ -964,6 +964,8 @@ WP_PRODUCTS = [
          shot=("darnzo-overview", 1600, 699, 900, 416, "Darnzo showing that a sample plugin is crashing a bakery site, with a Switch it off button"),
          demo_kind="Free demo for Windows", demo_note="Comes with a made-up broken site to practice on."),
 ]
+# Launch order (App/Dev 2026-12-19, after rival research): Quitzo, Nulbo, Darnzo, Tattlo.
+WP_PRODUCTS.sort(key=lambda p: ["quitzo", "nulbo", "darnzo", "tattlo"].index(p["id"]))
 WP_HOW = [
     ("Try it first", "Every product has a free demo with made-up sample sites, so you never connect a real site to try it."),
     ("Tell us what you think", "Each demo ends with a short feedback email. You choose whether to send it. We ask everyone, offer no rewards and quote people only with their yes."),
