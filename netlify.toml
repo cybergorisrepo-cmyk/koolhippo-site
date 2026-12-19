@@ -331,22 +331,22 @@
 
 [[redirects]]
   from = "/img/apps/mochikaba-v2-256.webp"
-  to = "/img/apps/mochikaba-v3-256.png"
+  to = "/img/apps/hipplo-v3-256.png"
   status = 301
 
 [[redirects]]
   from = "/img/apps/mochikaba-v2-512.webp"
-  to = "/img/apps/mochikaba-v3-512.png"
+  to = "/img/apps/hipplo-v3-512.png"
   status = 301
 
 [[redirects]]
   from = "/img/apps/mochikaba-v3-256.webp"
-  to = "/img/apps/mochikaba-v3-256.png"
+  to = "/img/apps/hipplo-v3-256.png"
   status = 301
 
 [[redirects]]
   from = "/img/apps/mochikaba-v3-512.webp"
-  to = "/img/apps/mochikaba-v3-512.png"
+  to = "/img/apps/hipplo-v3-512.png"
   status = 301
 
 [[redirects]]
@@ -591,12 +591,12 @@
 
 [[redirects]]
   from = "/img/shots/mochikaba-friends-v1.webp"
-  to = "/img/shots/mochikaba-friends-v1.jpg"
+  to = "/img/shots/hipplo-friends-v1.jpg"
   status = 301
 
 [[redirects]]
   from = "/img/shots/mochikaba-moods-v1.webp"
-  to = "/img/shots/mochikaba-moods-v1.jpg"
+  to = "/img/shots/hipplo-moods-v1.jpg"
   status = 301
 
 [[redirects]]
@@ -1345,6 +1345,59 @@
 [[redirects]]
   from = "/splizo/terms"
   to = "/terms"
+  status = 301
+
+
+[[redirects]]
+  from = "/hipplo/privacy"
+  to = "/privacy"
+  status = 301
+
+[[redirects]]
+  from = "/hipplo/terms"
+  to = "/terms"
+  status = 301
+
+# Mochikaba -> Hipplo (2026-12-19).
+
+[[redirects]]
+  from = "/mochikaba"
+  to = "/hipplo"
+  status = 301
+
+[[redirects]]
+  from = "/mochikaba.html"
+  to = "/hipplo"
+  status = 301
+
+[[redirects]]
+  from = "/mochikaba/"
+  to = "/hipplo"
+  status = 301
+
+[[redirects]]
+  from = "/img/apps/mochikaba-v3-256.png"
+  to = "/img/apps/hipplo-v3-256.png"
+  status = 301
+
+[[redirects]]
+  from = "/img/apps/mochikaba-v3-512.png"
+  to = "/img/apps/hipplo-v3-512.png"
+  status = 301
+
+[[redirects]]
+  from = "/img/shots/mochikaba-friends-v1.jpg"
+  to = "/img/shots/hipplo-friends-v1.jpg"
+  status = 301
+
+[[redirects]]
+  from = "/img/shots/mochikaba-moods-v1.jpg"
+  to = "/img/shots/hipplo-moods-v1.jpg"
+  status = 301
+
+[[redirects]]
+  from = "/img/og/og-mochikaba-v1.jpg"
+  to = "/img/og/og-hipplo-v1.jpg"
   status = 301
 
 [[headers]]

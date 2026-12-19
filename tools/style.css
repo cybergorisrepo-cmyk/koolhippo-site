@@ -512,16 +512,8 @@ main section.wrap{padding-top:3rem;padding-bottom:3rem}
 .app-detail .more-link+.more-link{margin-left:1.25rem}
 .demo-box .cta{text-align:left}
 .app-detail .more-link{display:inline-block}
-
-/* Quellio pricing (draft) */
-.plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(14rem,1fr));gap:1.25rem;margin:2.5rem 0 1.5rem;text-align:left}
-.plan{display:flex;flex-direction:column}
-.plan h3{margin:0 0 .25rem}
-.plan .price{font-size:1.1rem;margin:.25rem 0 0}
-.plan .price strong{font-size:2rem}
-.plan .note{margin:0 0 1rem}
-.plan ul{flex:1}
-.plan.featured{border-color:var(--purple);box-shadow:0 .6rem 1.4rem rgba(29,27,46,.10)}
-.btn[aria-disabled="true"]{background:#ebe9f3;color:#4a4760;border-color:#ebe9f3;pointer-events:none;cursor:default}
-.buy{text-align:left}
-.buy .btn{margin:.5rem 0 0}
+/* home: small "New" link under the hero buttons (Kurotone test demo) */
+.hero-news{margin:1.1rem 0 0}
+.hero-news a{display:inline-flex;align-items:center;gap:.55rem;padding:.4rem 1rem .4rem .45rem;border:1px solid var(--line);border-radius:999px;background:#fff;color:var(--ink);font-weight:600;font-size:.95rem;text-decoration:none;max-width:100%}
+.hero-news a:hover{border-color:#cfc8f3}
+.news-tag{background:var(--ink);color:#fff;border-radius:999px;padding:.15rem .6rem;font-size:.75rem;font-weight:700;letter-spacing:.04em;flex:none}

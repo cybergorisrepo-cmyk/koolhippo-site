@@ -43,7 +43,7 @@ Long description (Crunchbase, LinkedIn "About"):
 > KoolHippo LLC is a small software studio from Alabama. We make cute, simple
 > apps that respect your time and your privacy: Kurotone (manga-style art
 > studio and drawing practice), Kiramote (emote maker), Pochipad (gamepad
-> desktop control), Mochikaba (desktop pet), Bopzo (music player with
+> desktop control), Hipplo (desktop pet), Bopzo (music player with
 > listening stats and a song diary) and Splizo (video editor, in
 > development). Our apps are coming soon to Steam and Android.
 > Learn more at https://koolhippo.com.
@@ -70,11 +70,11 @@ When the Steamworks account exists:
 | Kurotone™ | Turn sketches and photos into manga-style art. Clean ink lines, screentone, cel shading and speed lines in one click, plus timed gesture practice and a side-by-side guide with an accuracy score. |
 | Kiramote™ | A sparkly emote maker for streamers and artists. Remove backgrounds, add sticker outlines, animate with presets or keyframes, and export every size popular chat platforms ask for. Works offline. |
 | Pochipad™ | Drive your Windows desktop with a gamepad: move the mouse, click, scroll and type from the couch. Plus game window tools: borderless, ultrawide centering and cursor lock. No drivers, no admin rights. |
-| Mochikaba™ | A tiny hippo friend for your desktop. Feed it watermelon, grow a melon garden, play Melon Catch and stay focused with a gentle timer. Unlock friends and outfits by playing, never by paying. |
+| Hipplo™ | A tiny hippo friend for your desktop. Feed it watermelon, grow a melon garden, play Melon Catch and stay focused with a gentle timer. Unlock friends and outfits by playing, never by paying. |
 | Bopzo™ | A cute music player for the songs you own, with listening stats, a yearly recap card and a song diary with stickers and buddy characters. No account, no streaming, your history stays on your PC. |
 | Splizo™ | A friendly video editor for creators: cut clips, add music and titles, make captions on your own PC and export for popular platforms. An optional AI assistant suggests cuts and titles; you approve every change. |
 
-Steam category notes: Mochikaba is listed as a Game (Casual, Simulation);
+Steam category notes: Hipplo is listed as a Game (Casual, Simulation);
 the others are Software (Kurotone and Kiramote: Design & Illustration /
 Animation & Modeling, Pochipad: Utilities, Bopzo: Audio Production,
 Splizo: Video Production).
@@ -90,7 +90,7 @@ downloaded or wishlisted.
 | Kurotone | Turn sketches into manga-style art | Clean ink lines, screentone, cel shading and speed lines in one click, plus gesture drawing practice with a timer and accuracy score. For manga artists, anime fans and art students. On Steam and Android. |
 | Kiramote | Your art, now it sparkles: an emote maker | Clean up your own art, add sticker outlines, animate it and export every emote size chat platforms ask for, checked against their file limits. Made for streamers and artists. Works offline. |
 | Pochipad | Use your Windows PC from the couch with a gamepad | Move the mouse, click, scroll and type with a controller, plus game window tools like borderless mode, ultrawide centering and cursor lock. No drivers and no admin rights needed. |
-| Mochikaba | A tiny hippo friend that lives on your desktop | A cozy desktop pet with watermelon snacks, a melon garden, a mini-game and a gentle focus timer. Unlock animal friends and outfits by playing, never by paying or random draws. |
+| Hipplo | A tiny hippo friend that lives on your desktop | A cozy desktop pet with watermelon snacks, a melon garden, a mini-game and a gentle focus timer. Unlock animal friends and outfits by playing, never by paying or random draws. |
 | Bopzo | Music player with listening stats and a diary | Play the music you own, see your top songs, artists and hours, share a yearly recap card and write a song diary with cute stickers. No account, no streaming, and your history stays on your PC. |
 | Splizo | A friendly video editor with optional AI help | Cut clips, add music and titles, make captions on your own PC and export for popular platforms. An optional AI assistant suggests cuts and titles; you approve every change, and it all works with AI off. |
 
@@ -112,7 +112,7 @@ and describe only your own app (no claims about other products).
 | Kurotone | manga, line art, screentone, drawing practice, gesture drawing |
 | Kiramote | emote maker, twitch emotes, sticker maker, animation |
 | Pochipad | gamepad mouse, controller to keyboard, borderless window |
-| Mochikaba | desktop pet, virtual pet, focus timer |
+| Hipplo | desktop pet, virtual pet, focus timer |
 | Bopzo | music player, listening stats, music diary |
 | Splizo | video editor, captions, ai video editing |
 
